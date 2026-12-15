@@ -8,8 +8,8 @@ use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Usage: 'role' (any active user) or 'role:owner' / 'role:owner,caretaker'.
- * Deactivated users are logged out on their next request.
+ * Pemakaian: 'role' (pengguna aktif mana pun), 'role:pemilik,penjaga', 'role:penyewa'.
+ * Akun nonaktif langsung dikeluarkan pada request berikutnya.
  */
 class EnsureRole
 {
@@ -18,20 +18,20 @@ class EnsureRole
         $user = $request->user();
 
         if (! $user) {
-            return redirect()->route('login');
+            return redirect()->guest(route('login'));
         }
 
-        if (! $user->is_active) {
+        if (! $user->status_aktif) {
             Auth::guard('web')->logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
             return redirect()->route('login')
-                ->withErrors(['email' => 'This account is deactivated. Contact the owner.']);
+                ->withErrors(['login' => 'Akun ini sudah dinonaktifkan. Hubungi pengelola kos.']);
         }
 
-        if ($roles && ! in_array($user->role, $roles, true)) {
-            abort(403, 'You do not have access to this page.');
+        if ($roles && ! in_array($user->role->value, $roles, true)) {
+            abort(403, 'Anda tidak punya akses ke halaman ini.');
         }
 
         return $next($request);

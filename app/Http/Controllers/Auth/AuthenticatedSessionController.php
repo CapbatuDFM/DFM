@@ -11,37 +11,42 @@ use Illuminate\View\View;
 
 class AuthenticatedSessionController extends Controller
 {
-    /**
-     * Display the login view.
-     */
+    /** Login pemilik & penjaga (desktop). */
     public function create(): View
     {
         return view('auth.login');
     }
 
-    /**
-     * Handle an incoming authentication request.
-     */
+    /** Login portal penyewa (mobile). */
+    public function createPenyewa(): View
+    {
+        return view('auth.login-penyewa');
+    }
+
     public function store(LoginRequest $request): RedirectResponse
     {
         $request->authenticate();
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        $user = $request->user();
+
+        if ($user->wajib_ganti_sandi) {
+            return redirect()->route('sandi.ganti');
+        }
+
+        return redirect()->intended($user->halamanAwal());
     }
 
-    /**
-     * Destroy an authenticated session.
-     */
     public function destroy(Request $request): RedirectResponse
     {
+        $penyewa = $request->user()?->isPenyewa();
+
         Auth::guard('web')->logout();
 
         $request->session()->invalidate();
-
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        return redirect()->route($penyewa ? 'penyewa.login' : 'login');
     }
 }

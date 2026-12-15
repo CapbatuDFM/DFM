@@ -1,0 +1,193 @@
+Table users { // Akun login semua peran
+  id bigint [pk, increment]
+  nama varchar
+  email varchar [unique]
+  no_hp varchar
+  password varchar
+  role varchar [note: 'pemilik / penjaga / penyewa']
+  status_aktif boolean
+  wajib_ganti_sandi boolean [note: 'true saat akun baru dibuat']
+}
+
+Table tipe_kamar { // 2 tipe: Size M 3×4 dan Size L 4,5×5
+  id bigint [pk, increment]
+  nama_tipe varchar [unique, note: 'Size M / Size L']
+  ukuran varchar [note: '3×4 m / 4,5×5 m']
+  harga_bulanan decimal(12,2) [note: '2.000.000 / 2.500.000']
+  fasilitas text [note: 'Pintu keycard, KM dalam + water heater, kasur, lemari, meja, tirai, wastafel, AC, Smart TV']
+}
+
+Table kamar { // 12 kamar di lantai 2 dan 3
+  id bigint [pk, increment]
+  kode_kamar varchar [unique, note: 'A1–A6 lt. 2, B1–B6 lt. 3']
+  tipe_kamar_id bigint
+  lantai tinyint [note: '2 / 3']
+  status varchar [note: 'kosong / terisi / perbaikan']
+}
+
+Table penghuni { // Profil penyewa aktif & lama
+  id bigint [pk, increment]
+  user_id bigint [unique]
+  calon_penghuni_id bigint
+  nik varchar
+  alamat_asal text
+  kontak_darurat varchar
+  no_darurat varchar
+  foto_ktp varchar
+}
+
+Table sewa { // Riwayat penghuni menempati kamar
+  id bigint [pk, increment]
+  penghuni_id bigint
+  kamar_id bigint
+  tanggal_masuk date
+  tanggal_keluar date [note: 'kosong selama masih tinggal']
+  harga_sewa decimal(12,2)
+  status varchar [note: 'aktif / selesai']
+}
+
+Table calon_penghuni { // Pendaftar dari landing page
+  id bigint [pk, increment]
+  kode_daftar varchar [unique, note: 'mis. RL-2612-07']
+  nama varchar
+  no_hp varchar
+  email varchar
+  pekerjaan varchar
+  tipe_kamar_id bigint
+  rencana_masuk date
+  status varchar [note: 'daftar / survei / dp / antre / jadi_penghuni / batal']
+}
+
+Table jadwal_survei { // Jadwal survei lokasi
+  id bigint [pk, increment]
+  calon_penghuni_id bigint
+  tanggal date
+  jam time
+  status varchar [note: 'dijadwalkan / selesai / batal']
+}
+
+Table pembayaran_dp { // Bukti DP calon penghuni
+  id bigint [pk, increment]
+  calon_penghuni_id bigint
+  jumlah decimal(12,2)
+  tanggal_bayar date
+  bukti_transfer varchar
+  status_verifikasi varchar [note: 'menunggu / diterima / ditolak']
+  diverifikasi_oleh bigint
+}
+
+Table daftar_tunggu { // Antrean, urut tanggal DP
+  id bigint [pk, increment]
+  calon_penghuni_id bigint [unique]
+  tanggal_dp date [note: 'dasar urutan antre']
+  posisi int
+  kamar_ditawarkan_id bigint
+  status varchar [note: 'menunggu / ditawarkan / diterima / batal']
+}
+
+Table tagihan { // Tagihan sewa per bulan
+  id bigint [pk, increment]
+  sewa_id bigint
+  periode char(7) [note: 'mis. 2026-12']
+  jumlah decimal(12,2)
+  jatuh_tempo date
+  status varchar [note: 'belum_bayar / menunggu / lunas / terlambat']
+}
+
+Table pembayaran { // Upload bukti bayar & kuitansi
+  id bigint [pk, increment]
+  tagihan_id bigint
+  tanggal_bayar date
+  jumlah decimal(12,2)
+  metode varchar
+  bukti_transfer varchar
+  status_verifikasi varchar [note: 'menunggu / disetujui / ditolak']
+  alasan_tolak text
+  diverifikasi_oleh bigint
+  no_kuitansi varchar [unique, note: 'terisi saat disetujui']
+}
+
+Table notifikasi { // Notifikasi di portal
+  id bigint [pk, increment]
+  user_id bigint
+  judul varchar
+  pesan text
+  jenis varchar
+  sudah_dibaca boolean
+  created_at timestamp
+}
+
+Table laporan_kerusakan { // Keluhan / kerusakan dari penghuni
+  id bigint [pk, increment]
+  penghuni_id bigint
+  kamar_id bigint
+  kategori varchar
+  deskripsi text
+  foto varchar
+  status varchar [note: 'baru / diproses / selesai']
+  ditangani_oleh bigint
+  tanggal_lapor datetime
+  tanggal_selesai datetime
+}
+
+Table permintaan_kebersihan { // Request bersih kamar (08.00–13.00)
+  id bigint [pk, increment]
+  penghuni_id bigint
+  tanggal date
+  slot varchar [note: '08.00–10.30 / 10.30–13.00']
+  catatan text
+  status varchar [note: 'diminta / dijadwalkan / selesai']
+  petugas_id bigint
+  selesai_pada datetime
+}
+
+Table barang { // Stok inventaris
+  id bigint [pk, increment]
+  nama_barang varchar
+  kategori varchar
+  satuan varchar
+  stok int
+  stok_minimum int [note: 'batas peringatan stok']
+}
+
+Table transaksi_barang { // Barang masuk / keluar
+  id bigint [pk, increment]
+  barang_id bigint
+  jenis varchar [note: 'masuk / keluar']
+  jumlah int
+  tanggal date
+  keterangan text
+  permintaan_kebersihan_id bigint
+  dicatat_oleh bigint
+}
+
+Table fasilitas { // Foto fasilitas di landing page
+  id bigint [pk, increment]
+  nama varchar [note: 'garasi, dapur & ruang makan, lobby/resepsionis, mushola']
+  deskripsi text
+  foto varchar
+}
+
+Ref: users.id - penghuni.user_id // punya profil
+Ref: tipe_kamar.id < kamar.tipe_kamar_id // mengelompokkan
+Ref: tipe_kamar.id < calon_penghuni.tipe_kamar_id // diminati
+Ref: calon_penghuni.id - penghuni.calon_penghuni_id // menjadi
+Ref: penghuni.id < sewa.penghuni_id // menyewa
+Ref: kamar.id < sewa.kamar_id // ditempati
+Ref: sewa.id < tagihan.sewa_id // menghasilkan
+Ref: tagihan.id < pembayaran.tagihan_id // dibayar lewat
+Ref: calon_penghuni.id < jadwal_survei.calon_penghuni_id // menjadwalkan
+Ref: calon_penghuni.id < pembayaran_dp.calon_penghuni_id // membayar
+Ref: calon_penghuni.id - daftar_tunggu.calon_penghuni_id // masuk antrean
+Ref: kamar.id < daftar_tunggu.kamar_ditawarkan_id // ditawarkan
+Ref: penghuni.id < laporan_kerusakan.penghuni_id // melapor
+Ref: kamar.id < laporan_kerusakan.kamar_id // lokasi
+Ref: penghuni.id < permintaan_kebersihan.penghuni_id // meminta
+Ref: barang.id < transaksi_barang.barang_id // dicatat di
+Ref: permintaan_kebersihan.id < transaksi_barang.permintaan_kebersihan_id // memakai
+Ref: users.id < notifikasi.user_id // menerima
+Ref: users.id < pembayaran.diverifikasi_oleh // verifikasi
+Ref: users.id < pembayaran_dp.diverifikasi_oleh // verifikasi
+Ref: users.id < laporan_kerusakan.ditangani_oleh // menangani
+Ref: users.id < permintaan_kebersihan.petugas_id // mengerjakan
+Ref: users.id < transaksi_barang.dicatat_oleh // mencatat
