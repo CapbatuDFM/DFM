@@ -58,6 +58,28 @@ class HalamanDemoTest extends TestCase
         $this->actingAs($pemilik)->get(route('admin.calon-penghuni.index', ['tab' => 'selesai']))->assertOk();
     }
 
+    public function test_tenant_billing_pages_render(): void
+    {
+        $penyewa = User::query()->where('no_hp', '081233011043')->firstOrFail();
+        $tagihan = $penyewa->penghuni->sewaAktif->tagihan()->with('pembayaranDisetujui')->get();
+
+        $this->actingAs($penyewa)->get(route('penyewa.tagihan'))->assertOk();
+        $this->actingAs($penyewa)->get(route('penyewa.riwayat'))->assertOk();
+
+        foreach ($tagihan as $t) {
+            $this->actingAs($penyewa)->get(route('penyewa.tagihan.status', $t))->assertOk();
+
+            if ($t->pembayaranDisetujui) {
+                $this->actingAs($penyewa)->get(route('penyewa.kuitansi', $t->pembayaranDisetujui))->assertOk();
+            }
+        }
+
+        $pemilik = User::query()->where('email', 'pemilik@renatha.id')->firstOrFail();
+        foreach ($tagihan->pluck('periode') as $periode) {
+            $this->actingAs($pemilik)->get(route('admin.pembayaran.index', ['periode' => $periode]))->assertOk();
+        }
+    }
+
     public function test_public_pages_render(): void
     {
         $this->get(route('beranda'))->assertOk()->assertSee('pilih kamar')->assertSee('Kamar Size L');

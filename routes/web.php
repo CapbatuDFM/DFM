@@ -5,7 +5,9 @@ use App\Http\Controllers\Admin\CalonPenghuniController;
 use App\Http\Controllers\Admin\DaftarTungguController;
 use App\Http\Controllers\Admin\InventarisController;
 use App\Http\Controllers\Admin\KamarController;
+use App\Http\Controllers\Admin\PembayaranController;
 use App\Http\Controllers\Admin\PenghuniController;
+use App\Http\Controllers\Penyewa\TagihanController as PenyewaTagihanController;
 use App\Http\Controllers\Publik\BerandaController;
 use App\Http\Controllers\Publik\CekStatusController;
 use App\Http\Controllers\Publik\PendaftaranController;
@@ -76,10 +78,18 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:pemilik,penjag
     Route::post('daftar-tunggu/{antrean}/batal-tawaran', [DaftarTungguController::class, 'batalTawaran'])->name('daftar-tunggu.batal-tawaran');
     Route::post('daftar-tunggu/{antrean}/keluarkan', [DaftarTungguController::class, 'keluarkan'])->name('daftar-tunggu.keluarkan');
 
+    // Pembayaran sewa (UC37–41). Aksi verifikasi/tunai/pengingat dijaga Gate 'pemilik'.
+    Route::get('pembayaran', [PembayaranController::class, 'index'])->name('pembayaran.index');
+    Route::post('pembayaran/tunai', [PembayaranController::class, 'tunai'])->name('pembayaran.tunai');
+    Route::post('pembayaran/{pembayaran}/setujui', [PembayaranController::class, 'setujui'])->name('pembayaran.setujui');
+    Route::post('pembayaran/{pembayaran}/tolak', [PembayaranController::class, 'tolak'])->name('pembayaran.tolak');
+    Route::get('pembayaran/{pembayaran}/bukti', [PembayaranController::class, 'bukti'])->name('pembayaran.bukti');
+    Route::get('pembayaran/{pembayaran}/kuitansi', [PembayaranController::class, 'kuitansi'])->name('pembayaran.kuitansi');
+    Route::post('tagihan/{tagihan}/pengingat', [PembayaranController::class, 'pengingat'])->name('pembayaran.pengingat');
+
     // Modul yang belum dibangun.
     foreach ([
         'dashboard' => 'Dashboard',
-        'pembayaran.index' => 'Pembayaran',
         'laporan-kerusakan.index' => 'Laporan kerusakan',
         'kebersihan.index' => 'Kebersihan',
         'laporan.index' => 'Laporan',
@@ -95,7 +105,16 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:pemilik,penjag
 |--------------------------------------------------------------------------
 */
 Route::prefix('penyewa')->name('penyewa.')->middleware(['auth', 'role:penyewa', 'wajib.ganti.sandi'])->group(function () {
-    foreach (['beranda' => 'Beranda', 'tagihan' => 'Tagihan', 'kamar' => 'Kamar saya', 'lapor' => 'Lapor kerusakan', 'profil' => 'Profil'] as $nama => $judul) {
+    // Tagihan & pembayaran (UC08–11)
+    Route::get('tagihan', [PenyewaTagihanController::class, 'index'])->name('tagihan');
+    Route::get('tagihan/riwayat', [PenyewaTagihanController::class, 'riwayat'])->name('riwayat');
+    Route::get('tagihan/{tagihan}/bayar', [PenyewaTagihanController::class, 'bayar'])->name('tagihan.bayar');
+    Route::post('tagihan/{tagihan}/bayar', [PenyewaTagihanController::class, 'unggah'])->name('tagihan.unggah');
+    Route::get('tagihan/{tagihan}/status', [PenyewaTagihanController::class, 'status'])->name('tagihan.status');
+    Route::get('kuitansi/{pembayaran}', [PenyewaTagihanController::class, 'kuitansi'])->name('kuitansi');
+    Route::get('kuitansi/{pembayaran}/pdf', [PenyewaTagihanController::class, 'kuitansiPdf'])->name('kuitansi.pdf');
+
+    foreach (['beranda' => 'Beranda', 'kamar' => 'Kamar saya', 'lapor' => 'Lapor kerusakan', 'profil' => 'Profil'] as $nama => $judul) {
         Route::view($nama === 'beranda' ? '/' : $nama, 'penyewa.segera', ['judul' => $judul, 'aktif' => $nama])->name($nama);
     }
 });
