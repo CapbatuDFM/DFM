@@ -1,6 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\AkunController;
 use App\Http\Controllers\Admin\InventarisController;
+use App\Http\Controllers\Admin\KamarController;
+use App\Http\Controllers\Admin\PenghuniController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -24,11 +27,27 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:pemilik,penjag
     Route::put('inventaris/{barang}', [InventarisController::class, 'update'])->name('inventaris.update');
     Route::post('inventaris/{barang}/transaksi', [InventarisController::class, 'transaksi'])->name('inventaris.transaksi');
 
+    // Kamar & penghuni (UC20–25)
+    Route::get('kamar', [KamarController::class, 'index'])->name('kamar.index');
+    Route::put('kamar/{kamar}', [KamarController::class, 'update'])->name('kamar.update');
+    Route::get('penghuni', [PenghuniController::class, 'index'])->name('penghuni.index');
+    Route::post('penghuni', [PenghuniController::class, 'store'])->name('penghuni.store');
+    Route::get('penghuni/{penghuni}', [PenghuniController::class, 'show'])->name('penghuni.show');
+    Route::put('penghuni/{penghuni}', [PenghuniController::class, 'update'])->name('penghuni.update');
+    Route::post('penghuni/{penghuni}/keluar', [PenghuniController::class, 'keluar'])->name('penghuni.keluar');
+    Route::post('penghuni/{penghuni}/reset-sandi', [PenghuniController::class, 'resetSandi'])->name('penghuni.reset-sandi');
+    Route::get('penghuni/{penghuni}/ktp', [PenghuniController::class, 'ktp'])->name('penghuni.ktp');
+
+    // Akun pengelola & akun penjaga (UC44)
+    Route::get('akun', [AkunController::class, 'show'])->name('akun');
+    Route::put('akun', [AkunController::class, 'update'])->name('akun.update');
+    Route::post('akun/penjaga', [AkunController::class, 'storePenjaga'])->name('akun.penjaga.store');
+    Route::post('akun/penjaga/{penjaga}/reset-sandi', [AkunController::class, 'resetSandiPenjaga'])->name('akun.penjaga.reset-sandi');
+    Route::post('akun/penjaga/{penjaga}/aktif', [AkunController::class, 'aktifPenjaga'])->name('akun.penjaga.aktif');
+
     // Modul yang belum dibangun.
     foreach ([
         'dashboard' => 'Dashboard',
-        'kamar.index' => 'Status kamar',
-        'penghuni.index' => 'Data penghuni',
         'daftar-tunggu.index' => 'Daftar tunggu',
         'pembayaran.index' => 'Pembayaran',
         'laporan-kerusakan.index' => 'Laporan kerusakan',
@@ -36,7 +55,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:pemilik,penjag
         'kebersihan.index' => 'Kebersihan',
         'laporan.index' => 'Laporan',
         'notifikasi' => 'Notifikasi',
-        'akun' => 'Akun & kata sandi',
     ] as $nama => $judul) {
         Route::view(str_replace(['.index', 'dashboard'], ['', ''], $nama) ?: '/', 'admin.segera', ['judul' => $judul])->name($nama);
     }

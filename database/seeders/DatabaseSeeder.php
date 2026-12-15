@@ -101,7 +101,7 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        $kamar['A4']->update(['status' => StatusKamar::Perbaikan]);
+        $kamar['A4']->update(['status' => StatusKamar::Perbaikan, 'catatan' => 'Perbaikan plafon']);
 
         return $kamar;
     }
@@ -156,6 +156,10 @@ class DatabaseSeeder extends Seeder
                 'penghuni_id' => $penghuni->id,
                 'kamar_id' => $kamarIni->id,
                 'tanggal_masuk' => $masuk,
+                // Kontrak 12 bulan; yang sudah lewat dianggap diperpanjang. Dewi (A3) habis < 7 hari lagi.
+                'tanggal_berakhir' => $kodeKamar === 'A3'
+                    ? $masuk->copy()->addYear()->subDay()
+                    : $masuk->copy()->addYear()->subDay()->max($hariIni->copy()->addDays(45)),
                 'harga_sewa' => $kamarIni->tipeKamar->harga_bulanan,
                 'status' => StatusSewa::Aktif,
             ]);
@@ -176,7 +180,7 @@ class DatabaseSeeder extends Seeder
         $penghuniLama = Penghuni::create(['user_id' => $userLama->id, 'alamat_asal' => 'Bandung', 'kontak_darurat' => 'Kakak', 'no_darurat' => '081399887766']);
         Sewa::create([
             'penghuni_id' => $penghuniLama->id, 'kamar_id' => $kamar['B4']->id,
-            'tanggal_masuk' => $hariIni->copy()->subMonths(13), 'tanggal_keluar' => $hariIni->copy()->subDays(3),
+            'tanggal_masuk' => $hariIni->copy()->subMonths(13), 'tanggal_berakhir' => $hariIni->copy()->subMonth()->subDay(), 'tanggal_keluar' => $hariIni->copy()->subDays(3),
             'harga_sewa' => 2000000, 'status' => StatusSewa::Selesai,
         ]);
 
@@ -295,7 +299,7 @@ class DatabaseSeeder extends Seeder
         ]);
         $penghuniBaru = Penghuni::create(['user_id' => $userBaru->id, 'alamat_asal' => 'Yogyakarta', 'kontak_darurat' => 'Ibu', 'no_darurat' => '081344556677']);
         $sewaBaru = Sewa::create([
-            'penghuni_id' => $penghuniBaru->id, 'kamar_id' => $kamar['B2']->id, 'tanggal_masuk' => now()->startOfDay(),
+            'penghuni_id' => $penghuniBaru->id, 'kamar_id' => $kamar['B2']->id, 'tanggal_masuk' => now()->startOfDay(), 'tanggal_berakhir' => now()->startOfDay()->addYear()->subDay(),
             'harga_sewa' => 2000000, 'status' => StatusSewa::Aktif,
         ]);
         $kamar['B2']->update(['status' => StatusKamar::Terisi]);

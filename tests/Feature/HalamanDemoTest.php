@@ -1,0 +1,55 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Penghuni;
+use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\TestCase;
+
+/**
+ * Smoke test: semua halaman terbuka tanpa error dengan data demo seeder.
+ */
+class HalamanDemoTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected bool $seed = true;
+
+    protected string $seeder = DatabaseSeeder::class;
+
+    /** @return array<string, array{string}> */
+    public static function halamanAdmin(): array
+    {
+        return collect([
+            'admin.dashboard', 'admin.kamar.index', 'admin.penghuni.index', 'admin.daftar-tunggu.index',
+            'admin.pembayaran.index', 'admin.inventaris.index', 'admin.inventaris.riwayat', 'admin.laporan-kerusakan.index',
+            'admin.calon-penghuni.index', 'admin.kebersihan.index', 'admin.notifikasi', 'admin.akun',
+        ])->mapWithKeys(fn ($r) => [$r => [$r]])->all();
+    }
+
+    #[DataProvider('halamanAdmin')]
+    public function test_admin_page_renders_for_pemilik_and_penjaga(string $route): void
+    {
+        foreach (['pemilik@renatha.id', 'penjaga@renatha.id'] as $email) {
+            $this->actingAs(User::query()->where('email', $email)->firstOrFail())
+                ->get(route($route))
+                ->assertOk();
+        }
+    }
+
+    public function test_resident_detail_and_tabs_render(): void
+    {
+        $pemilik = User::query()->where('email', 'pemilik@renatha.id')->firstOrFail();
+
+        foreach (Penghuni::all() as $penghuni) {
+            $this->actingAs($pemilik)->get(route('admin.penghuni.show', $penghuni))->assertOk();
+        }
+
+        foreach (['calon', 'riwayat'] as $tab) {
+            $this->actingAs($pemilik)->get(route('admin.penghuni.index', ['tab' => $tab]))->assertOk();
+        }
+    }
+}

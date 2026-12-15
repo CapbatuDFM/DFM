@@ -16,7 +16,7 @@ class Kamar extends Model
 
     protected $table = 'kamar';
 
-    protected $fillable = ['kode_kamar', 'tipe_kamar_id', 'lantai', 'status'];
+    protected $fillable = ['kode_kamar', 'tipe_kamar_id', 'lantai', 'status', 'catatan'];
 
     protected function casts(): array
     {

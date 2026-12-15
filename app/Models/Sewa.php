@@ -3,11 +3,11 @@
 namespace App\Models;
 
 use App\Enums\StatusSewa;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Carbon;
 
 class Sewa extends Model
 {
@@ -15,12 +15,13 @@ class Sewa extends Model
 
     protected $table = 'sewa';
 
-    protected $fillable = ['penghuni_id', 'kamar_id', 'tanggal_masuk', 'tanggal_keluar', 'harga_sewa', 'status'];
+    protected $fillable = ['penghuni_id', 'kamar_id', 'tanggal_masuk', 'tanggal_berakhir', 'tanggal_keluar', 'harga_sewa', 'status'];
 
     protected function casts(): array
     {
         return [
             'tanggal_masuk' => 'date',
+            'tanggal_berakhir' => 'date',
             'tanggal_keluar' => 'date',
             'harga_sewa' => 'decimal:2',
             'status' => StatusSewa::class,
@@ -42,26 +43,33 @@ class Sewa extends Model
         return $this->hasMany(Tagihan::class)->orderByDesc('periode');
     }
 
-    /**
-     * Kontrak dihitung tahunan dari tanggal masuk (12 bulan), diperpanjang otomatis
-     * selama sewa masih aktif.
-     */
-    public function kontrakBerakhir(): Carbon
+    public function scopeAktif(Builder $query): Builder
     {
-        $akhir = $this->tanggal_masuk->copy()->addYear();
-
-        while ($akhir->isPast() && $this->status === StatusSewa::Aktif) {
-            $akhir->addYear();
-        }
-
-        return $this->tanggal_keluar ?? $akhir;
+        return $query->where('status', StatusSewa::Aktif);
     }
 
-    /** Bulan ke-berapa dalam kontrak berjalan (1–12). */
-    public function bulanKontrakBerjalan(): int
+    /** Lama kontrak dalam bulan. */
+    public function lamaBulan(): int
     {
-        $mulai = $this->kontrakBerakhir()->copy()->subYear();
+        return max(1, (int) round($this->tanggal_masuk->diffInMonths($this->tanggal_berakhir->copy()->addDay())));
+    }
 
-        return min(12, max(1, (int) $mulai->diffInMonths(now()) + 1));
+    /** Bulan ke-berapa kontrak sedang berjalan. */
+    public function bulanBerjalan(): int
+    {
+        return min($this->lamaBulan(), max(1, (int) $this->tanggal_masuk->diffInMonths(now()) + 1));
+    }
+
+    /** Persentase kontrak yang sudah berjalan (0–100). */
+    public function persenBerjalan(): int
+    {
+        $total = max(1, $this->tanggal_masuk->diffInDays($this->tanggal_berakhir));
+
+        return (int) min(100, max(0, round($this->tanggal_masuk->diffInDays(now()) / $total * 100)));
+    }
+
+    public function sisaHari(): int
+    {
+        return (int) now()->startOfDay()->diffInDays($this->tanggal_berakhir, false);
     }
 }

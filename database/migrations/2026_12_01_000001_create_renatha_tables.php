@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Schema;
  * - daftar_tunggu.ditawarkan_pada (kapan kamar ditawarkan ke antrean #1).
  * - laporan_kerusakan.catatan_penanganan (catatan dari penjaga ke penyewa).
  * - notifikasi.tautan (halaman tujuan saat notifikasi diklik).
+ * - kamar.catatan (mis. alasan perbaikan).
+ * - sewa.tanggal_berakhir (akhir kontrak sesuai "lama sewa" di form Tambah penghuni).
  */
 return new class extends Migration
 {
@@ -33,6 +35,7 @@ return new class extends Migration
             $table->foreignId('tipe_kamar_id')->constrained('tipe_kamar');
             $table->unsignedTinyInteger('lantai');
             $table->string('status', 20)->default('kosong')->index();
+            $table->string('catatan')->nullable();
             $table->timestamps();
         });
 
@@ -99,6 +102,7 @@ return new class extends Migration
             $table->foreignId('penghuni_id')->constrained('penghuni')->cascadeOnDelete();
             $table->foreignId('kamar_id')->constrained('kamar');
             $table->date('tanggal_masuk');
+            $table->date('tanggal_berakhir');
             $table->date('tanggal_keluar')->nullable();
             $table->decimal('harga_sewa', 12, 2);
             $table->string('status', 20)->default('aktif')->index();

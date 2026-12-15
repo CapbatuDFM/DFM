@@ -1,7 +1,6 @@
 <x-layouts.admin judul="Inventaris barang">
     @php
-        // Kembalikan action form setelah validasi gagal, hanya jika URL internal panel admin.
-        $aksiLama = str_starts_with((string) old('_aksi'), url('/admin')) ? old('_aksi') : '';
+        $aksiLama = aksi_lama();
     @endphp
     <div class="flex flex-col gap-4"
          x-data="{ barang: {}, jenis: @js(old('jenis', 'keluar')), aksiTransaksi: '', aksiEdit: '',

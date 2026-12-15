@@ -65,3 +65,26 @@ if (! function_exists('format_hp')) {
         return implode('-', array_filter([substr($angka, 0, 4), substr($angka, 4, 4), substr($angka, 8)]));
     }
 }
+
+if (! function_exists('rupiah_singkat')) {
+    /** "Rp 2 jt", "Rp 2,5 jt" (dipakai di kartu kamar & landing page). */
+    function rupiah_singkat(int|float|string|null $nilai): string
+    {
+        $juta = (float) $nilai / 1_000_000;
+
+        return 'Rp '.rtrim(rtrim(number_format($juta, 1, ',', '.'), '0'), ',').' jt';
+    }
+}
+
+if (! function_exists('aksi_lama')) {
+    /**
+     * Action form modal yang dikirim ulang lewat input "_aksi" setelah validasi gagal.
+     * Hanya URL internal aplikasi yang diterima.
+     */
+    function aksi_lama(): string
+    {
+        $aksi = (string) old('_aksi');
+
+        return str_starts_with($aksi, url('/').'/') ? $aksi : '';
+    }
+}
