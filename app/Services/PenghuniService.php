@@ -27,6 +27,7 @@ class PenghuniService
     public function __construct(
         private TagihanService $tagihan,
         private NotifikasiService $notifikasi,
+        private DaftarTungguService $daftarTunggu,
     ) {}
 
     /**
@@ -87,6 +88,10 @@ class PenghuniService
 
             if ($masuk->lte(now()->endOfMonth())) {
                 $this->tagihan->buatUntuk($sewa, $masuk->copy()->startOfMonth());
+            }
+
+            if ($calon) {
+                $this->daftarTunggu->susunUlangPosisi();
             }
 
             return $penghuni;

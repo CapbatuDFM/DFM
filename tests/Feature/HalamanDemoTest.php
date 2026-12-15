@@ -16,9 +16,12 @@ class HalamanDemoTest extends TestCase
 {
     use RefreshDatabase;
 
-    protected bool $seed = true;
+    protected function setUp(): void
+    {
+        parent::setUp();
 
-    protected string $seeder = DatabaseSeeder::class;
+        $this->seed(DatabaseSeeder::class);
+    }
 
     /** @return array<string, array{string}> */
     public static function halamanAdmin(): array
@@ -51,5 +54,14 @@ class HalamanDemoTest extends TestCase
         foreach (['calon', 'riwayat'] as $tab) {
             $this->actingAs($pemilik)->get(route('admin.penghuni.index', ['tab' => $tab]))->assertOk();
         }
+
+        $this->actingAs($pemilik)->get(route('admin.calon-penghuni.index', ['tab' => 'selesai']))->assertOk();
+    }
+
+    public function test_public_pages_render(): void
+    {
+        $this->get(route('beranda'))->assertOk()->assertSee('pilih kamar')->assertSee('Kamar Size L');
+        $this->get(route('daftar'))->assertOk();
+        $this->get(route('cek-status'))->assertOk();
     }
 }

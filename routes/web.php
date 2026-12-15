@@ -1,17 +1,37 @@
 <?php
 
 use App\Http\Controllers\Admin\AkunController;
+use App\Http\Controllers\Admin\CalonPenghuniController;
+use App\Http\Controllers\Admin\DaftarTungguController;
 use App\Http\Controllers\Admin\InventarisController;
 use App\Http\Controllers\Admin\KamarController;
 use App\Http\Controllers\Admin\PenghuniController;
+use App\Http\Controllers\Publik\BerandaController;
+use App\Http\Controllers\Publik\CekStatusController;
+use App\Http\Controllers\Publik\PendaftaranController;
 use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Halaman publik (calon penghuni)
+| Halaman publik (calon penghuni, tanpa akun)
 |--------------------------------------------------------------------------
 */
-Route::view('/', 'publik.segera')->name('beranda');
+Route::get('/', BerandaController::class)->name('beranda');
+
+Route::controller(PendaftaranController::class)->group(function () {
+    Route::get('daftar', 'dataDiri')->name('daftar');
+    Route::post('daftar', 'simpanDataDiri')->middleware('throttle:publik')->name('daftar.simpan');
+    Route::get('daftar/jadwal', 'jadwal')->name('daftar.jadwal');
+    Route::post('daftar/jadwal', 'simpanJadwal')->middleware('throttle:publik')->name('daftar.jadwal.simpan');
+    Route::get('daftar/selesai', 'selesai')->name('daftar.selesai');
+});
+
+Route::controller(CekStatusController::class)->group(function () {
+    Route::get('cek-status', 'show')->name('cek-status');
+    Route::post('cek-status', 'cek')->middleware('throttle:publik')->name('cek-status.cek');
+    Route::post('cek-status/dp', 'unggahDp')->middleware('throttle:publik')->name('cek-status.dp');
+    Route::post('cek-status/keluar', 'keluar')->name('cek-status.keluar');
+});
 
 /*
 |--------------------------------------------------------------------------
@@ -45,13 +65,22 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:pemilik,penjag
     Route::post('akun/penjaga/{penjaga}/reset-sandi', [AkunController::class, 'resetSandiPenjaga'])->name('akun.penjaga.reset-sandi');
     Route::post('akun/penjaga/{penjaga}/aktif', [AkunController::class, 'aktifPenjaga'])->name('akun.penjaga.aktif');
 
+    // Calon penghuni & daftar tunggu (UC26–28, UC35–36)
+    Route::get('calon-penghuni', [CalonPenghuniController::class, 'index'])->name('calon-penghuni.index');
+    Route::post('calon-penghuni/{calon}/survei-selesai', [CalonPenghuniController::class, 'surveiSelesai'])->name('calon-penghuni.survei-selesai');
+    Route::post('calon-penghuni/{calon}/batal', [CalonPenghuniController::class, 'batal'])->name('calon-penghuni.batal');
+    Route::post('pembayaran-dp/{dp}/verifikasi', [CalonPenghuniController::class, 'verifikasiDp'])->name('calon-penghuni.verifikasi-dp');
+    Route::get('pembayaran-dp/{dp}/bukti', [CalonPenghuniController::class, 'buktiDp'])->name('calon-penghuni.bukti-dp');
+    Route::get('daftar-tunggu', [DaftarTungguController::class, 'index'])->name('daftar-tunggu.index');
+    Route::post('daftar-tunggu/{antrean}/tawarkan/{kamar}', [DaftarTungguController::class, 'tawarkan'])->name('daftar-tunggu.tawarkan');
+    Route::post('daftar-tunggu/{antrean}/batal-tawaran', [DaftarTungguController::class, 'batalTawaran'])->name('daftar-tunggu.batal-tawaran');
+    Route::post('daftar-tunggu/{antrean}/keluarkan', [DaftarTungguController::class, 'keluarkan'])->name('daftar-tunggu.keluarkan');
+
     // Modul yang belum dibangun.
     foreach ([
         'dashboard' => 'Dashboard',
-        'daftar-tunggu.index' => 'Daftar tunggu',
         'pembayaran.index' => 'Pembayaran',
         'laporan-kerusakan.index' => 'Laporan kerusakan',
-        'calon-penghuni.index' => 'Calon penghuni',
         'kebersihan.index' => 'Kebersihan',
         'laporan.index' => 'Laporan',
         'notifikasi' => 'Notifikasi',
