@@ -70,7 +70,7 @@ class CekStatusController extends Controller
 
         $service->unggahDp($calon, $request->file('bukti_transfer'), $nominal > 0 ? $nominal : (float) $data['jumlah'], $data['tanggal_bayar']);
 
-        return to_route('cek-status')->with('sukses', 'Bukti DP terkirim dan sedang diperiksa pemilik.');
+        return to_route('cek-status')->with('sukses', 'Bukti DP terkirim dan sedang diperiksa manager.');
     }
 
     public function keluar(Request $request): RedirectResponse

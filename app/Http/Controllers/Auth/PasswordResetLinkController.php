@@ -10,8 +10,8 @@ use Illuminate\Support\Facades\Password;
 use Illuminate\View\View;
 
 /**
- * Lupa sandi pemilik: tautan reset dikirim ke email.
- * Penjaga minta reset ke pemilik; penyewa minta reset ke penjaga.
+ * Lupa sandi manager: tautan reset dikirim ke email.
+ * Penjaga minta reset ke manager; penyewa minta reset ke penjaga.
  */
 class PasswordResetLinkController extends Controller
 {
@@ -26,10 +26,10 @@ class PasswordResetLinkController extends Controller
 
         Password::sendResetLink([
             'email' => strtolower($request->string('email')),
-            'role' => Role::Pemilik->value,
+            'role' => Role::Manager->value,
         ]);
 
         // Pesan sama untuk semua email supaya tidak membocorkan akun mana yang terdaftar.
-        return back()->with('status', 'Jika email tersebut terdaftar sebagai pemilik, tautan atur ulang sandi sudah dikirim.');
+        return back()->with('status', 'Jika email tersebut terdaftar sebagai manager, tautan atur ulang sandi sudah dikirim.');
     }
 }

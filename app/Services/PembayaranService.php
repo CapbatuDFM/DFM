@@ -25,7 +25,7 @@ class PembayaranService
         private NotifikasiService $notifikasi,
     ) {}
 
-    /** Penyewa mengunggah bukti transfer → menunggu verifikasi pemilik. */
+    /** Penyewa mengunggah bukti transfer → menunggu verifikasi manager. */
     public function unggahBukti(Tagihan $tagihan, UploadedFile $bukti, float $jumlah, string $tanggalBayar): Pembayaran
     {
         if (! $tagihan->bisaDibayar()) {
@@ -48,7 +48,7 @@ class PembayaranService
 
         $tagihan->loadMissing('sewa.penghuni.user', 'sewa.kamar');
         $this->notifikasi->keRole(
-            Role::Pemilik,
+            Role::Manager,
             'Bukti bayar sewa masuk',
             "{$tagihan->sewa->penghuni->user->nama} (kamar {$tagihan->sewa->kamar->kode_kamar}) mengirim bukti transfer ".rupiah($jumlah)." untuk {$tagihan->namaPeriode()}.",
             'pembayaran',
@@ -58,15 +58,15 @@ class PembayaranService
         return $pembayaran;
     }
 
-    /** Pemilik menyetujui bukti transfer: tagihan lunas dan kuitansi terbit. */
-    public function setujui(Pembayaran $pembayaran, User $pemilik): void
+    /** Manager menyetujui bukti transfer: tagihan lunas dan kuitansi terbit. */
+    public function setujui(Pembayaran $pembayaran, User $manager): void
     {
         $this->pastikanMenunggu($pembayaran);
 
-        DB::transaction(function () use ($pembayaran, $pemilik) {
+        DB::transaction(function () use ($pembayaran, $manager) {
             $pembayaran->update([
                 'status_verifikasi' => StatusPembayaran::Disetujui,
-                'diverifikasi_oleh' => $pemilik->id,
+                'diverifikasi_oleh' => $manager->id,
                 'no_kuitansi' => $this->kuitansi->nomorBaru(),
             ]);
             $pembayaran->tagihan->update(['status' => StatusTagihan::Lunas]);
@@ -82,15 +82,15 @@ class PembayaranService
         );
     }
 
-    /** Pemilik menolak bukti transfer dengan alasan; penyewa bisa mengunggah ulang. */
-    public function tolak(Pembayaran $pembayaran, User $pemilik, string $alasan): void
+    /** Manager menolak bukti transfer dengan alasan; penyewa bisa mengunggah ulang. */
+    public function tolak(Pembayaran $pembayaran, User $manager, string $alasan): void
     {
         $this->pastikanMenunggu($pembayaran);
 
-        DB::transaction(function () use ($pembayaran, $pemilik, $alasan) {
+        DB::transaction(function () use ($pembayaran, $manager, $alasan) {
             $pembayaran->update([
                 'status_verifikasi' => StatusPembayaran::Ditolak,
-                'diverifikasi_oleh' => $pemilik->id,
+                'diverifikasi_oleh' => $manager->id,
                 'alasan_tolak' => $alasan,
             ]);
             $pembayaran->tagihan->update(['status' => $this->tagihan->statusBelumLunas($pembayaran->tagihan)]);
@@ -106,19 +106,19 @@ class PembayaranService
         );
     }
 
-    /** UC38: pemilik mencatat pembayaran tunai / pelunasan, lalu penjaga & penyewa diberi tahu. */
-    public function catatTunai(Tagihan $tagihan, User $pemilik, string $tanggalBayar): Pembayaran
+    /** UC38: manager mencatat pembayaran tunai / pelunasan, lalu penjaga & penyewa diberi tahu. */
+    public function catatTunai(Tagihan $tagihan, User $manager, string $tanggalBayar): Pembayaran
     {
         if ($tagihan->sudahLunas()) {
             throw ValidationException::withMessages(['tagihan_id' => 'Tagihan ini sudah lunas.']);
         }
 
-        $pembayaran = DB::transaction(function () use ($tagihan, $pemilik, $tanggalBayar) {
+        $pembayaran = DB::transaction(function () use ($tagihan, $manager, $tanggalBayar) {
             // Bukti transfer yang masih menunggu dianggap tidak berlaku lagi.
             $tagihan->pembayaran()->where('status_verifikasi', StatusPembayaran::Menunggu)->update([
                 'status_verifikasi' => StatusPembayaran::Ditolak,
                 'alasan_tolak' => 'Dibayar tunai',
-                'diverifikasi_oleh' => $pemilik->id,
+                'diverifikasi_oleh' => $manager->id,
             ]);
             $tagihan->update(['status' => StatusTagihan::Lunas]);
 
@@ -127,7 +127,7 @@ class PembayaranService
                 'jumlah' => $tagihan->jumlah,
                 'metode' => MetodeBayar::Tunai,
                 'status_verifikasi' => StatusPembayaran::Disetujui,
-                'diverifikasi_oleh' => $pemilik->id,
+                'diverifikasi_oleh' => $manager->id,
                 'no_kuitansi' => $this->kuitansi->nomorBaru(),
             ]);
         });
@@ -137,7 +137,7 @@ class PembayaranService
 
         $this->notifikasi->keRole(
             Role::Penjaga,
-            'Pelunasan dicatat pemilik',
+            'Pelunasan dicatat manager',
             "Sewa {$tagihan->namaPeriode()} {$nama} (kamar {$tagihan->sewa->kamar->kode_kamar}) sudah lunas, dibayar tunai.",
             'pembayaran',
             route('admin.pembayaran.index', ['periode' => $tagihan->periode], false),

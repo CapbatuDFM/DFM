@@ -1,6 +1,8 @@
 @AGENTS.md
 
-> Catatan lingkungan: gunakan PHP Herd di `C:/Users/malvi/.config/herd-lite/bin` (PHP 8.5, ada ekstensi gd). `php` di `C:/xampp/php` rusak. Database lokal: SQLite (pindah ke MySQL cukup lewat `.env`). Placeholder data kos dibaca dari `config/renatha.php` / `.env` (`RENATHA_*`).
+> Catatan lingkungan: PHP XAMPP (`C:/xampp/php`, PHP 8.5, ekstensi gd + zip sudah aktif) dan MySQL XAMPP, database `renatha_living`. Test tetap memakai SQLite in-memory (phpunit.xml). Placeholder data kos dibaca dari `config/renatha.php` / `.env` (`RENATHA_*`).
+
+> **Keputusan pengguna (15 Des 2026): peran "Pemilik" diganti "Manager"** di seluruh kode dan UI (role `manager`, gate `manager`, akun `manager@renatha.id`). Di dokumen kit (`docs/`) dan di bawah ini, baca "Pemilik" sebagai Manager.
 
 # CLAUDE.md — Sistem Informasi Manajemen Kos Renatha Living
 

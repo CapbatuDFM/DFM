@@ -35,10 +35,10 @@ class AppServiceProvider extends ServiceProvider
     {
         Carbon::setLocale('id');
 
-        /** Aksi khusus pemilik (verifikasi keuangan, laporan, reset sandi penjaga). */
-        Gate::define('pemilik', fn (User $user): bool => $user->isPemilik());
+        /** Aksi khusus manager (verifikasi keuangan, laporan, reset sandi penjaga). */
+        Gate::define('manager', fn (User $user): bool => $user->isManager());
 
-        /** Pemilik & penjaga (generalisasi aktor). */
+        /** Manager & penjaga (generalisasi aktor). */
         Gate::define('pengelola', fn (User $user): bool => $user->isPengelola());
 
         RateLimiter::for('publik', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));

@@ -8,7 +8,7 @@
     $langkah = [
         ['Tagihan terbit', tanggal($tagihan->created_at, 'j M Y, H.i'), 'selesai'],
         ['Bukti transfer dikirim', $bayar && ! $ditolak ? ($bayar->metode === \App\Enums\MetodeBayar::Tunai ? 'Dibayar tunai' : tanggal($bayar->created_at, 'j M Y, H.i')) : 'Belum ada bukti', $bayar && ! $ditolak ? 'selesai' : 'aktif'],
-        ['Diperiksa pemilik kos', $lunas ? tanggal($bayar->updated_at, 'j M Y, H.i') : ($ditolak ? 'Ditolak, unggah ulang' : ($bayar ? 'Sedang menunggu' : '-')), $lunas ? 'selesai' : ($bayar && ! $ditolak ? 'aktif' : 'nanti')],
+        ['Diperiksa manager kos', $lunas ? tanggal($bayar->updated_at, 'j M Y, H.i') : ($ditolak ? 'Ditolak, unggah ulang' : ($bayar ? 'Sedang menunggu' : '-')), $lunas ? 'selesai' : ($bayar && ! $ditolak ? 'aktif' : 'nanti')],
         ['Lunas dan kuitansi terbit', $lunas ? $bayar->no_kuitansi : 'Muncul di riwayat pembayaran', $lunas ? 'selesai' : 'nanti'],
     ];
 @endphp
@@ -25,7 +25,7 @@
         @else
             <div class="w-16 h-16 rounded-full bg-warning-soft flex items-center justify-center"><x-icon name="clock" size="32" stroke="#7A4B00" /></div>
             <div class="text-xl font-extrabold">Bukti terkirim</div>
-            <div class="text-sm text-muted leading-normal">Pemilik kos akan memeriksa bukti Anda, biasanya kurang dari 1x24 jam.</div>
+            <div class="text-sm text-muted leading-normal">Manager kos akan memeriksa bukti Anda, biasanya kurang dari 1x24 jam.</div>
         @endif
         <x-badge :status="$tagihan->status" />
     </div>
@@ -54,7 +54,7 @@
     @elseif ($tagihan->bisaDibayar())
         <a href="{{ route('penyewa.tagihan.bayar', $tagihan) }}" class="btn btn-gelap btn-besar !h-[50px] gap-2"><x-icon name="upload" stroke="#FFFFFF" />Unggah ulang bukti</a>
     @else
-        <div class="bg-[#FDF0EA] border border-[#F5C9B3] rounded-[20px] px-[18px] py-4 text-[13px] leading-normal"><b>Jika ditolak</b>, alasan dari pemilik muncul di sini (misalnya nominal kurang) dan Anda bisa mengunggah ulang.</div>
+        <div class="bg-[#FDF0EA] border border-[#F5C9B3] rounded-[20px] px-[18px] py-4 text-[13px] leading-normal"><b>Jika ditolak</b>, alasan dari manager muncul di sini (misalnya nominal kurang) dan Anda bisa mengunggah ulang.</div>
     @endif
     <a href="{{ route('penyewa.beranda') }}" class="btn btn-garis-primer">Kembali ke beranda</a>
 </x-layouts.penyewa>

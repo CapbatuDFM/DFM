@@ -66,9 +66,9 @@ class StokService
     {
         $pesan = "{$barang->nama_barang} tinggal {$barang->stok} {$barang->satuan} (minimum {$barang->stok_minimum}). Segera restock.";
 
-        $this->notifikasi->keRole(Role::Pemilik, 'Stok menipis', $pesan, 'stok', route('admin.inventaris.index', absolute: false));
+        $this->notifikasi->keRole(Role::Manager, 'Stok menipis', $pesan, 'stok', route('admin.inventaris.index', absolute: false));
 
-        User::query()->where('role', Role::Pemilik)->where('status_aktif', true)->whereNotNull('email')->get()
-            ->each(fn (User $pemilik) => $pemilik->notify(new StokMenipis($barang)));
+        User::query()->where('role', Role::Manager)->where('status_aktif', true)->whereNotNull('email')->get()
+            ->each(fn (User $manager) => $manager->notify(new StokMenipis($barang)));
     }
 }

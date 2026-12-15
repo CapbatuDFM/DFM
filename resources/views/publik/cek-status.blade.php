@@ -42,7 +42,7 @@
                     $survei?->status === StatusSurvei::Selesai ? 'selesai' : ($s === StatusCalon::Daftar ? 'aktif' : 'nanti')],
                 ['Bukti DP dikirim', $dp && ! $dpDitolak ? tanggal($dp->created_at, 'j M, H.i') : 'Menunggu Anda',
                     in_array($s, [StatusCalon::Dp, StatusCalon::Antre, StatusCalon::JadiPenghuni], true) && ! $dpDitolak ? 'selesai' : ($s === StatusCalon::Survei || $dpDitolak ? 'aktif' : 'nanti')],
-                ['DP diverifikasi pemilik', $dp?->status_verifikasi === StatusVerifikasiDp::Diterima ? tanggal($dp->updated_at, 'j M, H.i') : 'Setelah bukti diperiksa',
+                ['DP diverifikasi manager', $dp?->status_verifikasi === StatusVerifikasiDp::Diterima ? tanggal($dp->updated_at, 'j M, H.i') : 'Setelah bukti diperiksa',
                     $dp?->status_verifikasi === StatusVerifikasiDp::Diterima ? 'selesai' : ($s === StatusCalon::Dp && ! $dpDitolak ? 'aktif' : 'nanti')],
                 ['Masuk kamar dan dapat akun penyewa', 'Saat kamar tersedia dan pelunasan',
                     $s === StatusCalon::JadiPenghuni ? 'selesai' : ($s === StatusCalon::Antre ? 'aktif' : 'nanti')],
@@ -84,11 +84,11 @@
                 @csrf
                 <h2 class="m-0 text-lg font-bold">{{ $dpDitolak ? 'Bukti DP ditolak, unggah ulang' : 'Bayar DP untuk masuk daftar tunggu' }}</h2>
                 @if ($dpDitolak)
-                    <div class="banner banner-merah !py-3 text-[13px]">Bukti sebelumnya tidak bisa diverifikasi pemilik. Pastikan foto jelas dan nominal sesuai.</div>
+                    <div class="banner banner-merah !py-3 text-[13px]">Bukti sebelumnya tidak bisa diverifikasi manager. Pastikan foto jelas dan nominal sesuai.</div>
                 @endif
                 <div class="bg-surface-2 rounded-xl p-3.5 text-sm leading-[1.7]">
                     <div>Nominal DP: <b>{{ $nominal > 0 ? rupiah($nominal) : '[NOMINAL DP]' }}</b></div>
-                    <div>Transfer ke <b>{{ $bank['nama'] }} · {{ $bank['no_rekening'] }}</b> a.n. {{ placeholder($bank['atas_nama']) ? config('renatha.nama_pemilik') : $bank['atas_nama'] }}</div>
+                    <div>Transfer ke <b>{{ $bank['nama'] }} · {{ $bank['no_rekening'] }}</b> a.n. {{ placeholder($bank['atas_nama']) ? config('renatha.nama_manager') : $bank['atas_nama'] }}</div>
                 </div>
                 @if ($nominal === 0)
                     <div class="field">
@@ -109,7 +109,7 @@
                 </label>
                 <x-error for="bukti_transfer" />
                 <button type="submit" class="btn btn-besar" :class="nama ? 'btn-gelap' : 'bg-[#CCCFD2] !text-slate'">Kirim bukti DP</button>
-                <div class="text-[13px] text-muted">Urutan daftar tunggu dihitung dari tanggal DP diverifikasi pemilik.</div>
+                <div class="text-[13px] text-muted">Urutan daftar tunggu dihitung dari tanggal DP diverifikasi manager.</div>
             </form>
         @elseif ($s === StatusCalon::Daftar)
             <section class="bg-[#FEF7E8] rounded-[20px] border border-[#F3D9A4] p-5 text-[15px] leading-normal">
@@ -117,7 +117,7 @@
             </section>
         @elseif ($s === StatusCalon::Dp)
             <section class="bg-[#FEF7E8] rounded-[20px] border border-[#F3D9A4] p-5 text-[15px] leading-normal">
-                Bukti DP <b>{{ rupiah($dp->jumlah) }}</b> terkirim dan sedang diperiksa pemilik.
+                Bukti DP <b>{{ rupiah($dp->jumlah) }}</b> terkirim dan sedang diperiksa manager.
             </section>
         @elseif ($s === StatusCalon::Antre && $posisi)
             <section class="bg-charcoal text-white rounded-[20px] p-6 flex items-center gap-5">

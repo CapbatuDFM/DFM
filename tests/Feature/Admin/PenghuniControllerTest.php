@@ -97,7 +97,7 @@ class PenghuniControllerTest extends TestCase
 
     public function test_checking_out_closes_lease_frees_room_and_disables_portal_account(): void
     {
-        $pemilik = User::factory()->pemilik()->create();
+        $manager = User::factory()->manager()->create();
         $sewa = Sewa::factory()->create();
 
         $this->actingAs($this->penjaga)
@@ -109,7 +109,7 @@ class PenghuniControllerTest extends TestCase
         $this->assertTrue($sewa->tanggal_keluar->isToday());
         $this->assertSame(StatusKamar::Kosong, $sewa->kamar->status);
         $this->assertFalse($sewa->penghuni->user->status_aktif);
-        $this->assertDatabaseHas('notifikasi', ['user_id' => $pemilik->id, 'judul' => "Kamar {$sewa->kamar->kode_kamar} kosong"]);
+        $this->assertDatabaseHas('notifikasi', ['user_id' => $manager->id, 'judul' => "Kamar {$sewa->kamar->kode_kamar} kosong"]);
     }
 
     public function test_reset_password_issues_temporary_password_that_must_be_changed(): void

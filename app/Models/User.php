@@ -37,9 +37,9 @@ class User extends Authenticatable
         return $this->hasMany(Notifikasi::class)->latest();
     }
 
-    public function isPemilik(): bool
+    public function isManager(): bool
     {
-        return $this->role === Role::Pemilik;
+        return $this->role === Role::Manager;
     }
 
     public function isPenjaga(): bool
@@ -52,10 +52,10 @@ class User extends Authenticatable
         return $this->role === Role::Penyewa;
     }
 
-    /** Pemilik dan penjaga memakai panel admin (pemilik = generalisasi penjaga). */
+    /** Manager dan penjaga memakai panel admin (manager = generalisasi penjaga). */
     public function isPengelola(): bool
     {
-        return $this->isPemilik() || $this->isPenjaga();
+        return $this->isManager() || $this->isPenjaga();
     }
 
     /** Inisial untuk avatar, mis. "Rizky Pratama" → "RP". */
@@ -86,7 +86,7 @@ class User extends Authenticatable
         return str_starts_with($angka, '62') ? '0'.substr($angka, 2) : $angka;
     }
 
-    /** Email untuk reset sandi lewat email (hanya pemilik yang memakai fitur ini). */
+    /** Email untuk reset sandi lewat email (hanya manager yang memakai fitur ini). */
     public function getEmailForPasswordReset(): string
     {
         return (string) $this->email;

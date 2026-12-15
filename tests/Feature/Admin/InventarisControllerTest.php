@@ -77,25 +77,25 @@ class InventarisControllerTest extends TestCase
         $this->assertDatabaseCount('transaksi_barang', 0);
     }
 
-    public function test_stock_reaching_minimum_notifies_pemilik_in_app_and_by_email(): void
+    public function test_stock_reaching_minimum_notifies_manager_in_app_and_by_email(): void
     {
         Notification::fake();
-        $pemilik = User::factory()->pemilik()->create();
+        $manager = User::factory()->manager()->create();
         $barang = Barang::factory()->create(['stok' => 4, 'stok_minimum' => 3]);
 
         $this->actingAs($this->penjaga)->post(route('admin.inventaris.transaksi', $barang), [
             'jenis' => 'keluar', 'jumlah' => 1, 'tanggal' => today()->toDateString(),
         ]);
 
-        $this->assertDatabaseHas('notifikasi', ['user_id' => $pemilik->id, 'jenis' => 'stok']);
+        $this->assertDatabaseHas('notifikasi', ['user_id' => $manager->id, 'jenis' => 'stok']);
         $this->assertDatabaseMissing('notifikasi', ['user_id' => $this->penjaga->id]);
-        Notification::assertSentTo($pemilik, StokMenipis::class);
+        Notification::assertSentTo($manager, StokMenipis::class);
     }
 
     public function test_stock_above_minimum_sends_no_warning(): void
     {
         Notification::fake();
-        User::factory()->pemilik()->create();
+        User::factory()->manager()->create();
         $barang = Barang::factory()->create(['stok' => 10, 'stok_minimum' => 3]);
 
         $this->actingAs($this->penjaga)->post(route('admin.inventaris.transaksi', $barang), [

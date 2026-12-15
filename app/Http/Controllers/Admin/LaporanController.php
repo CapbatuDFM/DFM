@@ -13,7 +13,7 @@ use Maatwebsite\Excel\Facades\Excel;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
- * UC42 Lihat Laporan «extend» UC43 Export Laporan (khusus pemilik).
+ * UC42 Lihat Laporan «extend» UC43 Export Laporan (khusus manager).
  */
 class LaporanController extends Controller
 {

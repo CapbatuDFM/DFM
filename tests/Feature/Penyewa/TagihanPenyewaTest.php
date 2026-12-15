@@ -19,7 +19,7 @@ class TagihanPenyewaTest extends TestCase
     public function test_tenant_uploads_transfer_proof_and_owner_is_notified(): void
     {
         Storage::fake('local');
-        $pemilik = User::factory()->pemilik()->create();
+        $manager = User::factory()->manager()->create();
         $tagihan = Tagihan::factory()->create();
         $penyewa = $tagihan->sewa->penghuni->user;
 
@@ -38,7 +38,7 @@ class TagihanPenyewaTest extends TestCase
         $this->assertEquals(2000000, $pembayaran->jumlah);
         Storage::disk('local')->assertExists($pembayaran->bukti_transfer);
         $this->assertSame(StatusTagihan::Menunggu, $tagihan->refresh()->status);
-        $this->assertSame(1, $pemilik->notifikasi()->count());
+        $this->assertSame(1, $manager->notifikasi()->count());
     }
 
     public function test_tenant_cannot_pay_or_view_another_tenants_bill(): void

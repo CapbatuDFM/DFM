@@ -29,9 +29,9 @@ class UserFactory extends Factory
         ];
     }
 
-    public function pemilik(): static
+    public function manager(): static
     {
-        return $this->state(fn () => ['role' => Role::Pemilik]);
+        return $this->state(fn () => ['role' => Role::Manager]);
     }
 
     public function penjaga(): static

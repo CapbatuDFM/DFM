@@ -70,7 +70,7 @@ class PendaftaranCalonTest extends TestCase
     {
         Storage::fake('local');
         config(['renatha.nominal_dp' => 500000]);
-        $pemilik = User::factory()->pemilik()->create();
+        $manager = User::factory()->manager()->create();
         $calon = CalonPenghuni::factory()->status(StatusCalon::Survei)->create();
 
         $this->withSession(['cek_calon' => $calon->id])
@@ -85,7 +85,7 @@ class PendaftaranCalonTest extends TestCase
         $this->assertSame(StatusVerifikasiDp::Menunggu, $dp->status_verifikasi);
         Storage::disk('local')->assertExists($dp->bukti_transfer);
         $this->assertSame(StatusCalon::Dp, $calon->refresh()->status);
-        $this->assertSame(1, $pemilik->notifikasi()->count());
+        $this->assertSame(1, $manager->notifikasi()->count());
     }
 
     public function test_dp_cannot_be_uploaded_before_survey_is_done(): void

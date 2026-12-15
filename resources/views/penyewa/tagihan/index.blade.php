@@ -37,9 +37,9 @@
                 <h2 class="m-0 text-base font-bold">Transfer ke</h2>
                 <div class="bg-surface-2 rounded-xl px-3.5 py-3 text-sm leading-[1.7]">
                     <div class="font-extrabold">{{ $bank['nama'] }} · {{ $bank['no_rekening'] }}</div>
-                    <div>a.n. {{ placeholder($bank['atas_nama']) ? config('renatha.nama_pemilik') : $bank['atas_nama'] }}</div>
+                    <div>a.n. {{ placeholder($bank['atas_nama']) ? config('renatha.nama_manager') : $bank['atas_nama'] }}</div>
                 </div>
-                <div class="text-[13px] text-muted leading-normal">Setelah transfer, foto atau screenshot buktinya lalu unggah di langkah berikutnya. Bayar tunai? Serahkan ke penjaga, status akan diperbarui oleh pemilik.</div>
+                <div class="text-[13px] text-muted leading-normal">Setelah transfer, foto atau screenshot buktinya lalu unggah di langkah berikutnya. Bayar tunai? Serahkan ke penjaga, status akan diperbarui oleh manager.</div>
             </div>
             <a href="{{ route('penyewa.tagihan.bayar', $tagihan) }}" class="btn btn-gelap btn-besar !h-[50px] gap-2">
                 <x-icon name="upload" stroke="#FFFFFF" />Unggah bukti transfer

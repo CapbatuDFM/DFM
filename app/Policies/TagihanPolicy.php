@@ -17,7 +17,7 @@ class TagihanPolicy
         return $user->isPenyewa() && $tagihan->sewa?->penghuni?->user_id === $user->id;
     }
 
-    /** UC09: hanya penyewa pemilik tagihan, dan tagihan masih bisa dibayar. */
+    /** UC09: hanya penyewa manager tagihan, dan tagihan masih bisa dibayar. */
     public function bayar(User $user, Tagihan $tagihan): bool
     {
         return $user->isPenyewa() && $this->view($user, $tagihan) && $tagihan->bisaDibayar();

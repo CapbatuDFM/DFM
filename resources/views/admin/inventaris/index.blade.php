@@ -10,7 +10,7 @@
         @if ($menipis->isNotEmpty())
             <div class="banner banner-oranye">
                 <x-icon name="alert" stroke="#C2410C" class="shrink-0" />
-                <span><b>{{ $menipis->count() }} barang</b> di bawah stok minimum: {{ $menipis->pluck('nama_barang')->join(', ') }}. Notifikasi juga dikirim ke email pemilik.</span>
+                <span><b>{{ $menipis->count() }} barang</b> di bawah stok minimum: {{ $menipis->pluck('nama_barang')->join(', ') }}. Notifikasi juga dikirim ke email manager.</span>
             </div>
         @endif
 

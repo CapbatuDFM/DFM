@@ -15,7 +15,7 @@ class PembayaranControllerTest extends TestCase
 {
     use RefreshDatabase;
 
-    private User $pemilik;
+    private User $manager;
 
     private User $penjaga;
 
@@ -23,7 +23,7 @@ class PembayaranControllerTest extends TestCase
     {
         parent::setUp();
 
-        $this->pemilik = User::factory()->pemilik()->create();
+        $this->manager = User::factory()->manager()->create();
         $this->penjaga = User::factory()->penjaga()->create();
     }
 
@@ -31,13 +31,13 @@ class PembayaranControllerTest extends TestCase
     {
         $pembayaran = Pembayaran::factory()->create();
 
-        $this->actingAs($this->pemilik)
+        $this->actingAs($this->manager)
             ->post(route('admin.pembayaran.setujui', $pembayaran))
             ->assertRedirect();
 
         $pembayaran->refresh();
         $this->assertSame(StatusPembayaran::Disetujui, $pembayaran->status_verifikasi);
-        $this->assertSame($this->pemilik->id, $pembayaran->diverifikasi_oleh);
+        $this->assertSame($this->manager->id, $pembayaran->diverifikasi_oleh);
         $this->assertMatchesRegularExpression('/^KW-\d{6}-0001$/', $pembayaran->no_kuitansi);
         $this->assertSame(StatusTagihan::Lunas, $pembayaran->tagihan->status);
         $this->assertSame(1, $pembayaran->tagihan->sewa->penghuni->user->notifikasi()->count());
@@ -48,11 +48,11 @@ class PembayaranControllerTest extends TestCase
         $tagihan = Tagihan::factory()->status(StatusTagihan::Menunggu)->create(['jatuh_tempo' => today()->addDays(5)]);
         $pembayaran = Pembayaran::factory()->create(['tagihan_id' => $tagihan->id]);
 
-        $this->actingAs($this->pemilik)
+        $this->actingAs($this->manager)
             ->post(route('admin.pembayaran.tolak', $pembayaran), ['alasan_tolak' => ''])
             ->assertSessionHasErrors('alasan_tolak');
 
-        $this->actingAs($this->pemilik)
+        $this->actingAs($this->manager)
             ->post(route('admin.pembayaran.tolak', $pembayaran), ['alasan_tolak' => 'Nominal kurang Rp 500.000'])
             ->assertSessionHasNoErrors();
 
@@ -68,7 +68,7 @@ class PembayaranControllerTest extends TestCase
         $tagihan = Tagihan::factory()->status(StatusTagihan::Menunggu)->create(['jatuh_tempo' => today()->subDays(3)]);
         $pembayaran = Pembayaran::factory()->create(['tagihan_id' => $tagihan->id]);
 
-        $this->actingAs($this->pemilik)->post(route('admin.pembayaran.tolak', $pembayaran), ['alasan_tolak' => 'Foto buram']);
+        $this->actingAs($this->manager)->post(route('admin.pembayaran.tolak', $pembayaran), ['alasan_tolak' => 'Foto buram']);
 
         $this->assertSame(StatusTagihan::Terlambat, $tagihan->refresh()->status);
     }
@@ -94,7 +94,7 @@ class PembayaranControllerTest extends TestCase
         $this->actingAs($this->penjaga)
             ->get(route('admin.pembayaran.index'))
             ->assertOk()
-            ->assertSee('Menunggu pemilik')
+            ->assertSee('Menunggu manager')
             ->assertDontSee('Setujui')
             ->assertDontSee('Catat bayar tunai');
     }
@@ -103,7 +103,7 @@ class PembayaranControllerTest extends TestCase
     {
         $tagihan = Tagihan::factory()->status(StatusTagihan::Terlambat)->create();
 
-        $this->actingAs($this->pemilik)
+        $this->actingAs($this->manager)
             ->post(route('admin.pembayaran.tunai'), ['tagihan_id' => $tagihan->id, 'tanggal_bayar' => today()->toDateString()])
             ->assertRedirect(route('admin.pembayaran.index', ['periode' => $tagihan->periode]));
 
@@ -120,8 +120,8 @@ class PembayaranControllerTest extends TestCase
         $tagihan = Tagihan::factory()->create();
         $lunas = Tagihan::factory()->status(StatusTagihan::Lunas)->create();
 
-        $this->actingAs($this->pemilik)->post(route('admin.pembayaran.pengingat', $tagihan))->assertSessionHasNoErrors();
-        $this->actingAs($this->pemilik)->post(route('admin.pembayaran.pengingat', $lunas))->assertSessionHasErrors('tagihan_id');
+        $this->actingAs($this->manager)->post(route('admin.pembayaran.pengingat', $tagihan))->assertSessionHasNoErrors();
+        $this->actingAs($this->manager)->post(route('admin.pembayaran.pengingat', $lunas))->assertSessionHasErrors('tagihan_id');
 
         $this->assertSame(1, $tagihan->sewa->penghuni->user->notifikasi()->where('jenis', 'tagihan')->count());
         $this->assertSame(0, $lunas->sewa->penghuni->user->notifikasi()->count());
@@ -130,9 +130,9 @@ class PembayaranControllerTest extends TestCase
     public function test_receipt_pdf_is_available_after_approval(): void
     {
         $pembayaran = Pembayaran::factory()->create();
-        $this->actingAs($this->pemilik)->get(route('admin.pembayaran.kuitansi', $pembayaran))->assertNotFound();
+        $this->actingAs($this->manager)->get(route('admin.pembayaran.kuitansi', $pembayaran))->assertNotFound();
 
-        $this->actingAs($this->pemilik)->post(route('admin.pembayaran.setujui', $pembayaran));
+        $this->actingAs($this->manager)->post(route('admin.pembayaran.setujui', $pembayaran));
 
         $this->actingAs($this->penjaga)
             ->get(route('admin.pembayaran.kuitansi', $pembayaran))

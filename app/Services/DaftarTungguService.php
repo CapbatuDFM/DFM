@@ -22,16 +22,16 @@ use Illuminate\Validation\ValidationException;
 class DaftarTungguService
 {
     /** UC35 + UC36: DP diterima → calon otomatis masuk antrean, urut tanggal DP diverifikasi. */
-    public function verifikasiDp(PembayaranDp $dp, bool $diterima, User $pemilik): void
+    public function verifikasiDp(PembayaranDp $dp, bool $diterima, User $manager): void
     {
         if ($dp->status_verifikasi !== StatusVerifikasiDp::Menunggu) {
             throw ValidationException::withMessages(['dp' => 'Bukti DP ini sudah diverifikasi.']);
         }
 
-        DB::transaction(function () use ($dp, $diterima, $pemilik) {
+        DB::transaction(function () use ($dp, $diterima, $manager) {
             $dp->update([
                 'status_verifikasi' => $diterima ? StatusVerifikasiDp::Diterima : StatusVerifikasiDp::Ditolak,
-                'diverifikasi_oleh' => $pemilik->id,
+                'diverifikasi_oleh' => $manager->id,
             ]);
 
             if (! $diterima) {

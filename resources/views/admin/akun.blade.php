@@ -10,7 +10,7 @@
             @method('PUT')
             <h2 class="kartu-judul">Profil saya</h2>
             <div class="field"><label class="label" for="nama">Nama</label><input id="nama" name="nama" class="input" required value="{{ old('nama', $user->nama) }}">@if (old('_form') !== 'penjaga')<x-error for="nama" />@endif</div>
-            <div class="field"><label class="label" for="email">Email (untuk masuk{{ $user->isPemilik() ? ' & reset sandi' : '' }})</label><input id="email" name="email" type="email" class="input" required value="{{ old('email', $user->email) }}">@if (old('_form') !== 'penjaga')<x-error for="email" />@endif</div>
+            <div class="field"><label class="label" for="email">Email (untuk masuk{{ $user->isManager() ? ' & reset sandi' : '' }})</label><input id="email" name="email" type="email" class="input" required value="{{ old('email', $user->email) }}">@if (old('_form') !== 'penjaga')<x-error for="email" />@endif</div>
             <div class="field"><label class="label" for="no_hp">No. HP</label><input id="no_hp" name="no_hp" type="tel" class="input" value="{{ old('no_hp', $user->no_hp ? format_hp($user->no_hp) : '') }}">@if (old('_form') !== 'penjaga')<x-error for="no_hp" />@endif</div>
             <div class="flex flex-wrap gap-2">
                 <button type="submit" class="btn btn-gelap">Simpan profil</button>
@@ -18,7 +18,7 @@
             </div>
         </form>
 
-        @can('pemilik')
+        @can('manager')
             <section class="kartu flex-[2_1_480px]" x-data>
                 <div class="flex flex-wrap justify-between items-center gap-2">
                     <h2 class="kartu-judul">Akun penjaga</h2>

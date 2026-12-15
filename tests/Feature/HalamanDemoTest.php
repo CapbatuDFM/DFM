@@ -34,9 +34,9 @@ class HalamanDemoTest extends TestCase
     }
 
     #[DataProvider('halamanAdmin')]
-    public function test_admin_page_renders_for_pemilik_and_penjaga(string $route): void
+    public function test_admin_page_renders_for_manager_and_penjaga(string $route): void
     {
-        foreach (['pemilik@renatha.id', 'penjaga@renatha.id'] as $email) {
+        foreach (['manager@renatha.id', 'penjaga@renatha.id'] as $email) {
             $this->actingAs(User::query()->where('email', $email)->firstOrFail())
                 ->get(route($route))
                 ->assertOk();
@@ -45,21 +45,21 @@ class HalamanDemoTest extends TestCase
 
     public function test_resident_detail_and_tabs_render(): void
     {
-        $pemilik = User::query()->where('email', 'pemilik@renatha.id')->firstOrFail();
+        $manager = User::query()->where('email', 'manager@renatha.id')->firstOrFail();
 
         foreach (Penghuni::all() as $penghuni) {
-            $this->actingAs($pemilik)->get(route('admin.penghuni.show', $penghuni))->assertOk();
+            $this->actingAs($manager)->get(route('admin.penghuni.show', $penghuni))->assertOk();
         }
 
         foreach (['calon', 'riwayat'] as $tab) {
-            $this->actingAs($pemilik)->get(route('admin.penghuni.index', ['tab' => $tab]))->assertOk();
+            $this->actingAs($manager)->get(route('admin.penghuni.index', ['tab' => $tab]))->assertOk();
         }
 
-        $this->actingAs($pemilik)->get(route('admin.calon-penghuni.index', ['tab' => 'selesai']))->assertOk();
-        $this->actingAs($pemilik)->get(route('admin.laporan-kerusakan.index', ['tab' => 'selesai']))->assertOk();
-        $this->actingAs($pemilik)->get(route('admin.laporan.index', ['dari' => now()->subMonths(4)->toDateString()]))->assertOk();
-        $this->actingAs($pemilik)->get(route('admin.laporan.pdf', ['dari' => now()->subMonths(4)->toDateString()]))->assertOk();
-        $this->actingAs($pemilik)->get(route('admin.laporan.excel'))->assertOk();
+        $this->actingAs($manager)->get(route('admin.calon-penghuni.index', ['tab' => 'selesai']))->assertOk();
+        $this->actingAs($manager)->get(route('admin.laporan-kerusakan.index', ['tab' => 'selesai']))->assertOk();
+        $this->actingAs($manager)->get(route('admin.laporan.index', ['dari' => now()->subMonths(4)->toDateString()]))->assertOk();
+        $this->actingAs($manager)->get(route('admin.laporan.pdf', ['dari' => now()->subMonths(4)->toDateString()]))->assertOk();
+        $this->actingAs($manager)->get(route('admin.laporan.excel'))->assertOk();
     }
 
     public function test_tenant_pages_render(): void
@@ -83,9 +83,9 @@ class HalamanDemoTest extends TestCase
             }
         }
 
-        $pemilik = User::query()->where('email', 'pemilik@renatha.id')->firstOrFail();
+        $manager = User::query()->where('email', 'manager@renatha.id')->firstOrFail();
         foreach ($tagihan->pluck('periode') as $periode) {
-            $this->actingAs($pemilik)->get(route('admin.pembayaran.index', ['periode' => $periode]))->assertOk();
+            $this->actingAs($manager)->get(route('admin.pembayaran.index', ['periode' => $periode]))->assertOk();
         }
     }
 

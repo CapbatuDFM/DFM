@@ -5,7 +5,7 @@
         <x-logo varian="full" alt="Renatha Living" class="h-[72px] w-auto self-start" />
         <div>
             <h1 class="m-0 mb-1.5 text-2xl font-bold">Lupa kata sandi</h1>
-            <p class="m-0 text-sm text-muted leading-relaxed">Khusus <b>pemilik</b>: masukkan email akun, kami kirim tautan untuk membuat sandi baru.</p>
+            <p class="m-0 text-sm text-muted leading-relaxed">Khusus <b>manager</b>: masukkan email akun, kami kirim tautan untuk membuat sandi baru.</p>
         </div>
         @if (session('status'))
             <div class="banner banner-hijau">{{ session('status') }}</div>
@@ -18,7 +18,7 @@
         <button type="submit" class="btn btn-gelap btn-blok !h-12">Kirim tautan atur ulang</button>
         <div class="banner banner-kuning !items-start text-[13px] leading-normal">
             <x-icon name="info" size="18" stroke="#7A4B00" class="shrink-0 mt-0.5" />
-            <span><b>Penjaga</b> minta pemilik mengatur ulang sandi. <b>Penyewa</b> minta penjaga lewat <a href="{{ route('penyewa.lupa-sandi') }}">halaman ini</a>.</span>
+            <span><b>Penjaga</b> minta manager mengatur ulang sandi. <b>Penyewa</b> minta penjaga lewat <a href="{{ route('penyewa.lupa-sandi') }}">halaman ini</a>.</span>
         </div>
         <a href="{{ route('login') }}" class="text-sm font-bold no-underline text-center">Kembali ke halaman masuk</a>
     </form>

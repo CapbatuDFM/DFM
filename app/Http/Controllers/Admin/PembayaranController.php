@@ -21,7 +21,7 @@ use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
- * UC37 Kelola Tagihan Sewa (pemilik; penjaga hanya melihat).
+ * UC37 Kelola Tagihan Sewa (manager; penjaga hanya melihat).
  */
 class PembayaranController extends Controller
 {
@@ -55,7 +55,7 @@ class PembayaranController extends Controller
 
     public function setujui(Request $request, Pembayaran $pembayaran, PembayaranService $service): RedirectResponse
     {
-        Gate::authorize('pemilik');
+        Gate::authorize('manager');
 
         $service->setujui($pembayaran, $request->user());
         $pembayaran->load('tagihan.sewa.penghuni.user');
@@ -81,7 +81,7 @@ class PembayaranController extends Controller
 
     public function pengingat(Tagihan $tagihan, PembayaranService $service): RedirectResponse
     {
-        Gate::authorize('pemilik');
+        Gate::authorize('manager');
 
         $service->kirimPengingat($tagihan);
         $user = $tagihan->sewa->penghuni->user;

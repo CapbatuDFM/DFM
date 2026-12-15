@@ -21,7 +21,7 @@
                 <div class="text-lg font-extrabold tracking-wider font-mono">{{ $info['sandi'] }}</div>
             </div>
         </div>
-        <p class="m-0 text-[13px] text-muted">Sandi ini hanya tampil sekali. Kirimkan ke pemilik akun; ia wajib menggantinya saat login pertama.</p>
+        <p class="m-0 text-[13px] text-muted">Sandi ini hanya tampil sekali. Kirimkan ke pengguna akun ini; ia wajib menggantinya saat login pertama.</p>
         <div class="flex flex-wrap gap-2">
             @if ($user->no_hp)
                 <a href="{{ wa_link($user->no_hp, $pesan) }}" target="_blank" rel="noopener" class="btn btn-gelap">

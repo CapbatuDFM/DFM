@@ -47,11 +47,11 @@ Route::controller(CekStatusController::class)->group(function () {
 
 /*
 |--------------------------------------------------------------------------
-| Panel pengelola (pemilik & penjaga)
+| Panel pengelola (manager & penjaga)
 |--------------------------------------------------------------------------
-| Pemilik = generalisasi penjaga. Aksi khusus pemilik dijaga Gate 'pemilik'.
+| Manager = generalisasi penjaga. Aksi khusus manager dijaga Gate 'manager'.
 */
-Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:pemilik,penjaga', 'wajib.ganti.sandi'])->group(function () {
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:manager,penjaga', 'wajib.ganti.sandi'])->group(function () {
     // Inventaris (UC29–32)
     Route::get('inventaris', [InventarisController::class, 'index'])->name('inventaris.index');
     Route::get('inventaris/riwayat', [InventarisController::class, 'riwayat'])->name('inventaris.riwayat');
@@ -88,7 +88,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:pemilik,penjag
     Route::post('daftar-tunggu/{antrean}/batal-tawaran', [DaftarTungguController::class, 'batalTawaran'])->name('daftar-tunggu.batal-tawaran');
     Route::post('daftar-tunggu/{antrean}/keluarkan', [DaftarTungguController::class, 'keluarkan'])->name('daftar-tunggu.keluarkan');
 
-    // Pembayaran sewa (UC37–41). Aksi verifikasi/tunai/pengingat dijaga Gate 'pemilik'.
+    // Pembayaran sewa (UC37–41). Aksi verifikasi/tunai/pengingat dijaga Gate 'manager'.
     Route::get('pembayaran', [PembayaranController::class, 'index'])->name('pembayaran.index');
     Route::post('pembayaran/tunai', [PembayaranController::class, 'tunai'])->name('pembayaran.tunai');
     Route::post('pembayaran/{pembayaran}/setujui', [PembayaranController::class, 'setujui'])->name('pembayaran.setujui');
@@ -107,7 +107,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:pemilik,penjag
     Route::post('kebersihan/{permintaan}/selesai', [KebersihanController::class, 'selesai'])->name('kebersihan.selesai');
     Route::get('notifikasi', NotifikasiController::class)->name('notifikasi');
 
-    // Dashboard (UC19) dan laporan khusus pemilik (UC42–43; otorisasi di LaporanRequest).
+    // Dashboard (UC19) dan laporan khusus manager (UC42–43; otorisasi di LaporanRequest).
     Route::get('/', DashboardController::class)->name('dashboard');
     Route::get('laporan', [LaporanController::class, 'index'])->name('laporan.index');
     Route::get('laporan/pdf', [LaporanController::class, 'pdf'])->name('laporan.pdf');

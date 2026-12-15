@@ -12,7 +12,7 @@
         ['admin.calon-penghuni.index', 'admin.calon-penghuni.*', 'Calon Penghuni', 'calon-penghuni'],
         ['admin.kebersihan.index', 'admin.kebersihan.*', 'Kebersihan', 'kebersihan'],
     ];
-    if ($user->isPemilik()) {
+    if ($user->isManager()) {
         $menu[] = ['admin.laporan.index', 'admin.laporan.*', 'Laporan', null];
     }
 @endphp
@@ -70,10 +70,10 @@
                     @endif
                 </a>
                 <div class="flex items-center gap-2.5 bg-white border border-line-strong rounded-xl py-1.5 pl-1.5 pr-3.5">
-                    <div class="w-8 h-8 rounded-lg bg-terracotta-soft text-terracotta font-extrabold text-sm flex items-center justify-center">{{ $user->isPemilik() ? 'PK' : 'PJ' }}</div>
+                    <div class="w-8 h-8 rounded-lg bg-terracotta-soft text-terracotta font-extrabold text-sm flex items-center justify-center">{{ $user->isManager() ? 'MK' : 'PJ' }}</div>
                     <div>
-                        <div class="text-sm font-bold">{{ $user->isPemilik() ? 'Pemilik Kos' : 'Penjaga Kos' }}</div>
-                        <div class="text-xs text-muted">{{ $user->isPemilik() ? 'Akses penuh' : 'Input harian' }}</div>
+                        <div class="text-sm font-bold">{{ $user->isManager() ? 'Manager Kos' : 'Penjaga Kos' }}</div>
+                        <div class="text-xs text-muted">{{ $user->isManager() ? 'Akses penuh' : 'Input harian' }}</div>
                     </div>
                 </div>
             </div>

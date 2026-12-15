@@ -9,7 +9,7 @@ class LaporanRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()->can('pemilik');
+        return $this->user()->can('manager');
     }
 
     /** @return array<string, array<int, mixed>> */

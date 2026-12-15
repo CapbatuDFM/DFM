@@ -39,7 +39,7 @@ use Illuminate\Support\Facades\Storage;
  * Semua tanggal relatif terhadap hari ini supaya tampilan selalu "segar".
  *
  * Akun demo (sandi semua: renatha123):
- * - Pemilik : pemilik@renatha.id
+ * - Manager : manager@renatha.id
  * - Penjaga : penjaga@renatha.id
  * - Penyewa : 0812-3301-1043 (Rizky Pratama, kamar 101)
  * - Penyewa baru (wajib ganti sandi): 0813-5521-9087, sandi awal RNL-4821
@@ -48,15 +48,15 @@ class DatabaseSeeder extends Seeder
 {
     public const SANDI_DEMO = 'renatha123';
 
-    private User $pemilik;
+    private User $manager;
 
     private User $penjaga;
 
     public function run(): void
     {
-        $this->pemilik = User::create([
-            'nama' => 'Pemilik Kos', 'email' => 'pemilik@renatha.id', 'no_hp' => '081200000001',
-            'password' => self::SANDI_DEMO, 'role' => Role::Pemilik,
+        $this->manager = User::create([
+            'nama' => 'Manager', 'email' => 'manager@renatha.id', 'no_hp' => '081200000001',
+            'password' => self::SANDI_DEMO, 'role' => Role::Manager,
         ]);
 
         $this->penjaga = User::create([
@@ -223,7 +223,7 @@ class DatabaseSeeder extends Seeder
                     'metode' => $mundur % 2 === 0 ? MetodeBayar::Transfer : MetodeBayar::Tunai,
                     'bukti_transfer' => $mundur % 2 === 0 ? $this->gambarContoh('bukti', 'Bukti transfer '.$tagihan->periode) : null,
                     'status_verifikasi' => StatusPembayaran::Disetujui,
-                    'diverifikasi_oleh' => $this->pemilik->id,
+                    'diverifikasi_oleh' => $this->manager->id,
                     'no_kuitansi' => app(KuitansiService::class)->nomorBaru($tanggalBayar),
                     'created_at' => $tanggalBayar,
                 ]);
@@ -337,7 +337,7 @@ class DatabaseSeeder extends Seeder
         $c = $buat('Lia Kartika', '081299887700', $sizeM, StatusCalon::Survei, 6);
         $c->jadwalSurvei()->create(['tanggal' => now()->subDays(4)->toDateString(), 'jam' => '11:00', 'status' => StatusSurvei::Selesai]);
 
-        // DP diupload, menunggu verifikasi pemilik.
+        // DP diupload, menunggu verifikasi manager.
         $c = $buat('Yusuf Maulana', '081355667788', $sizeL, StatusCalon::Dp, 10);
         $c->jadwalSurvei()->create(['tanggal' => now()->subDays(8)->toDateString(), 'jam' => '16:00', 'status' => StatusSurvei::Selesai]);
         $c->pembayaranDp()->create(['jumlah' => $nominalDp, 'tanggal_bayar' => now()->subDay()->toDateString(), 'bukti_transfer' => $this->gambarContoh('dp', 'Bukti DP '.$c->kode_daftar), 'status_verifikasi' => StatusVerifikasiDp::Menunggu]);
@@ -350,7 +350,7 @@ class DatabaseSeeder extends Seeder
         ] as $i => [$nama, $noHp, $tipe, $hariDaftar, $hariDp]) {
             $c = $buat($nama, $noHp, $tipe, StatusCalon::Antre, $hariDaftar);
             $c->jadwalSurvei()->create(['tanggal' => now()->subDays($hariDaftar - 2)->toDateString(), 'jam' => '10:00', 'status' => StatusSurvei::Selesai]);
-            $c->pembayaranDp()->create(['jumlah' => $nominalDp, 'tanggal_bayar' => now()->subDays($hariDp)->toDateString(), 'bukti_transfer' => $this->gambarContoh('dp', 'Bukti DP '.$c->kode_daftar), 'status_verifikasi' => StatusVerifikasiDp::Diterima, 'diverifikasi_oleh' => $this->pemilik->id]);
+            $c->pembayaranDp()->create(['jumlah' => $nominalDp, 'tanggal_bayar' => now()->subDays($hariDp)->toDateString(), 'bukti_transfer' => $this->gambarContoh('dp', 'Bukti DP '.$c->kode_daftar), 'status_verifikasi' => StatusVerifikasiDp::Diterima, 'diverifikasi_oleh' => $this->manager->id]);
             DaftarTunggu::create([
                 'calon_penghuni_id' => $c->id, 'tanggal_dp' => now()->subDays($hariDp)->toDateString(), 'posisi' => $i + 1,
                 'status' => StatusAntrean::Menunggu,
@@ -388,7 +388,7 @@ class DatabaseSeeder extends Seeder
         }
 
         Notifikasi::create([
-            'user_id' => $this->pemilik->id, 'judul' => 'Stok menipis',
+            'user_id' => $this->manager->id, 'judul' => 'Stok menipis',
             'pesan' => 'Gas LPG 3 kg dan Pewangi lantai di bawah stok minimum.', 'jenis' => 'stok',
             'tautan' => route('admin.inventaris.index', absolute: false),
         ]);

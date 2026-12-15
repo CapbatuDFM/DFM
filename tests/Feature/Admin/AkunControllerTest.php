@@ -11,11 +11,11 @@ class AkunControllerTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_pemilik_resets_penjaga_password(): void
+    public function test_manager_resets_penjaga_password(): void
     {
         $penjaga = User::factory()->penjaga()->create();
 
-        $this->actingAs(User::factory()->pemilik()->create())
+        $this->actingAs(User::factory()->manager()->create())
             ->post(route('admin.akun.penjaga.reset-sandi', $penjaga))
             ->assertSessionHas('akunBaru');
 
@@ -33,18 +33,18 @@ class AkunControllerTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_pemilik_cannot_reset_a_tenant_through_penjaga_endpoint(): void
+    public function test_manager_cannot_reset_a_tenant_through_penjaga_endpoint(): void
     {
         $penyewa = User::factory()->penyewa()->create();
 
-        $this->actingAs(User::factory()->pemilik()->create())
+        $this->actingAs(User::factory()->manager()->create())
             ->post(route('admin.akun.penjaga.reset-sandi', $penyewa))
             ->assertNotFound();
     }
 
-    public function test_pemilik_creates_penjaga_account_with_temporary_password(): void
+    public function test_manager_creates_penjaga_account_with_temporary_password(): void
     {
-        $this->actingAs(User::factory()->pemilik()->create())
+        $this->actingAs(User::factory()->manager()->create())
             ->post(route('admin.akun.penjaga.store'), ['nama' => 'Pak Ujang', 'email' => 'ujang@renatha.id', 'no_hp' => '0812-1111-2222'])
             ->assertSessionHas('akunBaru');
 

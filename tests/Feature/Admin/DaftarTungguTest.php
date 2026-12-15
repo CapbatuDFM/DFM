@@ -21,7 +21,7 @@ class DaftarTungguTest extends TestCase
 {
     use RefreshDatabase;
 
-    private User $pemilik;
+    private User $manager;
 
     private User $penjaga;
 
@@ -29,7 +29,7 @@ class DaftarTungguTest extends TestCase
     {
         parent::setUp();
 
-        $this->pemilik = User::factory()->pemilik()->create();
+        $this->manager = User::factory()->manager()->create();
         $this->penjaga = User::factory()->penjaga()->create();
     }
 
@@ -62,13 +62,13 @@ class DaftarTungguTest extends TestCase
         $lama = DaftarTunggu::factory()->create(['tanggal_dp' => today()->subDays(20)]);
         $dp = PembayaranDp::factory()->create();
 
-        $this->actingAs($this->pemilik)
+        $this->actingAs($this->manager)
             ->post(route('admin.calon-penghuni.verifikasi-dp', $dp), ['keputusan' => 'terima'])
             ->assertRedirect();
 
         $baru = $dp->calonPenghuni->refresh()->daftarTunggu;
         $this->assertSame(StatusVerifikasiDp::Diterima, $dp->refresh()->status_verifikasi);
-        $this->assertSame($this->pemilik->id, $dp->diverifikasi_oleh);
+        $this->assertSame($this->manager->id, $dp->diverifikasi_oleh);
         $this->assertSame(StatusCalon::Antre, $dp->calonPenghuni->status);
         $this->assertSame(today()->toDateString(), $baru->tanggal_dp->toDateString());
         $this->assertSame(1, $lama->refresh()->posisi);
@@ -90,7 +90,7 @@ class DaftarTungguTest extends TestCase
     {
         $dp = PembayaranDp::factory()->create();
 
-        $this->actingAs($this->pemilik)
+        $this->actingAs($this->manager)
             ->post(route('admin.calon-penghuni.verifikasi-dp', $dp), ['keputusan' => 'tolak'])
             ->assertRedirect();
 

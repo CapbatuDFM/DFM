@@ -16,14 +16,14 @@ class AuthenticatedSessionControllerTest extends TestCase
         $this->get(route('penyewa.login'))->assertOk()->assertSee('Portal Penyewa');
     }
 
-    public function test_pemilik_logs_in_with_email_and_lands_on_admin_dashboard(): void
+    public function test_manager_logs_in_with_email_and_lands_on_admin_dashboard(): void
     {
-        $pemilik = User::factory()->pemilik()->create(['email' => 'pemilik@renatha.id']);
+        $manager = User::factory()->manager()->create(['email' => 'manager@renatha.id']);
 
-        $this->post(route('login.store'), ['login' => 'pemilik@renatha.id', 'password' => 'password'])
+        $this->post(route('login.store'), ['login' => 'manager@renatha.id', 'password' => 'password'])
             ->assertRedirect(route('admin.dashboard'));
 
-        $this->assertAuthenticatedAs($pemilik);
+        $this->assertAuthenticatedAs($manager);
     }
 
     public function test_penyewa_logs_in_with_formatted_phone_number_and_lands_on_portal(): void

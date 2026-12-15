@@ -36,7 +36,7 @@ class NotifikasiService
     public function kePengelola(string $judul, string $pesan, string $jenis, ?string $tautan = null): void
     {
         $this->kirim(
-            $this->penggunaAktif(Role::Pemilik)->merge($this->penggunaAktif(Role::Penjaga)),
+            $this->penggunaAktif(Role::Manager)->merge($this->penggunaAktif(Role::Penjaga)),
             $judul, $pesan, $jenis, $tautan,
         );
     }

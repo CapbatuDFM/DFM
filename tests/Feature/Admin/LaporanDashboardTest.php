@@ -20,13 +20,13 @@ class LaporanDashboardTest extends TestCase
 {
     use RefreshDatabase;
 
-    private User $pemilik;
+    private User $manager;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->pemilik = User::factory()->pemilik()->create();
+        $this->manager = User::factory()->manager()->create();
     }
 
     private function pembayaranLunas(int $jumlah, string $tanggal): Pembayaran
@@ -52,7 +52,7 @@ class LaporanDashboardTest extends TestCase
         TransaksiBarang::create(['barang_id' => $gas->id, 'jenis' => JenisTransaksi::Keluar, 'jumlah' => 4, 'tanggal' => now()->startOfMonth()]);
         TransaksiBarang::create(['barang_id' => $gas->id, 'jenis' => JenisTransaksi::Keluar, 'jumlah' => 9, 'tanggal' => now()->subMonths(2)]);
 
-        $this->actingAs($this->pemilik)
+        $this->actingAs($this->manager)
             ->get(route('admin.laporan.index', ['dari' => now()->startOfMonth()->toDateString(), 'sampai' => now()->endOfMonth()->toDateString()]))
             ->assertOk()
             ->assertSee('Rp 4.500.000')
@@ -65,10 +65,10 @@ class LaporanDashboardTest extends TestCase
     {
         $this->pembayaranLunas(2000000, now()->toDateString());
 
-        $this->actingAs($this->pemilik)->get(route('admin.laporan.pdf'))
+        $this->actingAs($this->manager)->get(route('admin.laporan.pdf'))
             ->assertOk()->assertHeader('content-type', 'application/pdf');
 
-        $this->actingAs($this->pemilik)->get(route('admin.laporan.excel'))
+        $this->actingAs($this->manager)->get(route('admin.laporan.excel'))
             ->assertOk()->assertDownload('laporan-renatha-'.now()->startOfMonth()->format('Ymd').'-'.now()->endOfMonth()->format('Ymd').'.xlsx');
     }
 

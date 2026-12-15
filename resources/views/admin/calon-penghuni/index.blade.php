@@ -1,7 +1,7 @@
 <x-layouts.admin judul="Calon penghuni">
     <div class="flex flex-col gap-4" x-data="{ dp: {} }">
         <div class="bg-terracotta-tint border border-[#EBCDBF] rounded-[20px] px-[18px] py-4 text-sm">
-            Pendaftaran dari landing page. Penjaga melihat jadwal survei di sini, pemilik memverifikasi bukti DP. Setelah DP diverifikasi, calon otomatis masuk Daftar Tunggu sesuai tanggal DP.
+            Pendaftaran dari landing page. Penjaga melihat jadwal survei di sini, manager memverifikasi bukti DP. Setelah DP diverifikasi, calon otomatis masuk Daftar Tunggu sesuai tanggal DP.
         </div>
 
         <section class="kartu">
@@ -43,11 +43,11 @@
                                 <td>
                                     <div class="flex gap-1.5 items-center">
                                         @if ($c->status === \App\Enums\StatusCalon::Dp && $dp?->status_verifikasi === \App\Enums\StatusVerifikasiDp::Menunggu)
-                                            @can('pemilik')
+                                            @can('manager')
                                                 <button type="button" class="btn btn-kecil btn-gelap"
                                                         x-on:click="dp = @js(['nama' => $c->nama, 'kode' => $c->kode_daftar, 'jumlah' => rupiah($dp->jumlah), 'tanggal' => tanggal($dp->tanggal_bayar), 'bukti' => route('admin.calon-penghuni.bukti-dp', $dp), 'url' => route('admin.calon-penghuni.verifikasi-dp', $dp)]); $dispatch('buka-modal', 'verifikasi')">Verifikasi DP</button>
                                             @else
-                                                <span class="text-[13px] text-muted">Menunggu pemilik</span>
+                                                <span class="text-[13px] text-muted">Menunggu manager</span>
                                             @endcan
                                         @elseif ($c->status === \App\Enums\StatusCalon::Daftar && $survei?->status === \App\Enums\StatusSurvei::Dijadwalkan)
                                             <form method="POST" action="{{ route('admin.calon-penghuni.survei-selesai', $c) }}">
@@ -74,7 +74,7 @@
             </div>
         </section>
 
-        @can('pemilik')
+        @can('manager')
             <x-modal name="verifikasi" judul="Verifikasi bukti DP">
                 <div class="grid grid-cols-2 gap-2 text-sm">
                     <span class="text-muted">Calon</span><b x-text="dp.nama + ' (' + dp.kode + ')'"></b>

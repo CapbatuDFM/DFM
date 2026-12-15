@@ -30,14 +30,14 @@ class AksesPeranTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_penjaga_does_not_see_laporan_menu_but_pemilik_does(): void
+    public function test_penjaga_does_not_see_laporan_menu_but_manager_does(): void
     {
         $this->actingAs(User::factory()->penjaga()->create())
             ->get(route('admin.dashboard'))
             ->assertOk()
             ->assertDontSee('<span>Laporan</span>', false);
 
-        $this->actingAs(User::factory()->pemilik()->create())
+        $this->actingAs(User::factory()->manager()->create())
             ->get(route('admin.dashboard'))
             ->assertOk()
             ->assertSee('<span>Laporan</span>', false);

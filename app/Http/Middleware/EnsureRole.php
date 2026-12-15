@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Pemakaian: 'role' (pengguna aktif mana pun), 'role:pemilik,penjaga', 'role:penyewa'.
+ * Pemakaian: 'role' (pengguna aktif mana pun), 'role:manager,penjaga', 'role:penyewa'.
  * Akun nonaktif langsung dikeluarkan pada request berikutnya.
  */
 class EnsureRole

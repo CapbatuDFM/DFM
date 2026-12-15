@@ -26,7 +26,7 @@
                         </select>
                     </form>
                 </div>
-                @can('pemilik')
+                @can('manager')
                     <button type="button" class="btn btn-garis-primer !h-11" x-on:click="$dispatch('buka-modal', 'tunai')" @disabled($belumLunas->isEmpty())>+ Catat bayar tunai</button>
                 @endcan
             </div>
@@ -61,7 +61,7 @@
                                     @if ($t->status === StatusTagihan::Lunas && $t->pembayaranDisetujui)
                                         <a href="{{ route('admin.pembayaran.kuitansi', $t->pembayaranDisetujui) }}" target="_blank" class="text-[13px] font-semibold no-underline">Cetak kuitansi</a>
                                     @elseif ($t->status === StatusTagihan::Menunggu && $bayar)
-                                        @can('pemilik')
+                                        @can('manager')
                                             <div class="flex gap-1.5">
                                                 <form method="POST" action="{{ route('admin.pembayaran.setujui', $bayar) }}">
                                                     @csrf
@@ -71,10 +71,10 @@
                                                         x-on:click="tolak = @js(['nama' => $t->sewa->penghuni->user->nama, 'url' => route('admin.pembayaran.tolak', $bayar)]); $dispatch('buka-modal', 'tolak')">Tolak</button>
                                             </div>
                                         @else
-                                            <span class="text-[13px] text-muted">Menunggu pemilik</span>
+                                            <span class="text-[13px] text-muted">Menunggu manager</span>
                                         @endcan
                                     @elseif ($t->bisaDibayar())
-                                        @can('pemilik')
+                                        @can('manager')
                                             <form method="POST" action="{{ route('admin.pembayaran.pengingat', $t) }}">
                                                 @csrf
                                                 <button type="submit" class="bg-transparent border-0 p-0 cursor-pointer text-[13px] text-muted hover:text-terracotta">Kirim pengingat</button>
@@ -93,7 +93,7 @@
             </div>
         </section>
 
-        @can('pemilik')
+        @can('manager')
             <x-modal name="tolak" judul="Tolak bukti pembayaran" :show="$errors->has('alasan_tolak')">
                 <form method="POST" :action="tolak.url || @js(aksi_lama())" class="flex flex-col gap-3.5">
                     @csrf

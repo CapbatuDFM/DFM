@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Data kos Renatha Living yang belum dikonfirmasi pemilik.
+ * Data kos Renatha Living yang belum dikonfirmasi manager.
  *
  * Nilai default sengaja berupa placeholder dalam kurung siku supaya terlihat jelas
  * di layar. Isi nilai sebenarnya lewat .env sebelum dipakai (mis. untuk uji SUS).
@@ -10,7 +10,7 @@ return [
     'nama' => env('RENATHA_NAMA', 'Renatha Living'),
     'kota' => env('RENATHA_KOTA', '[KOTA]'),
     'alamat' => env('RENATHA_ALAMAT', '[ALAMAT KOS]'),
-    'nama_pemilik' => env('RENATHA_NAMA_PEMILIK', '[NAMA PEMILIK]'),
+    'nama_manager' => env('RENATHA_NAMA_MANAGER', '[NAMA MANAGER]'),
     'no_wa' => env('RENATHA_NO_WA', ''),
 
     'bank' => [

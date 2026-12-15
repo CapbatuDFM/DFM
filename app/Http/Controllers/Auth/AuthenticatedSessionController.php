@@ -11,7 +11,7 @@ use Illuminate\View\View;
 
 class AuthenticatedSessionController extends Controller
 {
-    /** Login pemilik & penjaga (desktop). */
+    /** Login manager & penjaga (desktop). */
     public function create(): View
     {
         return view('auth.login');

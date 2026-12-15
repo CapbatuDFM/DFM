@@ -18,7 +18,7 @@ use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
- * Pendaftar dari landing page: UC26 Konfirmasi Survei (penjaga), UC35 Verifikasi DP (pemilik).
+ * Pendaftar dari landing page: UC26 Konfirmasi Survei (penjaga), UC35 Verifikasi DP (manager).
  */
 class CalonPenghuniController extends Controller
 {
@@ -63,7 +63,7 @@ class CalonPenghuniController extends Controller
 
     public function verifikasiDp(Request $request, PembayaranDp $dp, DaftarTungguService $service): RedirectResponse
     {
-        Gate::authorize('pemilik');
+        Gate::authorize('manager');
 
         $data = $request->validate(['keputusan' => ['required', Rule::in(['terima', 'tolak'])]]);
         $diterima = $data['keputusan'] === 'terima';

@@ -9,7 +9,7 @@ use Illuminate\View\View;
 
 /**
  * UC03 Lupa Kata Sandi untuk penyewa: diarahkan minta reset ke penjaga (via WhatsApp).
- * Pemilik memakai reset lewat email (PasswordResetLinkController).
+ * Manager memakai reset lewat email (PasswordResetLinkController).
  */
 class LupaSandiController extends Controller
 {

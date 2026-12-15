@@ -13,7 +13,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 /**
- * Profil pengelola + kelola akun penjaga (pemilik), termasuk UC44 Reset Sandi Penjaga.
+ * Profil pengelola + kelola akun penjaga (manager), termasuk UC44 Reset Sandi Penjaga.
  */
 class AkunController extends Controller
 {
@@ -21,7 +21,7 @@ class AkunController extends Controller
     {
         return view('admin.akun', [
             'user' => $request->user(),
-            'penjaga' => Gate::allows('pemilik') ? User::query()->where('role', Role::Penjaga)->orderBy('nama')->get() : collect(),
+            'penjaga' => Gate::allows('manager') ? User::query()->where('role', Role::Penjaga)->orderBy('nama')->get() : collect(),
         ]);
     }
 
@@ -43,7 +43,7 @@ class AkunController extends Controller
 
     public function storePenjaga(Request $request, PenghuniService $service): RedirectResponse
     {
-        Gate::authorize('pemilik');
+        Gate::authorize('manager');
         $request->merge(['no_hp' => User::normalisasiNoHp($request->input('no_hp'))]);
 
         $data = $request->validate([
@@ -60,7 +60,7 @@ class AkunController extends Controller
 
     public function resetSandiPenjaga(User $penjaga, PenghuniService $service): RedirectResponse
     {
-        Gate::authorize('pemilik');
+        Gate::authorize('manager');
         abort_unless($penjaga->isPenjaga(), 404);
 
         $sandi = $service->resetSandi($penjaga);
@@ -70,7 +70,7 @@ class AkunController extends Controller
 
     public function aktifPenjaga(User $penjaga): RedirectResponse
     {
-        Gate::authorize('pemilik');
+        Gate::authorize('manager');
         abort_unless($penjaga->isPenjaga(), 404);
 
         $penjaga->update(['status_aktif' => ! $penjaga->status_aktif]);

@@ -115,7 +115,7 @@ class CalonPenghuniService
         });
 
         $this->notifikasi->keRole(
-            Role::Pemilik,
+            Role::Manager,
             'Bukti DP perlu diverifikasi',
             "{$calon->nama} ({$calon->kode_daftar}) mengunggah bukti DP ".rupiah($jumlah).'.',
             'dp',
