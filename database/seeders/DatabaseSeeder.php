@@ -41,7 +41,7 @@ use Illuminate\Support\Facades\Storage;
  * Akun demo (sandi semua: renatha123):
  * - Pemilik : pemilik@renatha.id
  * - Penjaga : penjaga@renatha.id
- * - Penyewa : 0812-3301-1043 (Rizky Pratama, kamar A1)
+ * - Penyewa : 0812-3301-1043 (Rizky Pratama, kamar 101)
  * - Penyewa baru (wajib ganti sandi): 0813-5521-9087, sandi awal RNL-4821
  */
 class DatabaseSeeder extends Seeder
@@ -88,20 +88,21 @@ class DatabaseSeeder extends Seeder
     {
         $kamar = [];
 
-        foreach (['A' => 2, 'B' => 3] as $blok => $lantai) {
+        // Nomor kamar: digit pertama = lantai, dua digit terakhir = urutan (101-106, 201-206).
+        foreach ([1, 2] as $lantai) {
             foreach (range(1, 6) as $nomor) {
-                $kode = $blok.$nomor;
+                $kode = $lantai.sprintf('%02d', $nomor);
                 $kamar[$kode] = Kamar::create([
                     'kode_kamar' => $kode,
-                    // Asumsi (belum dikonfirmasi pemilik): A5, A6, B5, B6 = Size L.
-                    'tipe_kamar_id' => in_array($nomor, [5, 6], true) ? $sizeL->id : $sizeM->id,
+                    // Size L: urutan 01 dan 02 di tiap lantai (101, 102, 201, 202).
+                    'tipe_kamar_id' => in_array($nomor, [1, 2], true) ? $sizeL->id : $sizeM->id,
                     'lantai' => $lantai,
                     'status' => StatusKamar::Kosong,
                 ]);
             }
         }
 
-        $kamar['A4']->update(['status' => StatusKamar::Perbaikan, 'catatan' => 'Perbaikan plafon']);
+        $kamar['104']->update(['status' => StatusKamar::Perbaikan, 'catatan' => 'Perbaikan plafon']);
 
         return $kamar;
     }
@@ -125,15 +126,15 @@ class DatabaseSeeder extends Seeder
 
         // [nama, no_hp, kamar, tanggal masuk, status tagihan bulan ini]
         $data = [
-            ['Rizky Pratama', '081233011043', 'A1', $hariIni->copy()->subMonths(11)->subDays(13), 'belum_bayar'],
-            ['Salsabila Putri', '081322450981', 'A2', $hariIni->copy()->subMonths(7)->subDays(3), 'lunas'],
-            ['Dewi Lestari', '085711203344', 'A3', $hariIni->copy()->subYear()->addDays(5), 'menunggu'],
-            ['Fajar Nugroho', '081298760012', 'A5', $hariIni->copy()->subMonths(5)->subDays(20), 'lunas'],
-            ['Nadia Rahma', '082145678820', 'A6', $hariIni->copy()->subMonths(9), 'terlambat'],
-            ['Bagas Saputra', '087812349901', 'B1', $hariIni->copy()->subMonths(3)->subDays(8), 'lunas'],
-            ['Intan Permata', '081377712345', 'B3', $hariIni->copy()->subMonths(14), 'menunggu'],
-            ['Hendra Wijaya', '085620981122', 'B5', $hariIni->copy()->subMonths(2)->subDays(1), 'belum_bayar'],
-            ['Maya Anggraini', '081255509876', 'B6', $hariIni->copy()->subMonths(1)->subDays(2), 'lunas'],
+            ['Rizky Pratama', '081233011043', '101', $hariIni->copy()->subMonths(11)->subDays(13), 'belum_bayar'],
+            ['Salsabila Putri', '081322450981', '102', $hariIni->copy()->subMonths(7)->subDays(3), 'lunas'],
+            ['Dewi Lestari', '085711203344', '103', $hariIni->copy()->subYear()->addDays(5), 'menunggu'],
+            ['Fajar Nugroho', '081298760012', '105', $hariIni->copy()->subMonths(5)->subDays(20), 'lunas'],
+            ['Nadia Rahma', '082145678820', '106', $hariIni->copy()->subMonths(9), 'terlambat'],
+            ['Bagas Saputra', '087812349901', '201', $hariIni->copy()->subMonths(3)->subDays(8), 'lunas'],
+            ['Intan Permata', '081377712345', '203', $hariIni->copy()->subMonths(14), 'menunggu'],
+            ['Hendra Wijaya', '085620981122', '205', $hariIni->copy()->subMonths(2)->subDays(1), 'belum_bayar'],
+            ['Maya Anggraini', '081255509876', '206', $hariIni->copy()->subMonths(1)->subDays(2), 'lunas'],
         ];
 
         $penghuniRizky = null;
@@ -156,8 +157,8 @@ class DatabaseSeeder extends Seeder
                 'penghuni_id' => $penghuni->id,
                 'kamar_id' => $kamarIni->id,
                 'tanggal_masuk' => $masuk,
-                // Kontrak 12 bulan; yang sudah lewat dianggap diperpanjang. Dewi (A3) habis < 7 hari lagi.
-                'tanggal_berakhir' => $kodeKamar === 'A3'
+                // Kontrak 12 bulan; yang sudah lewat dianggap diperpanjang. Dewi (103) habis < 7 hari lagi.
+                'tanggal_berakhir' => $kodeKamar === '103'
                     ? $masuk->copy()->addYear()->subDay()
                     : $masuk->copy()->addYear()->subDay()->max($hariIni->copy()->addDays(45)),
                 'harga_sewa' => $kamarIni->tipeKamar->harga_bulanan,
@@ -167,19 +168,19 @@ class DatabaseSeeder extends Seeder
 
             $this->tagihanSewa($sewa, $statusBulanIni);
 
-            if ($kodeKamar === 'A1') {
+            if ($kodeKamar === '101') {
                 $penghuniRizky = $penghuni;
             }
         }
 
-        // Riwayat: penghuni lama yang sudah keluar dari B4 (kamar jadi kosong).
+        // Riwayat: penghuni lama yang sudah keluar dari 204 (kamar jadi kosong).
         $userLama = User::create([
             'nama' => 'Andi Kurniawan', 'no_hp' => '081311223344', 'password' => self::SANDI_DEMO,
             'role' => Role::Penyewa, 'status_aktif' => false,
         ]);
         $penghuniLama = Penghuni::create(['user_id' => $userLama->id, 'alamat_asal' => 'Bandung', 'kontak_darurat' => 'Kakak', 'no_darurat' => '081399887766']);
         Sewa::create([
-            'penghuni_id' => $penghuniLama->id, 'kamar_id' => $kamar['B4']->id,
+            'penghuni_id' => $penghuniLama->id, 'kamar_id' => $kamar['204']->id,
             'tanggal_masuk' => $hariIni->copy()->subMonths(13), 'tanggal_berakhir' => $hariIni->copy()->subMonth()->subDay(), 'tanggal_keluar' => $hariIni->copy()->subDays(3),
             'harga_sewa' => 2000000, 'status' => StatusSewa::Selesai,
         ]);
@@ -247,7 +248,7 @@ class DatabaseSeeder extends Seeder
         $penghuniLain = Penghuni::query()->whereHas('sewaAktif')->where('id', '!=', $rizky->id)->with('sewaAktif')->get();
 
         LaporanKerusakan::create([
-            'penghuni_id' => $rizky->id, 'kamar_id' => $kamar['A1']->id, 'kategori' => 'Listrik',
+            'penghuni_id' => $rizky->id, 'kamar_id' => $kamar['101']->id, 'kategori' => 'Listrik',
             'deskripsi' => 'Lampu kamar mati sejak semalam, sudah coba ganti saklar tetap tidak menyala.',
             'status' => StatusLaporan::Diproses, 'ditangani_oleh' => $this->penjaga->id,
             'catatan_penanganan' => 'Teknisi dijadwalkan besok pukul 10.00.',
@@ -259,7 +260,7 @@ class DatabaseSeeder extends Seeder
             'status' => StatusLaporan::Baru, 'tanggal_lapor' => now()->subHours(3),
         ]);
         LaporanKerusakan::create([
-            'penghuni_id' => $rizky->id, 'kamar_id' => $kamar['A1']->id, 'kategori' => 'Perabot', 'barang' => 'Lemari',
+            'penghuni_id' => $rizky->id, 'kamar_id' => $kamar['101']->id, 'kategori' => 'Perabot', 'barang' => 'Lemari',
             'deskripsi' => 'Engsel lemari longgar.',
             'status' => StatusLaporan::Selesai, 'ditangani_oleh' => $this->penjaga->id,
             'catatan_penanganan' => 'Engsel sudah dikencangkan.',
@@ -299,10 +300,10 @@ class DatabaseSeeder extends Seeder
         ]);
         $penghuniBaru = Penghuni::create(['user_id' => $userBaru->id, 'alamat_asal' => 'Yogyakarta', 'kontak_darurat' => 'Ibu', 'no_darurat' => '081344556677']);
         $sewaBaru = Sewa::create([
-            'penghuni_id' => $penghuniBaru->id, 'kamar_id' => $kamar['B2']->id, 'tanggal_masuk' => now()->startOfDay(), 'tanggal_berakhir' => now()->startOfDay()->addYear()->subDay(),
+            'penghuni_id' => $penghuniBaru->id, 'kamar_id' => $kamar['202']->id, 'tanggal_masuk' => now()->startOfDay(), 'tanggal_berakhir' => now()->startOfDay()->addYear()->subDay(),
             'harga_sewa' => 2000000, 'status' => StatusSewa::Aktif,
         ]);
-        $kamar['B2']->update(['status' => StatusKamar::Terisi]);
+        $kamar['202']->update(['status' => StatusKamar::Terisi]);
         Tagihan::create([
             'sewa_id' => $sewaBaru->id, 'periode' => now()->format('Y-m'), 'jumlah' => 2000000,
             'jatuh_tempo' => now()->addDays(7)->toDateString(), 'status' => StatusTagihan::BelumBayar,
@@ -341,7 +342,7 @@ class DatabaseSeeder extends Seeder
         $c->jadwalSurvei()->create(['tanggal' => now()->subDays(8)->toDateString(), 'jam' => '16:00', 'status' => StatusSurvei::Selesai]);
         $c->pembayaranDp()->create(['jumlah' => $nominalDp, 'tanggal_bayar' => now()->subDay()->toDateString(), 'bukti_transfer' => $this->gambarContoh('dp', 'Bukti DP '.$c->kode_daftar), 'status_verifikasi' => StatusVerifikasiDp::Menunggu]);
 
-        // Antrean daftar tunggu (urut tanggal DP). Kamar B4 kosong → siap ditawarkan ke antrean #1.
+        // Antrean daftar tunggu (urut tanggal DP). Kamar 204 kosong → siap ditawarkan ke antrean #1.
         foreach ([
             ['Putri Ayu', '081211122233', $sizeM, 40, 30],
             ['Galih Ramadhan', '081322233344', $sizeL, 35, 21],

@@ -84,7 +84,7 @@ class LaporanDashboardTest extends TestCase
     public function test_dashboard_shows_occupancy_and_actions(): void
     {
         Kamar::factory()->count(2)->terisi()->create();
-        Kamar::factory()->create(['kode_kamar' => 'B4', 'status' => StatusKamar::Kosong]);
+        Kamar::factory()->create(['kode_kamar' => '204', 'status' => StatusKamar::Kosong]);
         Pembayaran::factory()->create();
         Barang::factory()->create(['stok' => 1, 'stok_minimum' => 3]);
 

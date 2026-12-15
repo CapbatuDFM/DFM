@@ -41,7 +41,7 @@ class PenghuniControllerTest extends TestCase
     public function test_adding_resident_creates_portal_account_lease_and_first_bill(): void
     {
         $kamar = Kamar::factory()->create([
-            'kode_kamar' => 'B4',
+            'kode_kamar' => '204',
             'tipe_kamar_id' => TipeKamar::factory()->create(['harga_bulanan' => 2500000])->id,
         ]);
 

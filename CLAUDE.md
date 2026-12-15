@@ -35,10 +35,10 @@ Keputusan yang sudah dikonfirmasi pengguna:
 
 ## Data kos (untuk seeder)
 
-- 12 kamar: **A1–A6 lantai 2**, **B1–B6 lantai 3**.
+- 12 kamar: **101–106 lantai 1**, **201–206 lantai 2** (digit pertama = lantai). Dikonfirmasi pengguna.
 - Tipe kamar:
   - **Size M**: 3×4 m, **Rp2.000.000/bulan** (8 kamar)
-  - **Size L**: 4,5×5 m, **Rp2.500.000/bulan** (4 kamar: **A5, A6, B5, B6** — ini asumsi, belum dikonfirmasi pemilik)
+  - **Size L**: 4,5×5 m, **Rp2.500.000/bulan** (4 kamar: **101, 102, 201, 202** — dikonfirmasi pengguna)
 - Fasilitas kamar (semua): pintu keycard, kamar mandi dalam + wastafel + water heater, kasur, lemari, meja, kursi, laci, tirai premium, AC, Smart TV, Wi-Fi cepat.
 - Fasilitas bersama: CCTV, penjaga 24 jam, resepsionis, mushola (di dalam lobby), dapur & ruang makan bersama, garasi mobil, parkir motor luas.
 - Status kamar (sesuai UI dan use case): `kosong` / `terisi` / `ditawarkan` (sedang ditawarkan ke antrean nomor 1) / `perbaikan`. ERD hanya menulis kosong/terisi/perbaikan; tambahkan `ditawarkan`.
