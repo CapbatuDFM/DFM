@@ -53,7 +53,9 @@
                 <div><div class="font-display text-2xl font-extrabold">{{ $jumlahAntre }}</div><div class="text-xs text-muted">Di daftar tunggu</div></div>
             </div>
         </div>
-        <div class="flex-[1.4_1_460px] min-h-[440px] {{ $foto }} text-sm">Foto gedung Renatha Living</div>
+        <div class="flex-[1.4_1_460px] min-h-[440px] relative rounded-[18px] overflow-hidden bg-[#E8E9EA]">
+            <img src="{{ asset('images/gedung.jpg') }}" alt="Gedung Renatha Living" class="absolute inset-0 w-full h-full object-cover object-[center_30%]">
+        </div>
     </section>
 
     <section id="fasilitas" class="flex flex-wrap gap-5 pt-7">
@@ -86,7 +88,9 @@
                 </div>
                 <a href="#galeri" class="text-sm font-bold !text-ink no-underline">Lihat foto fasilitas →</a>
             </div>
-            <div class="flex-[1_1_200px] min-h-[180px] !rounded-[14px] {{ $foto }}">Foto tampak depan kos</div>
+            <div class="flex-[1_1_200px] min-h-[180px] relative rounded-[14px] overflow-hidden bg-[#E8E9EA]">
+                <img src="{{ asset('images/gedung.jpg') }}" alt="Tampak depan Renatha Living" class="absolute inset-0 w-full h-full object-cover object-bottom">
+            </div>
         </div>
     </section>
 
