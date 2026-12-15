@@ -109,12 +109,12 @@ class DatabaseSeeder extends Seeder
     private function fasilitas(): void
     {
         foreach ([
-            ['Garasi mobil & parkir motor', 'Garasi mobil dan area parkir motor yang luas.'],
-            ['Dapur & ruang makan bersama', 'Dapur lengkap dan ruang makan untuk semua penghuni.'],
-            ['Lobby & resepsionis', 'Resepsionis dan penjaga 24 jam, dilengkapi CCTV.'],
-            ['Mushola', 'Mushola di dalam lobby.'],
-        ] as [$nama, $deskripsi]) {
-            Fasilitas::create(['nama' => $nama, 'deskripsi' => $deskripsi]);
+            ['Garasi mobil & parkir motor', 'Garasi mobil dan area parkir motor yang luas.', 'images/fasilitas/parkir.jpg'],
+            ['Dapur & ruang makan bersama', 'Dapur lengkap dan ruang makan untuk semua penghuni.', null],
+            ['Lobby & resepsionis', 'Resepsionis dan penjaga 24 jam, dilengkapi CCTV.', null],
+            ['Mushola', 'Mushola di dalam lobby.', null],
+        ] as [$nama, $deskripsi, $foto]) {
+            Fasilitas::create(['nama' => $nama, 'deskripsi' => $deskripsi, 'foto' => $foto]);
         }
     }
 

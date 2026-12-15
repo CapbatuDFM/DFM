@@ -103,8 +103,8 @@
             <div class="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-5">
                 @foreach ($fasilitas as $f)
                     <figure class="m-0 flex flex-col gap-2.5">
-                        @if ($f->foto)
-                            <img src="{{ asset('storage/'.$f->foto) }}" alt="{{ $f->nama }}" class="w-full aspect-[4/3] rounded-[18px] object-cover">
+                        @if ($f->fotoUrl())
+                            <img src="{{ $f->fotoUrl() }}" alt="{{ $f->nama }}" class="w-full aspect-[4/3] rounded-[18px] object-cover">
                         @else
                             <div class="aspect-[4/3] {{ $foto }}">Foto {{ strtolower($f->nama) }}</div>
                         @endif
