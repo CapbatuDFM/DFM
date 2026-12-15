@@ -14,11 +14,17 @@ class PermintaanKebersihan extends Model
 
     protected $table = 'permintaan_kebersihan';
 
-    protected $fillable = ['penghuni_id', 'tanggal', 'slot', 'catatan', 'status', 'petugas_id', 'selesai_pada'];
+    protected $fillable = ['penghuni_id', 'tanggal', 'slot', 'layanan', 'boleh_masuk', 'catatan', 'status', 'petugas_id', 'selesai_pada'];
 
     protected function casts(): array
     {
-        return ['tanggal' => 'date', 'status' => StatusKebersihan::class, 'selesai_pada' => 'datetime'];
+        return ['tanggal' => 'date', 'status' => StatusKebersihan::class, 'selesai_pada' => 'datetime', 'boleh_masuk' => 'boolean'];
+    }
+
+    /** "08.00 sampai 10.30" */
+    public function slotTampil(): string
+    {
+        return str_replace('–', ' sampai ', $this->slot);
     }
 
     public function penghuni(): BelongsTo

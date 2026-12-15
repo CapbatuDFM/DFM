@@ -13,7 +13,7 @@ enum StatusKebersihan: string
     public function label(): string
     {
         return match ($this) {
-            self::Diminta => 'Diminta',
+            self::Diminta => 'Baru',
             self::Dijadwalkan => 'Dijadwalkan',
             self::Selesai => 'Selesai',
         };
@@ -23,8 +23,8 @@ enum StatusKebersihan: string
     public function tone(): string
     {
         return match ($this) {
-            self::Diminta => 'warning',
-            self::Dijadwalkan => 'info',
+            self::Diminta => 'danger',
+            self::Dijadwalkan => 'warning',
             self::Selesai => 'success',
         };
     }

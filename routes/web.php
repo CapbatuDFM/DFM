@@ -5,8 +5,16 @@ use App\Http\Controllers\Admin\CalonPenghuniController;
 use App\Http\Controllers\Admin\DaftarTungguController;
 use App\Http\Controllers\Admin\InventarisController;
 use App\Http\Controllers\Admin\KamarController;
+use App\Http\Controllers\Admin\KebersihanController;
+use App\Http\Controllers\Admin\LaporanKerusakanController;
 use App\Http\Controllers\Admin\PembayaranController;
 use App\Http\Controllers\Admin\PenghuniController;
+use App\Http\Controllers\NotifikasiController;
+use App\Http\Controllers\Penyewa\BerandaController as BerandaPenyewaController;
+use App\Http\Controllers\Penyewa\KamarController as KamarPenyewaController;
+use App\Http\Controllers\Penyewa\KebersihanController as KebersihanPenyewaController;
+use App\Http\Controllers\Penyewa\LaporanController as LaporanPenyewaController;
+use App\Http\Controllers\Penyewa\ProfilController;
 use App\Http\Controllers\Penyewa\TagihanController as PenyewaTagihanController;
 use App\Http\Controllers\Publik\BerandaController;
 use App\Http\Controllers\Publik\CekStatusController;
@@ -87,13 +95,20 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:pemilik,penjag
     Route::get('pembayaran/{pembayaran}/kuitansi', [PembayaranController::class, 'kuitansi'])->name('pembayaran.kuitansi');
     Route::post('tagihan/{tagihan}/pengingat', [PembayaranController::class, 'pengingat'])->name('pembayaran.pengingat');
 
+    // Laporan kerusakan & kebersihan (UC33–34)
+    Route::get('laporan-kerusakan', [LaporanKerusakanController::class, 'index'])->name('laporan-kerusakan.index');
+    Route::post('laporan-kerusakan/{laporan}/proses', [LaporanKerusakanController::class, 'proses'])->name('laporan-kerusakan.proses');
+    Route::post('laporan-kerusakan/{laporan}/selesai', [LaporanKerusakanController::class, 'selesai'])->name('laporan-kerusakan.selesai');
+    Route::get('laporan-kerusakan/{laporan}/foto', [LaporanKerusakanController::class, 'foto'])->name('laporan-kerusakan.foto');
+    Route::get('kebersihan', [KebersihanController::class, 'index'])->name('kebersihan.index');
+    Route::post('kebersihan/{permintaan}/jadwalkan', [KebersihanController::class, 'jadwalkan'])->name('kebersihan.jadwalkan');
+    Route::post('kebersihan/{permintaan}/selesai', [KebersihanController::class, 'selesai'])->name('kebersihan.selesai');
+    Route::get('notifikasi', NotifikasiController::class)->name('notifikasi');
+
     // Modul yang belum dibangun.
     foreach ([
         'dashboard' => 'Dashboard',
-        'laporan-kerusakan.index' => 'Laporan kerusakan',
-        'kebersihan.index' => 'Kebersihan',
         'laporan.index' => 'Laporan',
-        'notifikasi' => 'Notifikasi',
     ] as $nama => $judul) {
         Route::view(str_replace(['.index', 'dashboard'], ['', ''], $nama) ?: '/', 'admin.segera', ['judul' => $judul])->name($nama);
     }
@@ -114,9 +129,17 @@ Route::prefix('penyewa')->name('penyewa.')->middleware(['auth', 'role:penyewa', 
     Route::get('kuitansi/{pembayaran}', [PenyewaTagihanController::class, 'kuitansi'])->name('kuitansi');
     Route::get('kuitansi/{pembayaran}/pdf', [PenyewaTagihanController::class, 'kuitansiPdf'])->name('kuitansi.pdf');
 
-    foreach (['beranda' => 'Beranda', 'kamar' => 'Kamar saya', 'lapor' => 'Lapor kerusakan', 'profil' => 'Profil'] as $nama => $judul) {
-        Route::view($nama === 'beranda' ? '/' : $nama, 'penyewa.segera', ['judul' => $judul, 'aktif' => $nama])->name($nama);
-    }
+    Route::get('/', BerandaPenyewaController::class)->name('beranda');
+    Route::get('kamar', KamarPenyewaController::class)->name('kamar');
+    Route::get('lapor', [LaporanPenyewaController::class, 'index'])->name('lapor');
+    Route::post('lapor', [LaporanPenyewaController::class, 'store'])->name('lapor.store');
+    Route::get('laporan/{laporan}', [LaporanPenyewaController::class, 'show'])->name('laporan.show');
+    Route::get('laporan/{laporan}/foto', [LaporanPenyewaController::class, 'foto'])->name('laporan.foto');
+    Route::get('kebersihan', [KebersihanPenyewaController::class, 'index'])->name('kebersihan');
+    Route::post('kebersihan', [KebersihanPenyewaController::class, 'store'])->name('kebersihan.store');
+    Route::get('profil', [ProfilController::class, 'show'])->name('profil');
+    Route::put('profil', [ProfilController::class, 'update'])->name('profil.update');
+    Route::get('notifikasi', NotifikasiController::class)->name('notifikasi');
 });
 
 require __DIR__.'/auth.php';

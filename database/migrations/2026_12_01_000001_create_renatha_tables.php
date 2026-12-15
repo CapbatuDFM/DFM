@@ -15,6 +15,8 @@ use Illuminate\Support\Facades\Schema;
  * - notifikasi.tautan (halaman tujuan saat notifikasi diklik).
  * - kamar.catatan (mis. alasan perbaikan).
  * - sewa.tanggal_berakhir (akhir kontrak sesuai "lama sewa" di form Tambah penghuni).
+ * - laporan_kerusakan.barang dan .urgensi (biasa/mendesak), sesuai form Lapor kerusakan.
+ * - permintaan_kebersihan.layanan (yang dibersihkan) dan .boleh_masuk (izin masuk saat penghuni tidak di kamar).
  */
 return new class extends Migration
 {
@@ -151,6 +153,8 @@ return new class extends Migration
             $table->foreignId('penghuni_id')->constrained('penghuni')->cascadeOnDelete();
             $table->foreignId('kamar_id')->constrained('kamar');
             $table->string('kategori');
+            $table->string('barang')->nullable();
+            $table->string('urgensi', 20)->default('biasa');
             $table->text('deskripsi');
             $table->string('foto')->nullable();
             $table->string('status', 20)->default('baru')->index();
@@ -166,6 +170,8 @@ return new class extends Migration
             $table->foreignId('penghuni_id')->constrained('penghuni')->cascadeOnDelete();
             $table->date('tanggal');
             $table->string('slot', 20);
+            $table->string('layanan')->nullable();
+            $table->boolean('boleh_masuk')->default(false);
             $table->text('catatan')->nullable();
             $table->string('status', 20)->default('diminta')->index();
             $table->foreignId('petugas_id')->nullable()->constrained('users')->nullOnDelete();

@@ -254,12 +254,12 @@ class DatabaseSeeder extends Seeder
             'tanggal_lapor' => now()->subDay()->setTime(21, 15),
         ]);
         LaporanKerusakan::create([
-            'penghuni_id' => $penghuniLain[0]->id, 'kamar_id' => $penghuniLain[0]->sewaAktif->kamar_id, 'kategori' => 'Air',
-            'deskripsi' => 'Water heater tidak panas.',
+            'penghuni_id' => $penghuniLain[0]->id, 'kamar_id' => $penghuniLain[0]->sewaAktif->kamar_id, 'kategori' => 'Air', 'barang' => 'Water heater', 'urgensi' => 'mendesak',
+            'deskripsi' => 'Water heater tidak panas sejak pagi.',
             'status' => StatusLaporan::Baru, 'tanggal_lapor' => now()->subHours(3),
         ]);
         LaporanKerusakan::create([
-            'penghuni_id' => $rizky->id, 'kamar_id' => $kamar['A1']->id, 'kategori' => 'Perabot',
+            'penghuni_id' => $rizky->id, 'kamar_id' => $kamar['A1']->id, 'kategori' => 'Perabot', 'barang' => 'Lemari',
             'deskripsi' => 'Engsel lemari longgar.',
             'status' => StatusLaporan::Selesai, 'ditangani_oleh' => $this->penjaga->id,
             'catatan_penanganan' => 'Engsel sudah dikencangkan.',
@@ -268,19 +268,19 @@ class DatabaseSeeder extends Seeder
 
         PermintaanKebersihan::create([
             'penghuni_id' => $penghuniLain[1]->id, 'tanggal' => now()->addDay()->toDateString(), 'slot' => '08.00–10.30',
-            'catatan' => 'Tolong ganti sprei juga.', 'status' => StatusKebersihan::Diminta,
+            'layanan' => 'Sapu dan pel, Ganti sprei', 'boleh_masuk' => true, 'catatan' => 'Tolong ganti sprei juga.', 'status' => StatusKebersihan::Diminta,
         ]);
         PermintaanKebersihan::create([
             'penghuni_id' => $penghuniLain[2]->id, 'tanggal' => now()->addDays(2)->toDateString(), 'slot' => '10.30–13.00',
-            'status' => StatusKebersihan::Diminta,
+            'layanan' => 'Kamar mandi', 'boleh_masuk' => false, 'status' => StatusKebersihan::Diminta,
         ]);
         PermintaanKebersihan::create([
             'penghuni_id' => $rizky->id, 'tanggal' => now()->addDays(1)->toDateString(), 'slot' => '10.30–13.00',
-            'status' => StatusKebersihan::Dijadwalkan, 'petugas_id' => $this->penjaga->id,
+            'layanan' => 'Sapu dan pel, Buang sampah', 'boleh_masuk' => true, 'catatan' => 'Sampah ada di bawah meja.', 'status' => StatusKebersihan::Dijadwalkan, 'petugas_id' => $this->penjaga->id,
         ]);
         PermintaanKebersihan::create([
             'penghuni_id' => $rizky->id, 'tanggal' => now()->subDays(7)->toDateString(), 'slot' => '08.00–10.30',
-            'status' => StatusKebersihan::Selesai, 'petugas_id' => $this->penjaga->id, 'selesai_pada' => now()->subDays(7)->setTime(10, 5),
+            'layanan' => 'Ganti sprei, Kamar mandi', 'boleh_masuk' => true, 'status' => StatusKebersihan::Selesai, 'petugas_id' => $this->penjaga->id, 'selesai_pada' => now()->subDays(7)->setTime(10, 5),
         ]);
 
         $userRizky = $rizky->user;

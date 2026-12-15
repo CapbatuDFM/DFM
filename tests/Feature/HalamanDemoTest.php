@@ -56,15 +56,21 @@ class HalamanDemoTest extends TestCase
         }
 
         $this->actingAs($pemilik)->get(route('admin.calon-penghuni.index', ['tab' => 'selesai']))->assertOk();
+        $this->actingAs($pemilik)->get(route('admin.laporan-kerusakan.index', ['tab' => 'selesai']))->assertOk();
     }
 
-    public function test_tenant_billing_pages_render(): void
+    public function test_tenant_pages_render(): void
     {
         $penyewa = User::query()->where('no_hp', '081233011043')->firstOrFail();
         $tagihan = $penyewa->penghuni->sewaAktif->tagihan()->with('pembayaranDisetujui')->get();
 
-        $this->actingAs($penyewa)->get(route('penyewa.tagihan'))->assertOk();
-        $this->actingAs($penyewa)->get(route('penyewa.riwayat'))->assertOk();
+        foreach (['penyewa.beranda', 'penyewa.tagihan', 'penyewa.riwayat', 'penyewa.kamar', 'penyewa.lapor', 'penyewa.kebersihan', 'penyewa.profil', 'penyewa.notifikasi'] as $halaman) {
+            $this->actingAs($penyewa)->get(route($halaman))->assertOk();
+        }
+
+        foreach ($penyewa->penghuni->laporanKerusakan as $laporan) {
+            $this->actingAs($penyewa)->get(route('penyewa.laporan.show', $laporan))->assertOk();
+        }
 
         foreach ($tagihan as $t) {
             $this->actingAs($penyewa)->get(route('penyewa.tagihan.status', $t))->assertOk();
