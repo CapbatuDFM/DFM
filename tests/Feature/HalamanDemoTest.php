@@ -57,6 +57,9 @@ class HalamanDemoTest extends TestCase
 
         $this->actingAs($pemilik)->get(route('admin.calon-penghuni.index', ['tab' => 'selesai']))->assertOk();
         $this->actingAs($pemilik)->get(route('admin.laporan-kerusakan.index', ['tab' => 'selesai']))->assertOk();
+        $this->actingAs($pemilik)->get(route('admin.laporan.index', ['dari' => now()->subMonths(4)->toDateString()]))->assertOk();
+        $this->actingAs($pemilik)->get(route('admin.laporan.pdf', ['dari' => now()->subMonths(4)->toDateString()]))->assertOk();
+        $this->actingAs($pemilik)->get(route('admin.laporan.excel'))->assertOk();
     }
 
     public function test_tenant_pages_render(): void

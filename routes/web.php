@@ -3,9 +3,11 @@
 use App\Http\Controllers\Admin\AkunController;
 use App\Http\Controllers\Admin\CalonPenghuniController;
 use App\Http\Controllers\Admin\DaftarTungguController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\InventarisController;
 use App\Http\Controllers\Admin\KamarController;
 use App\Http\Controllers\Admin\KebersihanController;
+use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\LaporanKerusakanController;
 use App\Http\Controllers\Admin\PembayaranController;
 use App\Http\Controllers\Admin\PenghuniController;
@@ -105,13 +107,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:pemilik,penjag
     Route::post('kebersihan/{permintaan}/selesai', [KebersihanController::class, 'selesai'])->name('kebersihan.selesai');
     Route::get('notifikasi', NotifikasiController::class)->name('notifikasi');
 
-    // Modul yang belum dibangun.
-    foreach ([
-        'dashboard' => 'Dashboard',
-        'laporan.index' => 'Laporan',
-    ] as $nama => $judul) {
-        Route::view(str_replace(['.index', 'dashboard'], ['', ''], $nama) ?: '/', 'admin.segera', ['judul' => $judul])->name($nama);
-    }
+    // Dashboard (UC19) dan laporan khusus pemilik (UC42–43; otorisasi di LaporanRequest).
+    Route::get('/', DashboardController::class)->name('dashboard');
+    Route::get('laporan', [LaporanController::class, 'index'])->name('laporan.index');
+    Route::get('laporan/pdf', [LaporanController::class, 'pdf'])->name('laporan.pdf');
+    Route::get('laporan/excel', [LaporanController::class, 'excel'])->name('laporan.excel');
 });
 
 /*
