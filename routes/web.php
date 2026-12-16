@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\InventarisController;
 use App\Http\Controllers\Admin\KamarController;
 use App\Http\Controllers\Admin\KebersihanController;
+use App\Http\Controllers\Admin\KualitasDataController;
 use App\Http\Controllers\Admin\LandingController;
 use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\LaporanKerusakanController;
@@ -131,6 +132,12 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:manager,penjag
     Route::get('laporan', [LaporanController::class, 'index'])->name('laporan.index');
     Route::get('laporan/pdf', [LaporanController::class, 'pdf'])->name('laporan.pdf');
     Route::get('laporan/excel', [LaporanController::class, 'excel'])->name('laporan.excel');
+
+    // Cek kualitas data (khusus manager).
+    Route::middleware('can:manager')->group(function () {
+        Route::get('kualitas-data', [KualitasDataController::class, 'index'])->name('kualitas-data.index');
+        Route::get('kualitas-data/excel', [KualitasDataController::class, 'excel'])->name('kualitas-data.excel');
+    });
 });
 
 /*

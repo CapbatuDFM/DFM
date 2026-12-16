@@ -15,6 +15,7 @@
     ];
     if ($user->isManager()) {
         $menu[] = ['admin.laporan.index', 'admin.laporan.*', 'Laporan', null];
+        $menu[] = ['admin.kualitas-data.index', 'admin.kualitas-data.*', 'Kualitas Data', null];
         $menu[] = ['admin.landing.index', 'admin.landing.*', 'Landing Page', null];
     }
 @endphp
