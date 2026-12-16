@@ -118,7 +118,7 @@
                         @forelse ($aktif as $sewa)
                             @php $user = $sewa->penghuni->user; @endphp
                             <tr>
-                                <td class="font-semibold"><a href="{{ route('admin.penghuni.show', $sewa->penghuni) }}" class="!text-ink no-underline hover:!text-terracotta">{{ $user->nama }}</a></td>
+                                <td class="font-semibold"><a href="{{ route('admin.penghuni.show', $sewa->penghuni) }}" class="!text-ink no-underline hover:!text-terracotta">{{ $user->nama }}</a><div class="text-xs text-muted font-normal">NIK {{ $sewa->penghuni->nikTersamar() ?? '-' }}</div></td>
                                 <td>{{ $sewa->kamar->kode_kamar }}</td>
                                 <td>{{ format_hp($user->no_hp) }}</td>
                                 <td class="whitespace-nowrap">{{ tanggal_pendek($sewa->tanggal_masuk) }}</td>
@@ -177,7 +177,7 @@
                     <tbody>
                         @forelse ($riwayat as $sewa)
                             <tr>
-                                <td class="font-semibold"><a href="{{ route('admin.penghuni.show', $sewa->penghuni) }}" class="!text-ink no-underline hover:!text-terracotta">{{ $sewa->penghuni->user->nama }}</a></td>
+                                <td class="font-semibold"><a href="{{ route('admin.penghuni.show', $sewa->penghuni) }}" class="!text-ink no-underline hover:!text-terracotta">{{ $sewa->penghuni->user->nama }}</a><div class="text-xs text-muted font-normal">NIK {{ $sewa->penghuni->nikTersamar() ?? '-' }}</div></td>
                                 <td>{{ $sewa->kamar->kode_kamar }}</td>
                                 <td>{{ format_hp($sewa->penghuni->user->no_hp) }}</td>
                                 <td class="whitespace-nowrap">{{ tanggal_pendek($sewa->tanggal_masuk) }}</td>

@@ -17,6 +17,22 @@ class Penghuni extends Model
 
     protected $fillable = ['user_id', 'calon_penghuni_id', 'nik', 'alamat_asal', 'kontak_darurat', 'no_darurat', 'foto_ktp'];
 
+    /** NIK disimpan terenkripsi (UU PDP); tampilan baca-saja memakai nikTersamar(). */
+    protected function casts(): array
+    {
+        return ['nik' => 'encrypted'];
+    }
+
+    /** Mis. "3273********0011", atau null jika NIK kosong. */
+    public function nikTersamar(): ?string
+    {
+        if (blank($this->nik)) {
+            return null;
+        }
+
+        return substr($this->nik, 0, 4).str_repeat('*', 8).substr($this->nik, -4);
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

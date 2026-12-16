@@ -7,10 +7,12 @@ use App\Enums\StatusKamar;
 use App\Enums\StatusSewa;
 use App\Enums\StatusTagihan;
 use App\Models\Kamar;
+use App\Models\Penghuni;
 use App\Models\Sewa;
 use App\Models\TipeKamar;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
@@ -36,6 +38,32 @@ class PenghuniControllerTest extends TestCase
             ->assertOk()
             ->assertSee($sewa->penghuni->user->nama)
             ->assertSee('3 hari lagi');
+    }
+
+    public function test_nik_is_stored_encrypted_and_masked_in_resident_list(): void
+    {
+        $sewa = Sewa::factory()->create(['penghuni_id' => Penghuni::factory()->create(['nik' => '3273011204990011'])]);
+
+        $mentah = DB::table('penghuni')->where('id', $sewa->penghuni_id)->value('nik');
+        $this->assertNotSame('3273011204990011', $mentah);
+        $this->assertStringNotContainsString('3273011204990011', $mentah);
+        $this->assertSame('3273011204990011', $sewa->penghuni->refresh()->nik);
+        $this->assertSame('3273********0011', $sewa->penghuni->nikTersamar());
+
+        $this->actingAs($this->penjaga)
+            ->get(route('admin.penghuni.index'))
+            ->assertOk()
+            ->assertSee('NIK 3273********0011')
+            ->assertDontSee('3273011204990011');
+
+        $this->actingAs($this->penjaga)
+            ->get(route('admin.penghuni.index', ['tab' => 'riwayat']))
+            ->assertOk();
+    }
+
+    public function test_masked_nik_is_null_when_empty(): void
+    {
+        $this->assertNull(Penghuni::factory()->make(['nik' => null])->nikTersamar());
     }
 
     public function test_adding_resident_creates_portal_account_lease_and_first_bill(): void
