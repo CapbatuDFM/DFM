@@ -31,6 +31,7 @@ use App\Models\TipeKamar;
 use App\Models\TransaksiBarang;
 use App\Models\User;
 use App\Services\KuitansiService;
+use App\Services\PengumumanService;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
 
@@ -70,6 +71,7 @@ class DatabaseSeeder extends Seeder
         $this->penghuni($kamar);
         $this->calonPenghuni($kamar, $sizeM, $sizeL);
         $this->inventaris();
+        app(PengumumanService::class)->kirim($this->penjaga, 'Air lantai 2 sudah diisi', 'Tandon air lantai 2 sudah terisi penuh. Air bisa dipakai kembali seperti biasa.', 2);
     }
 
     /** @return array{TipeKamar, TipeKamar} */
@@ -78,8 +80,8 @@ class DatabaseSeeder extends Seeder
         $fasilitas = 'Pintu keycard, Kamar mandi dalam, Wastafel, Water heater, Kasur, Lemari, Meja, Kursi, Laci, Tirai premium, AC, Smart TV, Wi-Fi cepat';
 
         return [
-            TipeKamar::create(['nama_tipe' => 'Size M', 'ukuran' => '3×4 m', 'harga_bulanan' => 2000000, 'fasilitas' => $fasilitas]),
-            TipeKamar::create(['nama_tipe' => 'Size L', 'ukuran' => '4,5×5 m', 'harga_bulanan' => 2500000, 'fasilitas' => $fasilitas]),
+            TipeKamar::create(['nama_tipe' => 'Size M', 'ukuran' => '3×4 m', 'harga_bulanan' => 2000000, 'deskripsi' => 'Kamar AC dengan kamar mandi dalam, pas untuk sendiri.', 'fasilitas' => $fasilitas]),
+            TipeKamar::create(['nama_tipe' => 'Size L', 'ukuran' => '4,5×5 m', 'harga_bulanan' => 2500000, 'deskripsi' => 'Fasilitas sama, ruang lebih lega untuk kerja dan simpan barang.', 'fasilitas' => $fasilitas]),
         ];
     }
 

@@ -12,7 +12,7 @@ class TipeKamar extends Model
 
     protected $table = 'tipe_kamar';
 
-    protected $fillable = ['nama_tipe', 'ukuran', 'harga_bulanan', 'fasilitas'];
+    protected $fillable = ['nama_tipe', 'ukuran', 'harga_bulanan', 'deskripsi', 'fasilitas', 'foto'];
 
     protected function casts(): array
     {
@@ -22,6 +22,11 @@ class TipeKamar extends Model
     public function kamar(): HasMany
     {
         return $this->hasMany(Kamar::class);
+    }
+
+    public function fotoUrl(): ?string
+    {
+        return $this->foto ? asset('storage/'.$this->foto) : null;
     }
 
     /** @return list<string> */

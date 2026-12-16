@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\LaporanKerusakanController;
 use App\Http\Controllers\Admin\PembayaranController;
 use App\Http\Controllers\Admin\PenghuniController;
+use App\Http\Controllers\Admin\PengumumanController;
 use App\Http\Controllers\NotifikasiController;
 use App\Http\Controllers\Penyewa\BerandaController as BerandaPenyewaController;
 use App\Http\Controllers\Penyewa\KamarController as KamarPenyewaController;
@@ -106,6 +107,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:manager,penjag
     Route::post('kebersihan/{permintaan}/jadwalkan', [KebersihanController::class, 'jadwalkan'])->name('kebersihan.jadwalkan');
     Route::post('kebersihan/{permintaan}/selesai', [KebersihanController::class, 'selesai'])->name('kebersihan.selesai');
     Route::get('notifikasi', NotifikasiController::class)->name('notifikasi');
+    Route::get('pengumuman', [PengumumanController::class, 'index'])->name('pengumuman.index');
+    Route::post('pengumuman', [PengumumanController::class, 'store'])->name('pengumuman.store');
 
     // Dashboard (UC19) dan laporan khusus manager (UC42–43; otorisasi di LaporanRequest).
     Route::get('/', DashboardController::class)->name('dashboard');

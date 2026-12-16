@@ -75,4 +75,14 @@
             <div class="text-[13px] text-muted">Kontrak berjalan {{ $sewa->bulanBerjalan() }} dari {{ $sewa->lamaBulan() }} bulan · habis {{ tanggal($sewa->tanggal_berakhir, 'j M Y') }}</div>
         </div>
     @endif
+
+    @if ($pengumuman)
+        <div class="bg-[#FEF7E8] rounded-3xl px-[18px] py-4 border border-[#F3D9A4] flex flex-col gap-1.5">
+            <div class="flex justify-between items-center gap-2">
+                <span class="text-[13px] font-bold text-warning">Pengumuman</span>
+                <span class="text-xs text-muted">{{ tanggal($pengumuman->created_at, 'j M, H.i') }}</span>
+            </div>
+            <div class="text-sm leading-normal"><b>{{ \Illuminate\Support\Str::after($pengumuman->judul, 'Pengumuman: ') }}.</b> {{ $pengumuman->pesan }}</div>
+        </div>
+    @endif
 </x-layouts.penyewa>

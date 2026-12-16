@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Penyewa;
 use App\Enums\StatusLaporan;
 use App\Enums\StatusTagihan;
 use App\Http\Controllers\Controller;
+use App\Services\PengumumanService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -43,6 +44,10 @@ class BerandaController extends Controller
             'tagihan' => $tagihan,
             'laporan' => $laporan,
             'adaNotifikasi' => $user->notifikasi()->belumDibaca()->exists(),
+            'pengumuman' => $user->notifikasi()
+                ->where('jenis', PengumumanService::JENIS_NOTIFIKASI)
+                ->where('created_at', '>=', now()->subDays(7))
+                ->first(),
         ]);
     }
 }

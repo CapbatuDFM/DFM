@@ -11,6 +11,7 @@
         ['admin.laporan-kerusakan.index', 'admin.laporan-kerusakan.*', 'Laporan Kerusakan', 'laporan-kerusakan'],
         ['admin.calon-penghuni.index', 'admin.calon-penghuni.*', 'Calon Penghuni', 'calon-penghuni'],
         ['admin.kebersihan.index', 'admin.kebersihan.*', 'Kebersihan', 'kebersihan'],
+        ['admin.pengumuman.index', 'admin.pengumuman.*', 'Pengumuman', null],
     ];
     if ($user->isManager()) {
         $menu[] = ['admin.laporan.index', 'admin.laporan.*', 'Laporan', null];
