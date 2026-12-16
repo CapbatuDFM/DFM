@@ -147,6 +147,27 @@ class LaporanService
         ];
     }
 
+    /**
+     * Pemakaian stok (jumlah barang keluar) per bulan dalam satu tahun, semua barang atau satu barang.
+     *
+     * @return array<int, int> [1..12 => unit keluar]
+     */
+    public function pemakaianStokBulanan(int $tahun, ?int $barangId = null): array
+    {
+        $hasil = array_fill(1, 12, 0);
+
+        TransaksiBarang::query()
+            ->where('jenis', JenisTransaksi::Keluar)
+            ->whereYear('tanggal', $tahun)
+            ->when($barangId, fn ($q, $id) => $q->where('barang_id', $id))
+            ->get(['tanggal', 'jumlah'])
+            ->each(function (TransaksiBarang $t) use (&$hasil) {
+                $hasil[$t->tanggal->month] += $t->jumlah;
+            });
+
+        return $hasil;
+    }
+
     /** Penghuni yang keluar dalam rentang tanggal (untuk rekap okupansi). */
     public function penghuniKeluar(Carbon $dari, Carbon $sampai): int
     {

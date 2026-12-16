@@ -3,6 +3,10 @@
     $o = $okupansi;
     $teratas = $stok['per_barang']->take(2)->map(fn ($s) => $s['barang']->nama_barang)->join(' dan ');
     $query = ['dari' => $dari->toDateString(), 'sampai' => $sampai->toDateString()];
+    $namaBulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    $barangDipilih = $barangGrafik ? $semuaBarang->firstWhere('id', $barangGrafik) : null;
+    $satuanGrafik = $barangDipilih?->satuan ?? 'unit';
+    $totalTahun = array_sum($stokBulanan);
 @endphp
 <x-layouts.admin judul="Laporan">
     <div class="flex flex-col gap-4">
@@ -38,6 +42,52 @@
                 <div class="text-sm text-muted">{{ $teratas ? 'Terbanyak: '.$teratas : 'Belum ada barang keluar di periode ini' }}</div>
             </section>
         </div>
+
+        <section class="kartu !gap-4">
+            <div class="flex flex-wrap justify-between items-end gap-3">
+                <div>
+                    <h2 class="kartu-judul">Pemakaian stok per bulan {{ $tahunGrafik }}</h2>
+                    <div class="text-[13px] text-muted">{{ $barangDipilih ? $barangDipilih->nama_barang : 'Semua barang' }} · {{ $totalTahun }} {{ $satuanGrafik }} keluar setahun</div>
+                </div>
+                <form method="GET" action="{{ route('admin.laporan.index') }}" class="flex flex-wrap gap-2 items-end">
+                    <input type="hidden" name="dari" value="{{ $dari->toDateString() }}">
+                    <input type="hidden" name="sampai" value="{{ $sampai->toDateString() }}">
+                    <div class="flex flex-col gap-1">
+                        <label for="grafik-barang" class="text-xs font-bold text-muted">Barang</label>
+                        <select id="grafik-barang" name="barang" class="input !h-10 !w-[200px] !text-sm">
+                            <option value="">Semua barang</option>
+                            @foreach ($semuaBarang as $b)
+                                <option value="{{ $b->id }}" @selected($barangGrafik === $b->id)>{{ $b->nama_barang }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label for="grafik-tahun" class="text-xs font-bold text-muted">Tahun</label>
+                        <input id="grafik-tahun" name="tahun" type="number" min="2000" max="2100" class="input !h-10 !w-[100px] !text-sm" value="{{ $tahunGrafik }}">
+                    </div>
+                    <button type="submit" class="btn btn-garis !h-10">Terapkan</button>
+                </form>
+            </div>
+            <x-error for="barang" />
+            <x-error for="tahun" />
+            <div class="relative h-[240px]">
+                <canvas data-grafik-stok
+                        data-label='@json($namaBulan)'
+                        data-nilai='@json(array_values($stokBulanan))'
+                        data-satuan="{{ $satuanGrafik }}"
+                        role="img"
+                        aria-label="Grafik batang pemakaian stok {{ $barangDipilih ? $barangDipilih->nama_barang : 'semua barang' }} per bulan tahun {{ $tahunGrafik }}"></canvas>
+            </div>
+            <details>
+                <summary class="cursor-pointer text-[13px] font-bold text-terracotta">Lihat sebagai tabel</summary>
+                <div class="overflow-x-auto mt-2">
+                    <table class="tabel">
+                        <thead><tr>@foreach ($namaBulan as $nama)<th class="text-right">{{ $nama }}</th>@endforeach</tr></thead>
+                        <tbody><tr>@foreach ($stokBulanan as $jumlah)<td class="text-right">{{ $jumlah }}</td>@endforeach</tr></tbody>
+                    </table>
+                </div>
+            </details>
+        </section>
 
         <section class="kartu">
             <h2 class="kartu-judul">Pembayaran diterima ({{ tanggal($dari, 'j M Y') }} sampai {{ tanggal($sampai, 'j M Y') }})</h2>
