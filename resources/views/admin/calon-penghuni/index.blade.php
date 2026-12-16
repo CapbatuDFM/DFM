@@ -27,7 +27,8 @@
                                 };
                             @endphp
                             <tr>
-                                <td class="font-semibold">{{ $c->nama }}<div class="text-xs text-muted font-normal">{{ $c->kode_daftar }}</div></td>
+                                <td class="font-semibold">{{ $c->nama }}<div class="text-xs text-muted font-normal">{{ $c->kode_daftar }}</div>
+                                    <div class="text-xs text-muted font-normal">{{ $c->persetujuan_data_pada ? 'Setuju data diri: '.tanggal($c->persetujuan_data_pada, 'j M Y, H.i') : 'Belum ada persetujuan data' }}</div></td>
                                 <td class="whitespace-nowrap"><a href="{{ wa_link($c->no_hp) }}" target="_blank" rel="noopener" class="!text-ink no-underline hover:!text-terracotta">{{ format_hp($c->no_hp) }}</a></td>
                                 <td>{{ $c->tipeKamar ? 'Kamar '.$c->tipeKamar->nama_tipe : 'Bebas' }}</td>
                                 <td class="whitespace-nowrap">{{ $survei ? tanggal($survei->tanggal, 'D j M').', '.$survei->jamTampil() : '-' }}</td>

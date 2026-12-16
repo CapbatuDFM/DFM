@@ -41,12 +41,16 @@ class PendaftaranController extends Controller
             'pekerjaan' => ['nullable', 'string', 'max:100'],
             'tipe_kamar_id' => ['nullable', 'integer', 'exists:tipe_kamar,id'],
             'rencana_masuk' => ['required', 'date_format:Y-m', 'after_or_equal:'.now()->format('Y-m')],
+            'setuju' => ['accepted'],
         ], [
             'no_hp.regex' => 'No. HP harus nomor Indonesia yang valid, mis. 0812-3456-7890.',
             'rencana_masuk.after_or_equal' => 'Rencana mulai tinggal paling cepat bulan ini.',
+            'setuju.accepted' => 'Anda harus menyetujui penggunaan data diri untuk melanjutkan.',
         ]);
 
+        unset($data['setuju']);
         $data['rencana_masuk'] = $data['rencana_masuk'].'-01';
+        $data['persetujuan_data_pada'] = now()->toDateTimeString();
         $request->session()->put('pendaftaran', $data);
 
         return to_route('daftar.jadwal');

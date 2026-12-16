@@ -58,6 +58,13 @@
                 </div>
             </div>
         </details>
+        <div class="field">
+            <label for="setuju" class="flex items-start gap-2.5 text-sm cursor-pointer">
+                <input id="setuju" name="setuju" type="checkbox" value="1" required @checked(old('setuju')) class="mt-0.5 w-[18px] h-[18px] shrink-0 rounded border-line-strong text-terracotta focus:ring-terracotta">
+                <span>Saya setuju data diri saya disimpan dan digunakan oleh Renatha Living untuk keperluan pendaftaran dan sewa kamar.</span>
+            </label>
+            <x-error for="setuju" />
+        </div>
         <button type="submit" class="btn btn-gelap btn-besar">Lanjut pilih jadwal survei</button>
     </form>
 </x-layouts.publik>
