@@ -97,6 +97,37 @@ class InventarisControllerTest extends TestCase
         Notification::assertNotSentTo([$penjagaNonaktif, $penyewa], StokMenipis::class);
     }
 
+    public function test_raising_minimum_above_stock_on_edit_sends_warning(): void
+    {
+        Notification::fake();
+        $manager = User::factory()->manager()->create();
+        $barang = Barang::factory()->create(['nama_barang' => 'Sabun cuci piring', 'stok' => 5, 'stok_minimum' => 2]);
+
+        $this->actingAs($manager)
+            ->put(route('admin.inventaris.update', $barang), [
+                'nama_barang' => 'Sabun cuci piring', 'kategori' => 'Kebersihan', 'satuan' => 'botol', 'stok_minimum' => 6,
+            ])
+            ->assertRedirect(route('admin.inventaris.index'))
+            ->assertSessionHas('sukses', fn (string $pesan) => str_contains($pesan, 'manager dan penjaga sudah diberi tahu'));
+
+        $this->assertDatabaseHas('notifikasi', ['user_id' => $manager->id, 'jenis' => 'stok']);
+        $this->assertDatabaseHas('notifikasi', ['user_id' => $this->penjaga->id, 'jenis' => 'stok']);
+        Notification::assertSentTo([$manager, $this->penjaga], StokMenipis::class);
+    }
+
+    public function test_editing_item_without_changing_minimum_sends_no_warning(): void
+    {
+        Notification::fake();
+        $barang = Barang::factory()->create(['nama_barang' => 'Gas LPG 3 kg', 'stok' => 2, 'stok_minimum' => 3]);
+
+        $this->actingAs($this->penjaga)->put(route('admin.inventaris.update', $barang), [
+            'nama_barang' => 'Gas LPG 3 kg', 'kategori' => 'Dapur', 'satuan' => 'tabung', 'stok_minimum' => 3,
+        ])->assertSessionHasNoErrors();
+
+        $this->assertDatabaseCount('notifikasi', 0);
+        Notification::assertNothingSent();
+    }
+
     public function test_stock_above_minimum_sends_no_warning(): void
     {
         Notification::fake();

@@ -64,11 +64,17 @@ class InventarisController extends Controller
         return to_route('admin.inventaris.index')->with('sukses', 'Barang <b>'.e($barang->nama_barang).'</b> ditambahkan.');
     }
 
-    public function update(BarangRequest $request, Barang $barang): RedirectResponse
+    public function update(BarangRequest $request, Barang $barang, StokService $stok): RedirectResponse
     {
         $barang->update($request->validated());
+        $pesan = 'Data <b>'.e($barang->nama_barang).'</b> diperbarui.';
 
-        return to_route('admin.inventaris.index')->with('sukses', 'Data <b>'.e($barang->nama_barang).'</b> diperbarui.');
+        // Stok tidak bisa diubah lewat edit, jadi peringatan hanya relevan bila stok minimum berubah.
+        if ($barang->wasChanged('stok_minimum') && $stok->periksaStokMinimum($barang)) {
+            $pesan .= ' Stok di bawah minimum, manager dan penjaga sudah diberi tahu.';
+        }
+
+        return to_route('admin.inventaris.index')->with('sukses', $pesan);
     }
 
     public function transaksi(TransaksiBarangRequest $request, Barang $barang, StokService $stok): RedirectResponse
