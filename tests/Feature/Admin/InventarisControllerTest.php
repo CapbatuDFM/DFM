@@ -1,0 +1,134 @@
+<?php
+
+namespace Tests\Feature\Admin;
+
+use App\Enums\JenisTransaksi;
+use App\Models\Barang;
+use App\Models\User;
+use App\Notifications\StokMenipis;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Notification;
+use Tests\TestCase;
+
+class InventarisControllerTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private User $penjaga;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->penjaga = User::factory()->penjaga()->create();
+    }
+
+    public function test_index_lists_items_and_warns_about_low_stock(): void
+    {
+        Barang::factory()->create(['nama_barang' => 'Gas LPG 3 kg', 'stok' => 2, 'stok_minimum' => 3]);
+        Barang::factory()->create(['nama_barang' => 'Tisu toilet', 'stok' => 14, 'stok_minimum' => 10]);
+
+        $this->actingAs($this->penjaga)
+            ->get(route('admin.inventaris.index'))
+            ->assertOk()
+            ->assertSee('Tisu toilet')
+            ->assertSeeInOrder(['1 barang', 'di bawah stok minimum', 'Gas LPG 3 kg']);
+    }
+
+    public function test_barang_keluar_reduces_stock_and_records_mutation(): void
+    {
+        $barang = Barang::factory()->create(['stok' => 10, 'stok_minimum' => 3]);
+
+        $this->actingAs($this->penjaga)
+            ->post(route('admin.inventaris.transaksi', $barang), [
+                'jenis' => 'keluar', 'jumlah' => 4, 'tanggal' => today()->toDateString(), 'keterangan' => 'dapur bersama',
+            ])
+            ->assertRedirect()
+            ->assertSessionHas('sukses');
+
+        $this->assertSame(6, $barang->refresh()->stok);
+        $this->assertDatabaseHas('transaksi_barang', [
+            'barang_id' => $barang->id, 'jenis' => 'keluar', 'jumlah' => 4, 'dicatat_oleh' => $this->penjaga->id,
+        ]);
+    }
+
+    public function test_barang_masuk_increases_stock(): void
+    {
+        $barang = Barang::factory()->create(['stok' => 1]);
+
+        $this->actingAs($this->penjaga)->post(route('admin.inventaris.transaksi', $barang), [
+            'jenis' => 'masuk', 'jumlah' => 12, 'tanggal' => today()->toDateString(),
+        ]);
+
+        $this->assertSame(13, $barang->refresh()->stok);
+    }
+
+    public function test_barang_keluar_more_than_stock_is_rejected(): void
+    {
+        $barang = Barang::factory()->create(['nama_barang' => 'Gas LPG 3 kg', 'satuan' => 'tabung', 'stok' => 2]);
+
+        $this->actingAs($this->penjaga)
+            ->post(route('admin.inventaris.transaksi', $barang), [
+                'jenis' => 'keluar', 'jumlah' => 3, 'tanggal' => today()->toDateString(),
+            ])
+            ->assertSessionHasErrors(['jumlah' => 'Stok Gas LPG 3 kg tinggal 2 tabung.']);
+
+        $this->assertSame(2, $barang->refresh()->stok);
+        $this->assertDatabaseCount('transaksi_barang', 0);
+    }
+
+    public function test_stock_reaching_minimum_notifies_manager_in_app_and_by_email(): void
+    {
+        Notification::fake();
+        $manager = User::factory()->manager()->create();
+        $barang = Barang::factory()->create(['stok' => 4, 'stok_minimum' => 3]);
+
+        $this->actingAs($this->penjaga)->post(route('admin.inventaris.transaksi', $barang), [
+            'jenis' => 'keluar', 'jumlah' => 1, 'tanggal' => today()->toDateString(),
+        ]);
+
+        $this->assertDatabaseHas('notifikasi', ['user_id' => $manager->id, 'jenis' => 'stok']);
+        $this->assertDatabaseMissing('notifikasi', ['user_id' => $this->penjaga->id]);
+        Notification::assertSentTo($manager, StokMenipis::class);
+    }
+
+    public function test_stock_above_minimum_sends_no_warning(): void
+    {
+        Notification::fake();
+        User::factory()->manager()->create();
+        $barang = Barang::factory()->create(['stok' => 10, 'stok_minimum' => 3]);
+
+        $this->actingAs($this->penjaga)->post(route('admin.inventaris.transaksi', $barang), [
+            'jenis' => 'keluar', 'jumlah' => 1, 'tanggal' => today()->toDateString(),
+        ]);
+
+        $this->assertDatabaseCount('notifikasi', 0);
+        Notification::assertNothingSent();
+    }
+
+    public function test_new_item_with_initial_stock_records_incoming_mutation(): void
+    {
+        $this->actingAs($this->penjaga)
+            ->post(route('admin.inventaris.store'), [
+                'nama_barang' => 'Lampu LED 12W', 'kategori' => 'Listrik', 'satuan' => 'buah', 'stok' => 8, 'stok_minimum' => 4,
+            ])
+            ->assertRedirect(route('admin.inventaris.index'));
+
+        $barang = Barang::query()->where('nama_barang', 'Lampu LED 12W')->firstOrFail();
+        $this->assertSame(8, $barang->stok);
+        $this->assertSame(JenisTransaksi::Masuk, $barang->transaksi()->first()->jenis);
+    }
+
+    public function test_updating_item_cannot_change_stock_directly(): void
+    {
+        $barang = Barang::factory()->create(['stok' => 5]);
+
+        $this->actingAs($this->penjaga)
+            ->put(route('admin.inventaris.update', $barang), [
+                'nama_barang' => 'Sabun', 'kategori' => 'Kebersihan', 'satuan' => 'botol', 'stok' => 99, 'stok_minimum' => 2,
+            ])
+            ->assertSessionHasErrors('stok');
+
+        $this->assertSame(5, $barang->refresh()->stok);
+    }
+}

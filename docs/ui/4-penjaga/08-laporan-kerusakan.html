@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=1440">
+<title>Admin Renatha Living</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#23262A;background:#FFFFFF}
+a{color:#9C4A33}a:hover{color:#7E3A27}
+button{font-family:inherit}
+table{border-collapse:collapse;width:100%}
+th{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5E6266;text-align:left;padding:10px 12px;border-bottom:1px solid #E4E5E6;white-space:nowrap}
+td{font-size:14px;padding:14px 12px;border-bottom:1px solid #E8E5E2;vertical-align:middle}
+button,a{-webkit-tap-highlight-color:transparent}
+button:active,a:active{transform:scale(0.97);transition:transform 100ms ease-out}
+:focus-visible{outline:2px solid #9C4A33;outline-offset:2px}
+h1,h2,h3{font-family:Manrope,'Plus Jakarta Sans',sans-serif;letter-spacing:-0.02em;text-wrap:balance}
+@media (prefers-reduced-motion: reduce){button:active,a:active{transform:none;transition:none}}
+</style>
+
+<style>html,body{margin:0;background:#fff}body{width:1440px}</style>
+</head><body>
+
+
+<div style="display: flex; flex-wrap: wrap; min-height: 1100px; background: #FFFFFF; padding: 12px; box-sizing: border-box; gap: 8px">
+
+  <nav aria-label="Menu utama" style="flex: 1 1 240px; max-width: 260px; min-width: 220px; background: #33373B; color: #FFFFFF; padding: 24px 16px; border-radius: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+      <img src="data:image/png;base64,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" alt="" style="height: 38px; width: auto; flex: 0 0 auto">
+      <div><div style="font-weight: 800; font-size: 16px">Renatha Living</div><div style="font-size: 12px; color: #C9CDD1">Panel Pengelola</div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      
+        <button type="button" style="display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: #E1E3E5; font-size: 14px; font-weight: 600; cursor: pointer; text-align: left">
+          <span>Dashboard</span>
+          
+        </button>
+      
+        <button type="button" style="display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: #E1E3E5; font-size: 14px; font-weight: 600; cursor: pointer; text-align: left">
+          <span>Kamar</span>
+          
+        </button>
+      
+        <button type="button" style="display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: #E1E3E5; font-size: 14px; font-weight: 600; cursor: pointer; text-align: left">
+          <span>Penghuni</span>
+          
+        </button>
+      
+        <button type="button" style="display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: #E1E3E5; font-size: 14px; font-weight: 600; cursor: pointer; text-align: left">
+          <span>Daftar Tunggu</span>
+          <span style="min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 11px; background: #F0924A; color: #33373B; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">3</span>
+        </button>
+      
+        <button type="button" style="display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: #E1E3E5; font-size: 14px; font-weight: 600; cursor: pointer; text-align: left">
+          <span>Pembayaran</span>
+          <span style="min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 11px; background: #F0924A; color: #33373B; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">2</span>
+        </button>
+      
+        <button type="button" style="display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: #E1E3E5; font-size: 14px; font-weight: 600; cursor: pointer; text-align: left">
+          <span>Inventaris</span>
+          <span style="min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 11px; background: #F0924A; color: #33373B; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">2</span>
+        </button>
+      
+        <button type="button" style="display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: #F6F3F1; color: #33373B; font-size: 14px; font-weight: 700; cursor: pointer; text-align: left">
+          <span>Laporan Kerusakan</span>
+          <span style="min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 11px; background: #F0924A; color: #33373B; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">1</span>
+        </button>
+      
+        <button type="button" style="display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: #E1E3E5; font-size: 14px; font-weight: 600; cursor: pointer; text-align: left">
+          <span>Calon Penghuni</span>
+          <span style="min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 11px; background: #F0924A; color: #33373B; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">3</span>
+        </button>
+      
+        <button type="button" style="display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: #E1E3E5; font-size: 14px; font-weight: 600; cursor: pointer; text-align: left">
+          <span>Kebersihan</span>
+          <span style="min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 11px; background: #F0924A; color: #33373B; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center">2</span>
+        </button>
+      
+    </div>
+    <div style="margin-top: auto; background: #42474C; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 12px; color: #C9CDD1">Lihat sebagai</div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #33373B; padding: 3px; border-radius: 9px">
+        <button type="button" style="height: 34px; border: 0; border-radius: 999px; background: transparent; color: #E1E3E5; font-size: 13px; font-weight: 600; cursor: pointer">Pemilik</button>
+        <button type="button" style="height: 34px; border: 0; border-radius: 999px; background: #F0924A; color: #33373B; font-size: 13px; font-weight: 700; cursor: pointer">Penjaga</button>
+      </div>
+      <a href="#" style="font-size: 13px; color: #F0924A; text-decoration: none; font-weight: 600">Keluar</a>
+    </div>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+      <div>
+        <div style="font-size: 13px; color: #5E6266">Selasa, 8 Desember 2026</div>
+        <h1 style="margin: 4px 0 0; font-size: 36px; font-weight: 600; line-height: 1.1">Laporan kerusakan</h1>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px">
+        <button type="button" aria-label="Notifikasi" style="position: relative; width: 44px; height: 44px; border-radius: 999px; border: 1px solid #D6D8DA; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#23262A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+          <span style="position: absolute; top: 8px; right: 9px; width: 9px; height: 9px; border-radius: 5px; background: #C2410C"></span>
+        </button>
+        <div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #D6D8DA; border-radius: 12px; padding: 6px 14px 6px 6px">
+          <div style="width: 32px; height: 32px; border-radius: 8px; background: #F6E4DC; color: #9C4A33; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">PJ</div>
+          <div><div style="font-size: 14px; font-weight: 700">Penjaga Kos</div><div style="font-size: 12px; color: #5E6266">Input harian</div></div>
+        </div>
+      </div>
+    </header>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px">
+        
+          <article style="background: #F6F3F1; border-radius: 24px; border: 0; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; color: #5E6266">Hendra Wijaya · B1</span><span style="display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; background: #FCE0DE; color: #B42318">Baru</span></div>
+            <div style="font-size: 16px; font-weight: 700">Keran kamar mandi bocor</div>
+            <div style="font-size: 14px; color: #40444A; line-height: 1.5">Air menetes terus dari keran, lantai jadi licin.</div>
+            <div style="width: 100%; aspect-ratio: 16 / 7; background: #EFEFEF; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5E6266">Foto dari penyewa</div>
+            <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; color: #5E6266">8 Des 2026</span>
+              <button type="button" style="height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: #33373B; color: #FFFFFF; font-weight: 700; font-size: 13px; cursor: pointer">Proses</button>
+            </div>
+          </article>
+        
+          <article style="background: #F6F3F1; border-radius: 24px; border: 0; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; color: #5E6266">Dewi Lestari · A3</span><span style="display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; background: #FEF3D6; color: #7A4B00">Diproses</span></div>
+            <div style="font-size: 16px; font-weight: 700">Lampu kamar mati</div>
+            <div style="font-size: 14px; color: #40444A; line-height: 1.5">Lampu utama tidak menyala sejak semalam.</div>
+            <div style="width: 100%; aspect-ratio: 16 / 7; background: #EFEFEF; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5E6266">Foto dari penyewa</div>
+            <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; color: #5E6266">7 Des 2026</span>
+              <button type="button" style="height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: #33373B; color: #FFFFFF; font-weight: 700; font-size: 13px; cursor: pointer">Tandai selesai</button>
+            </div>
+          </article>
+        
+          <article style="background: #F6F3F1; border-radius: 24px; border: 0; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; color: #5E6266">Rizky Pratama · A1</span><span style="display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; background: #E1EFE3; color: #24633A">Selesai</span></div>
+            <div style="font-size: 16px; font-weight: 700">Wi-Fi lambat di lantai 2</div>
+            <div style="font-size: 14px; color: #40444A; line-height: 1.5">Sinyal lemah di depan kamar A1 sampai A3.</div>
+            <div style="width: 100%; aspect-ratio: 16 / 7; background: #EFEFEF; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5E6266">Foto dari penyewa</div>
+            <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; color: #5E6266">4 Des 2026</span>
+              
+            </div>
+          </article>
+        
+      </div>
+    
+
+    
+    
+    
+  </main>
+</div>
+
+</body></html>

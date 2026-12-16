@@ -1,5 +1,3 @@
-@props(['tone' => 'slate'])
-@php
-    $map = ['green' => 'ok', 'amber' => 'warn', 'red' => 'error', 'blue' => 'accent', 'teal' => 'accent', 'slate' => 'neutral'];
-@endphp
-<span {{ $attributes->class(['badge', 'badge--'.($map[$tone] ?? 'neutral')]) }}>{{ $slot }}</span>
+@props(['status' => null, 'tone' => null])
+{{-- Badge status: kirim enum (punya label() & tone()) atau tone + slot. --}}
+<span {{ $attributes->class(['badge', 'badge-'.($tone ?? $status?->tone() ?? 'neutral')]) }}>{{ $slot->isEmpty() ? $status?->label() : $slot }}</span>
