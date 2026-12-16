@@ -167,4 +167,33 @@ class InventarisControllerTest extends TestCase
 
         $this->assertSame(5, $barang->refresh()->stok);
     }
+
+    public function test_duplicate_item_name_is_rejected(): void
+    {
+        Barang::factory()->create(['nama_barang' => 'Gas LPG 3 kg']);
+
+        $this->actingAs($this->penjaga)
+            ->post(route('admin.inventaris.store'), [
+                'nama_barang' => 'Gas LPG 3 kg', 'kategori' => 'Dapur', 'satuan' => 'tabung', 'stok' => 1, 'stok_minimum' => 1,
+            ])
+            ->assertSessionHasErrors(['nama_barang' => 'Barang dengan nama ini sudah ada.']);
+
+        $this->assertDatabaseCount('barang', 1);
+    }
+
+    public function test_renaming_item_to_another_items_name_is_rejected_but_keeping_own_name_is_allowed(): void
+    {
+        Barang::factory()->create(['nama_barang' => 'Tisu toilet']);
+        $barang = Barang::factory()->create(['nama_barang' => 'Gas LPG 3 kg', 'stok_minimum' => 1]);
+        $data = ['kategori' => 'Dapur', 'satuan' => 'tabung', 'stok_minimum' => 1];
+
+        $this->actingAs($this->penjaga)
+            ->put(route('admin.inventaris.update', $barang), ['nama_barang' => 'Tisu toilet', ...$data])
+            ->assertSessionHasErrors(['nama_barang' => 'Barang dengan nama ini sudah ada.']);
+
+        $this->actingAs($this->penjaga)
+            ->put(route('admin.inventaris.update', $barang), ['nama_barang' => 'Gas LPG 3 kg', ...$data])
+            ->assertSessionHasNoErrors()
+            ->assertRedirect(route('admin.inventaris.index'));
+    }
 }
