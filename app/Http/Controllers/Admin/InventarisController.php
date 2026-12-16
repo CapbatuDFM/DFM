@@ -82,7 +82,7 @@ class InventarisController extends Controller
         $pesan = "{$jenis->label()} {$data['jumlah']} ".e($barang->satuan).' <b>'.e($barang->nama_barang)."</b> tercatat. Stok sekarang {$barang->stok}.";
 
         if ($barang->stokMenipis()) {
-            $pesan .= ' Stok di bawah minimum, manager sudah diberi tahu.';
+            $pesan .= ' Stok di bawah minimum, manager dan penjaga sudah diberi tahu.';
         }
 
         return back()->with('sukses', $pesan);
