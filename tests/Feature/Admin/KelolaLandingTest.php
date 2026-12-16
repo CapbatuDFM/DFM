@@ -100,6 +100,31 @@ class KelolaLandingTest extends TestCase
             ->assertSessionHasErrors('kode_kamar');
     }
 
+    public function test_manager_edits_room_number_floor_and_type_but_penjaga_cannot(): void
+    {
+        $kamar = Kamar::factory()->create(['kode_kamar' => '107', 'lantai' => 1]);
+        Kamar::factory()->create(['kode_kamar' => '108']);
+        $tipeBaru = TipeKamar::factory()->create();
+
+        $this->actingAs($this->manager)
+            ->put(route('admin.kamar.data', $kamar), ['kode_kamar' => '301', 'lantai' => 3, 'tipe_kamar_id' => $tipeBaru->id])
+            ->assertSessionHas('sukses');
+
+        $kamar->refresh();
+        $this->assertSame(['301', 3, $tipeBaru->id], [$kamar->kode_kamar, $kamar->lantai, $kamar->tipe_kamar_id]);
+
+        $this->actingAs($this->manager)
+            ->put(route('admin.kamar.data', $kamar), ['kode_kamar' => '301', 'lantai' => 3, 'tipe_kamar_id' => $tipeBaru->id])
+            ->assertSessionHasNoErrors();
+        $this->actingAs($this->manager)
+            ->put(route('admin.kamar.data', $kamar), ['kode_kamar' => '108', 'lantai' => 3, 'tipe_kamar_id' => $tipeBaru->id])
+            ->assertSessionHasErrors('kode_kamar');
+
+        $this->actingAs($this->penjaga)
+            ->put(route('admin.kamar.data', $kamar), ['kode_kamar' => '999', 'lantai' => 1, 'tipe_kamar_id' => $tipeBaru->id])
+            ->assertForbidden();
+    }
+
     public function test_room_with_rental_history_and_room_type_in_use_cannot_be_deleted(): void
     {
         $disewa = Sewa::factory()->create()->kamar;

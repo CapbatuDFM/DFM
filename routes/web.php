@@ -66,6 +66,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:manager,penjag
     Route::get('kamar', [KamarController::class, 'index'])->name('kamar.index');
     Route::put('kamar/{kamar}', [KamarController::class, 'update'])->name('kamar.update');
     Route::post('kamar', [KamarController::class, 'store'])->name('kamar.store');
+    Route::put('kamar/{kamar}/data', [KamarController::class, 'ubahData'])->name('kamar.data');
     Route::delete('kamar/{kamar}', [KamarController::class, 'destroy'])->name('kamar.destroy');
     Route::post('tipe-kamar', [TipeKamarController::class, 'store'])->name('tipe-kamar.store');
     Route::put('tipe-kamar/{tipeKamar}', [TipeKamarController::class, 'update'])->name('tipe-kamar.update');

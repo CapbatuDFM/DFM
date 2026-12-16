@@ -17,7 +17,7 @@ class KamarRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'kode_kamar' => ['required', 'string', 'max:10', 'regex:/^[A-Za-z0-9-]+$/', Rule::unique('kamar', 'kode_kamar')],
+            'kode_kamar' => ['required', 'string', 'max:10', 'regex:/^[A-Za-z0-9-]+$/', Rule::unique('kamar', 'kode_kamar')->ignore($this->route('kamar'))],
             'lantai' => ['required', 'integer', 'min:1', 'max:50'],
             'tipe_kamar_id' => ['required', Rule::exists('tipe_kamar', 'id')],
         ];

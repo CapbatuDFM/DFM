@@ -46,6 +46,7 @@
                         'kontrak' => $item->sewaAktif ? tanggal_pendek($item->sewaAktif->tanggal_masuk).' – '.tanggal_pendek($item->sewaAktif->tanggal_berakhir) : null,
                         'url' => route('admin.kamar.update', $item),
                         'url_hapus' => route('admin.kamar.destroy', $item),
+                        'url_data' => route('admin.kamar.data', $item), 'tipe_kamar_id' => $item->tipe_kamar_id,
                         'fasilitas' => $item->tipeKamar->daftarFasilitas(),
                     ];
                 @endphp
@@ -79,6 +80,10 @@
                     </div>
                 </div>
             </div>
+
+            @can('manager')
+                <button type="button" class="btn btn-garis !text-ink self-start" x-on:click="$dispatch('tutup-modal'); $nextTick(() => $dispatch('buka-modal', 'edit-kamar'))">Ubah data kamar</button>
+            @endcan
 
             <template x-if="k.status === 'kosong' || k.status === 'perbaikan'">
                 <div class="flex flex-col gap-4">
@@ -181,6 +186,39 @@
                     </div>
                     <p class="m-0 bantuan">Kamar baru berstatus Kosong dan langsung tampil tersedia di landing page.</p>
                     <button type="submit" class="btn btn-gelap btn-besar">Tambah kamar</button>
+                </form>
+            </x-modal>
+
+            <x-modal name="edit-kamar" judul="Ubah data kamar" :show="$errors->any() && old('_form') === 'edit-kamar'">
+                <form method="POST" :action="k.url_data || @js($aksiLama)" class="flex flex-col gap-4">
+                    @csrf
+                    @method('PUT')
+                    <input type="hidden" name="_form" value="edit-kamar">
+                    <input type="hidden" name="_aksi" :value="k.url_data || @js($aksiLama)">
+                    @php $oldEdit = fn ($key) => old('_form') === 'edit-kamar' ? old($key) : null; @endphp
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="field">
+                            <label for="kode_kamar_ubah" class="label">Nomor kamar</label>
+                            <input id="kode_kamar_ubah" name="kode_kamar" type="text" maxlength="10" required class="input" value="{{ $oldEdit('kode_kamar') }}" x-bind:value="k.kode ?? @js($oldEdit('kode_kamar'))">
+                            @if (old('_form') === 'edit-kamar') <x-error for="kode_kamar" /> @endif
+                        </div>
+                        <div class="field">
+                            <label for="lantai_ubah" class="label">Lantai</label>
+                            <input id="lantai_ubah" name="lantai" type="number" min="1" max="50" required class="input" value="{{ $oldEdit('lantai') }}" x-bind:value="k.lantai ?? @js($oldEdit('lantai'))">
+                            @if (old('_form') === 'edit-kamar') <x-error for="lantai" /> @endif
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="tipe_kamar_ubah" class="label">Tipe kamar</label>
+                        <select id="tipe_kamar_ubah" name="tipe_kamar_id" required class="input" x-effect="if (k.tipe_kamar_id) $el.value = k.tipe_kamar_id">
+                            @foreach ($tipeKamar as $tipe)
+                                <option value="{{ $tipe->id }}" @selected($oldEdit('tipe_kamar_id') == $tipe->id)>Kamar {{ $tipe->nama_tipe }} · {{ rupiah($tipe->harga_bulanan) }}/bulan</option>
+                            @endforeach
+                        </select>
+                        @if (old('_form') === 'edit-kamar') <x-error for="tipe_kamar_id" /> @endif
+                    </div>
+                    <p class="m-0 bantuan">Status kamar diubah lewat detail kamar. Jika kamar sedang terisi, tagihan penghuninya tetap memakai harga kontrak.</p>
+                    <button type="submit" class="btn btn-gelap btn-besar">Simpan perubahan</button>
                 </form>
             </x-modal>
 

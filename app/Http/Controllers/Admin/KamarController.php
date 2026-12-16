@@ -48,6 +48,15 @@ class KamarController extends Controller
         return back()->with('sukses', 'Kamar <b>'.e($kamar->kode_kamar).'</b> ditambahkan dan tampil tersedia di landing page.');
     }
 
+    /** Manager mengubah nomor, lantai, atau tipe kamar. Harga sewa yang sedang berjalan tidak berubah. */
+    public function ubahData(KamarRequest $request, Kamar $kamar): RedirectResponse
+    {
+        $kamar->update($request->validated());
+
+        return back()->with('sukses', 'Data kamar <b>'.e($kamar->kode_kamar).'</b> diperbarui.'
+            .($kamar->sewaAktif()->exists() ? ' Tagihan penghuni yang sekarang tetap memakai harga kontraknya.' : ''));
+    }
+
     /** Kamar yang pernah disewa atau ditawarkan tidak bisa dihapus supaya riwayat & tagihan tetap utuh. */
     public function destroy(Kamar $kamar): RedirectResponse
     {
