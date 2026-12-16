@@ -1,10 +1,6 @@
 @php
     $jamSurvei = config('renatha.jam_survei');
     $noWa = config('renatha.no_wa');
-    $deskripsiTipe = [
-        'Size M' => 'Kamar AC dengan kamar mandi dalam, pas untuk sendiri.',
-        'Size L' => 'Fasilitas sama, ruang lebih lega untuk kerja dan simpan barang.',
-    ];
     $foto = 'w-full rounded-[18px] bg-[#E8E9EA] flex items-center justify-center text-[13px] text-muted';
 @endphp
 <x-layouts.dasar :judul="config('renatha.nama').', kos di '.config('renatha.kota')">
@@ -54,14 +50,18 @@
             </div>
         </div>
         <div class="flex-[1.4_1_460px] min-h-[440px] relative rounded-[18px] overflow-hidden bg-[#E8E9EA]">
-            <img src="{{ asset('images/gedung.jpg') }}" alt="Gedung Renatha Living" class="absolute inset-0 w-full h-full object-cover object-[center_30%]">
+            <img src="{{ \App\Support\FotoLanding::url('hero') }}" alt="Gedung Renatha Living" class="absolute inset-0 w-full h-full object-cover object-[center_30%]">
         </div>
     </section>
 
     <section id="fasilitas" class="flex flex-wrap gap-5 pt-7">
         @foreach ($tipe as $t)
             <div class="flex-[1_1_230px] flex flex-col gap-2.5">
-                <div class="aspect-[4/3] !rounded-2xl {{ $foto }}">Foto kamar {{ strtolower($t->model->nama_tipe) }}</div>
+                @if ($t->model->fotoUrl())
+                    <img src="{{ $t->model->fotoUrl() }}" alt="Kamar {{ $t->model->nama_tipe }}" class="w-full aspect-[4/3] rounded-2xl object-cover">
+                @else
+                    <div class="aspect-[4/3] !rounded-2xl {{ $foto }}">Foto kamar {{ strtolower($t->model->nama_tipe) }}</div>
+                @endif
                 <div class="flex justify-between text-[13px]"><b>Kamar {{ $t->model->nama_tipe }}</b><span class="text-muted">{{ $t->model->ukuran }} · {{ rupiah_singkat($t->model->harga_bulanan) }}</span></div>
             </div>
         @endforeach
@@ -89,7 +89,7 @@
                 <a href="#galeri" class="text-sm font-bold !text-ink no-underline">Lihat foto fasilitas →</a>
             </div>
             <div class="flex-[1_1_200px] min-h-[180px] relative rounded-[14px] overflow-hidden bg-[#E8E9EA]">
-                <img src="{{ asset('images/gedung.jpg') }}" alt="Tampak depan Renatha Living" class="absolute inset-0 w-full h-full object-cover object-bottom">
+                <img src="{{ \App\Support\FotoLanding::url('depan') }}" alt="Tampak depan Renatha Living" class="absolute inset-0 w-full h-full object-cover object-bottom">
             </div>
         </div>
     </section>
@@ -135,7 +135,11 @@
             @endphp
             <article class="bg-surface rounded-[22px] p-4 flex flex-wrap gap-4" x-show="pilih === 'semua' || pilih === @js((string) $m->id)">
                 <div class="flex-[1_1_200px] min-h-[210px] rounded-2xl bg-[#E8E9EA] relative flex items-center justify-center text-[13px] text-muted">
-                    <span>Foto kamar {{ strtolower($m->nama_tipe) }}</span>
+                    @if ($m->fotoUrl())
+                        <img src="{{ $m->fotoUrl() }}" alt="Kamar {{ $m->nama_tipe }}" class="absolute inset-0 w-full h-full object-cover rounded-2xl">
+                    @else
+                        <span>Foto kamar {{ strtolower($m->nama_tipe) }}</span>
+                    @endif
                     @if ($kosong->isNotEmpty())
                         <span class="absolute top-2.5 right-2.5 px-2.5 py-[5px] rounded-full text-xs font-bold bg-success-soft text-success">{{ $kosong->count() }} tersedia</span>
                     @else
@@ -145,7 +149,7 @@
                 <div class="flex-[1_1_200px] flex flex-col justify-between gap-4 p-1.5">
                     <div>
                         <div class="text-[11px] font-bold tracking-[1.5px] text-terracotta">KAMAR {{ strtoupper($m->nama_tipe) }} · {{ strtoupper($m->ukuran) }}</div>
-                        <div class="font-display text-xl font-semibold leading-[1.35] mt-2">{{ $deskripsiTipe[$m->nama_tipe] ?? 'Kamar full furnished dengan kamar mandi dalam.' }}</div>
+                        <div class="font-display text-xl font-semibold leading-[1.35] mt-2">{{ $m->deskripsi ?: 'Kamar full furnished dengan kamar mandi dalam.' }}</div>
                     </div>
                     <span class="text-[13px] text-muted">{{ $t->jumlah }} kamar · {{ $t->kodeKamar }}</span>
                 </div>

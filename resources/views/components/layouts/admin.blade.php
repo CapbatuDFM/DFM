@@ -15,6 +15,7 @@
     ];
     if ($user->isManager()) {
         $menu[] = ['admin.laporan.index', 'admin.laporan.*', 'Laporan', null];
+        $menu[] = ['admin.landing.index', 'admin.landing.*', 'Landing Page', null];
     }
 @endphp
 <x-layouts.dasar :judul="$judul">

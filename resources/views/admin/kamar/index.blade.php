@@ -1,5 +1,12 @@
 <x-layouts.admin judul="Status kamar">
-    <div class="flex flex-col gap-4" x-data="{ k: {} }">
+    @php $aksiLama = aksi_lama(); @endphp
+    <div class="flex flex-col gap-4" x-data="{ k: {}, t: {}, aksiTipe: '', bukaTipe(item) { this.t = item; this.aksiTipe = item.url; $dispatch('buka-modal', 'edit-tipe') } }">
+        @can('manager')
+            <div class="flex flex-wrap justify-end gap-2">
+                <button type="button" class="btn btn-garis !text-ink" x-on:click="$dispatch('buka-modal', 'tipe-baru')">+ Tipe kamar</button>
+                <button type="button" class="btn btn-gelap" x-on:click="$dispatch('buka-modal', 'kamar-baru')">+ Tambah kamar</button>
+            </div>
+        @endcan
         <div class="flex flex-wrap gap-4 text-[13px] text-muted">
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[3px] bg-terracotta"></span>Terisi</span>
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[3px] bg-white border-2 border-dashed border-terracotta"></span>Kosong</span>
@@ -38,6 +45,7 @@
                         'penghuni_url' => $penghuni ? route('admin.penghuni.show', $penghuni) : null,
                         'kontrak' => $item->sewaAktif ? tanggal_pendek($item->sewaAktif->tanggal_masuk).' – '.tanggal_pendek($item->sewaAktif->tanggal_berakhir) : null,
                         'url' => route('admin.kamar.update', $item),
+                        'url_hapus' => route('admin.kamar.destroy', $item),
                         'fasilitas' => $item->tipeKamar->daftarFasilitas(),
                     ];
                 @endphp
@@ -73,6 +81,7 @@
             </div>
 
             <template x-if="k.status === 'kosong' || k.status === 'perbaikan'">
+                <div class="flex flex-col gap-4">
                 <form method="POST" :action="k.url" class="flex flex-col gap-3 border-t border-line-soft pt-4" x-data="{ s: k.status }">
                     @csrf
                     @method('PUT')
@@ -89,6 +98,14 @@
                     </div>
                     <button type="submit" class="btn btn-gelap">Simpan status</button>
                 </form>
+                @can('manager')
+                    <form method="POST" :action="k.url_hapus" x-on:submit="if (! confirm('Hapus kamar ' + k.kode + '? Kamar yang pernah disewa tidak bisa dihapus.')) $event.preventDefault()">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="text-[13px] font-bold text-danger bg-transparent border-0 p-0 cursor-pointer">Hapus kamar ini</button>
+                    </form>
+                @endcan
+                </div>
             </template>
             <template x-if="k.status === 'terisi'">
                 <p class="m-0 bantuan border-t border-line-soft pt-4">Kamar terisi menjadi kosong lewat aksi <b>Penghuni keluar</b> di menu Penghuni.</p>
@@ -97,5 +114,95 @@
                 <p class="m-0 bantuan border-t border-line-soft pt-4">Kamar sedang ditawarkan. Lanjutkan di menu <a href="{{ route('admin.daftar-tunggu.index') }}">Daftar Tunggu</a>.</p>
             </template>
         </x-modal>
+
+        @can('manager')
+            <section class="kartu">
+                <div>
+                    <h2 class="kartu-judul">Tipe kamar</h2>
+                    <p class="m-0 text-sm text-muted">Nama, harga, deskripsi, dan foto tipe kamar tampil di landing page.</p>
+                </div>
+                <div class="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-4">
+                    @foreach ($tipeKamar as $tipe)
+                        @php
+                            $jsonTipe = [
+                                'nama_tipe' => $tipe->nama_tipe, 'ukuran' => $tipe->ukuran, 'harga_bulanan' => (int) $tipe->harga_bulanan,
+                                'deskripsi' => $tipe->deskripsi, 'fasilitas' => $tipe->fasilitas, 'url' => route('admin.tipe-kamar.update', $tipe),
+                            ];
+                        @endphp
+                        <div class="bg-white rounded-2xl p-3 flex flex-col gap-2.5">
+                            @if ($tipe->fotoUrl())
+                                <img src="{{ $tipe->fotoUrl() }}" alt="Kamar {{ $tipe->nama_tipe }}" class="w-full aspect-[4/3] object-cover rounded-xl">
+                            @else
+                                <div class="w-full aspect-[4/3] rounded-xl bg-[#E8E9EA] flex items-center justify-center text-[13px] text-muted">Belum ada foto</div>
+                            @endif
+                            <div>
+                                <div class="text-sm font-bold">Kamar {{ $tipe->nama_tipe }} · {{ rupiah($tipe->harga_bulanan) }}/bulan</div>
+                                <div class="text-[13px] text-muted">{{ $tipe->ukuran }} · {{ $tipe->kamar_count }} kamar</div>
+                            </div>
+                            <div class="flex gap-2 mt-auto">
+                                <button type="button" class="btn btn-kecil btn-garis !text-ink" x-on:click="bukaTipe(@js($jsonTipe))">Ubah</button>
+                                @if ($tipe->kamar_count === 0)
+                                    <form method="POST" action="{{ route('admin.tipe-kamar.destroy', $tipe) }}" onsubmit="return confirm('Hapus tipe {{ e($tipe->nama_tipe) }}?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-kecil btn-bahaya">Hapus</button>
+                                    </form>
+                                @endif
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </section>
+
+            <x-modal name="kamar-baru" judul="Tambah kamar" :show="$errors->any() && old('_form') === 'kamar-baru'">
+                <form method="POST" action="{{ route('admin.kamar.store') }}" class="flex flex-col gap-4">
+                    @csrf
+                    <input type="hidden" name="_form" value="kamar-baru">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="field">
+                            <label for="kode_kamar" class="label">Nomor kamar</label>
+                            <input id="kode_kamar" name="kode_kamar" type="text" maxlength="10" required class="input" value="{{ old('kode_kamar') }}" placeholder="mis. 107">
+                            <x-error for="kode_kamar" />
+                        </div>
+                        <div class="field">
+                            <label for="lantai" class="label">Lantai</label>
+                            <input id="lantai" name="lantai" type="number" min="1" max="50" required class="input" value="{{ old('lantai', 1) }}">
+                            <x-error for="lantai" />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="tipe_kamar_id" class="label">Tipe kamar</label>
+                        <select id="tipe_kamar_id" name="tipe_kamar_id" required class="input">
+                            @foreach ($tipeKamar as $tipe)
+                                <option value="{{ $tipe->id }}" @selected(old('tipe_kamar_id') == $tipe->id)>Kamar {{ $tipe->nama_tipe }} · {{ rupiah($tipe->harga_bulanan) }}/bulan</option>
+                            @endforeach
+                        </select>
+                        <x-error for="tipe_kamar_id" />
+                    </div>
+                    <p class="m-0 bantuan">Kamar baru berstatus Kosong dan langsung tampil tersedia di landing page.</p>
+                    <button type="submit" class="btn btn-gelap btn-besar">Tambah kamar</button>
+                </form>
+            </x-modal>
+
+            <x-modal name="tipe-baru" judul="Tipe kamar baru" :show="$errors->any() && old('_form') === 'tipe-baru'">
+                <form method="POST" action="{{ route('admin.tipe-kamar.store') }}" enctype="multipart/form-data" class="flex flex-col gap-4">
+                    @csrf
+                    <input type="hidden" name="_form" value="tipe-baru">
+                    @include('admin.kamar._form-tipe', ['baru' => true])
+                    <button type="submit" class="btn btn-gelap btn-besar">Tambah tipe</button>
+                </form>
+            </x-modal>
+
+            <x-modal name="edit-tipe" judul="Ubah tipe kamar" :show="$errors->any() && old('_form') === 'edit-tipe'">
+                <form method="POST" :action="aksiTipe || @js($aksiLama)" enctype="multipart/form-data" class="flex flex-col gap-4">
+                    @csrf
+                    @method('PUT')
+                    <input type="hidden" name="_form" value="edit-tipe">
+                    <input type="hidden" name="_aksi" :value="aksiTipe || @js($aksiLama)">
+                    @include('admin.kamar._form-tipe', ['baru' => false])
+                    <button type="submit" class="btn btn-gelap btn-besar">Simpan perubahan</button>
+                </form>
+            </x-modal>
+        @endcan
     </div>
 </x-layouts.admin>
