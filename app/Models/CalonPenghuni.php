@@ -15,11 +15,11 @@ class CalonPenghuni extends Model
 
     protected $table = 'calon_penghuni';
 
-    protected $fillable = ['kode_daftar', 'nama', 'no_hp', 'email', 'pekerjaan', 'tipe_kamar_id', 'rencana_masuk', 'status'];
+    protected $fillable = ['kode_daftar', 'nama', 'no_hp', 'email', 'pekerjaan', 'tipe_kamar_id', 'rencana_masuk', 'status', 'persetujuan_data_pada'];
 
     protected function casts(): array
     {
-        return ['rencana_masuk' => 'date', 'status' => StatusCalon::class];
+        return ['rencana_masuk' => 'date', 'status' => StatusCalon::class, 'persetujuan_data_pada' => 'datetime'];
     }
 
     public function tipeKamar(): BelongsTo

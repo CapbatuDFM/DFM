@@ -6,6 +6,10 @@
     $formatJuta = fn ($v) => rtrim(rtrim(number_format($v, 1, ',', '.'), '0'), ',');
     $t = $tindakan;
     $tombol = 'block text-left rounded-xl px-3.5 py-3 text-sm !text-ink no-underline border';
+    $tombolData = $tombol.' border-line-soft bg-[#F8F8F8]';
+    $tagihanTerlambat = auth()->user()->can('manager') ? $t['tagihan_belum_terlambat'] : collect();
+    $adaMasalahData = $t['kamar_tanpa_sewa']->isNotEmpty() || $t['sewa_kamar_kosong']->isNotEmpty() || $t['stok_tidak_cocok']->isNotEmpty()
+        || $t['antrean_dobel']->isNotEmpty() || $tagihanTerlambat->isNotEmpty();
 @endphp
 <x-layouts.admin judul="Dashboard">
     <div class="flex flex-col gap-5">
@@ -55,7 +59,23 @@
                 @if ($t['kebersihan_baru'] > 0)
                     <a href="{{ route('admin.kebersihan.index') }}" class="{{ $tombol }} border-line-soft bg-[#F8F8F8]"><b>{{ $t['kebersihan_baru'] }} permintaan bersih kamar</b> belum dijadwalkan</a>
                 @endif
-                @if (! $t['menunggu_verifikasi'] && ! $t['stok_menipis'] && $t['tawaran']->isEmpty() && ! $t['laporan_baru'] && ! $t['kebersihan_baru'])
+                {{-- Data yang saling bertentangan, masing-masing dengan tautan untuk memperbaikinya. --}}
+                @foreach ($t['kamar_tanpa_sewa'] as $kamar)
+                    <a href="{{ route('admin.kamar.index') }}" class="{{ $tombolData }}"><b>Kamar {{ $kamar->kode_kamar }}</b> tercatat terisi, tapi tidak ada penghuninya. Ubah status kamarnya.</a>
+                @endforeach
+                @foreach ($t['sewa_kamar_kosong'] as $sewa)
+                    <a href="{{ route('admin.penghuni.show', $sewa->penghuni) }}" class="{{ $tombolData }}"><b>Kamar {{ $sewa->kamar->kode_kamar }}</b> tercatat kosong, padahal {{ $sewa->penghuni->user->nama }} masih menyewa. Cek data penghuninya.</a>
+                @endforeach
+                @foreach ($t['stok_tidak_cocok'] as $barang)
+                    <a href="{{ route('admin.inventaris.riwayat', ['barang' => $barang->id]) }}" class="{{ $tombolData }}"><b>Stok {{ $barang->nama_barang }}</b> tertulis {{ $barang->stok }}, tapi menurut riwayat masuk/keluar seharusnya {{ $barang->stok_hitungan }}. Cek riwayatnya.</a>
+                @endforeach
+                @foreach ($t['antrean_dobel'] as $posisi => $jumlah)
+                    <a href="{{ route('admin.daftar-tunggu.index') }}" class="{{ $tombolData }}"><b>{{ $jumlah }} orang</b> sama-sama di antrean nomor {{ $posisi }}. Rapikan urutan daftar tunggu.</a>
+                @endforeach
+                @if ($tagihanTerlambat->isNotEmpty())
+                    <a href="{{ route('admin.pembayaran.index', ['periode' => $tagihanTerlambat->first()->periode]) }}" class="{{ $tombolData }}"><b>{{ $tagihanTerlambat->count() }} tagihan</b> sudah lewat jatuh tempo tapi belum ditandai terlambat. Cek pembayarannya.</a>
+                @endif
+                @if (! $t['menunggu_verifikasi'] && ! $t['stok_menipis'] && $t['tawaran']->isEmpty() && ! $t['laporan_baru'] && ! $t['kebersihan_baru'] && ! $adaMasalahData)
                     <div class="text-sm text-muted">Tidak ada yang perlu ditindaklanjuti.</div>
                 @endif
                 @if ($t['kontrak_habis']->isNotEmpty())

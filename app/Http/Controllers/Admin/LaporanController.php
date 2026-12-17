@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Exports\LaporanExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\LaporanRequest;
+use App\Models\Barang;
 use App\Services\LaporanService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Response;
@@ -19,7 +20,13 @@ class LaporanController extends Controller
 {
     public function index(LaporanRequest $request, LaporanService $service): View
     {
-        return view('admin.laporan.index', $this->data($request, $service));
+        return view('admin.laporan.index', [
+            ...$this->data($request, $service),
+            'tahunGrafik' => $request->tahunGrafik(),
+            'barangGrafik' => $request->barangGrafik(),
+            'stokBulanan' => $service->pemakaianStokBulanan($request->tahunGrafik(), $request->barangGrafik()),
+            'semuaBarang' => Barang::query()->orderBy('nama_barang')->get(['id', 'nama_barang', 'satuan']),
+        ]);
     }
 
     public function pdf(LaporanRequest $request, LaporanService $service): Response

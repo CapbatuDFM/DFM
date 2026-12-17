@@ -4,6 +4,12 @@ window.Alpine = Alpine;
 
 Alpine.start();
 
+const kanvasGrafikStok = document.querySelector('[data-grafik-stok]');
+
+if (kanvasGrafikStok) {
+    import('./grafik-stok.js').then(({ gambarGrafikStok }) => gambarGrafikStok(kanvasGrafikStok));
+}
+
 /**
  * Animasi landing page: elemen [data-muncul] tampil saat masuk layar,
  * angka [data-hitung] menghitung naik. Dimatikan jika pengguna memilih "kurangi animasi".

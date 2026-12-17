@@ -7,7 +7,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-/** Email opsional ke manager saat stok ≤ minimum (UC32). */
+/** Email opsional ke manager dan penjaga saat stok ≤ minimum (UC32). */
 class StokMenipis extends Notification
 {
     use Queueable;

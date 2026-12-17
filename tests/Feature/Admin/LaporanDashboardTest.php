@@ -95,4 +95,49 @@ class LaporanDashboardTest extends TestCase
             ->assertSee('1 bukti transfer')
             ->assertSee('1 barang');
     }
+
+    private function transaksi(Barang $barang, JenisTransaksi $jenis, int $jumlah, string $tanggal): void
+    {
+        TransaksiBarang::create([
+            'barang_id' => $barang->id, 'jenis' => $jenis, 'jumlah' => $jumlah, 'tanggal' => $tanggal, 'dicatat_oleh' => $this->manager->id,
+        ]);
+    }
+
+    public function test_monthly_stock_usage_chart_counts_outgoing_items_per_month(): void
+    {
+        $gas = Barang::factory()->create(['nama_barang' => 'Gas LPG 3 kg', 'satuan' => 'tabung']);
+        $sabun = Barang::factory()->create(['nama_barang' => 'Sabun cuci piring']);
+        $this->transaksi($gas, JenisTransaksi::Keluar, 2, '2026-01-05');
+        $this->transaksi($gas, JenisTransaksi::Keluar, 3, '2026-01-20');
+        $this->transaksi($sabun, JenisTransaksi::Keluar, 4, '2026-03-10');
+        $this->transaksi($gas, JenisTransaksi::Masuk, 10, '2026-03-01');
+        $this->transaksi($gas, JenisTransaksi::Keluar, 7, '2025-12-31');
+
+        $harapan = array_fill(1, 12, 0);
+        $harapan[1] = 5;
+        $harapan[3] = 4;
+
+        $this->actingAs($this->manager)
+            ->get(route('admin.laporan.index', ['tahun' => 2026]))
+            ->assertOk()
+            ->assertViewHas('stokBulanan', $harapan)
+            ->assertSee('data-grafik-stok', false)
+            ->assertSee('Pemakaian stok per bulan 2026');
+
+        $hanyaGas = array_fill(1, 12, 0);
+        $hanyaGas[1] = 5;
+
+        $this->actingAs($this->manager)
+            ->get(route('admin.laporan.index', ['tahun' => 2026, 'barang' => $gas->id]))
+            ->assertOk()
+            ->assertViewHas('stokBulanan', $hanyaGas)
+            ->assertSee('5 tabung keluar setahun');
+    }
+
+    public function test_monthly_stock_chart_rejects_unknown_item(): void
+    {
+        $this->actingAs($this->manager)
+            ->get(route('admin.laporan.index', ['barang' => 999]))
+            ->assertSessionHasErrors('barang');
+    }
 }

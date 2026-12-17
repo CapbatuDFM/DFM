@@ -18,19 +18,32 @@ class LaporanRequest extends FormRequest
         return [
             'dari' => ['nullable', 'date'],
             'sampai' => ['nullable', 'date', 'after_or_equal:dari'],
+            'tahun' => ['nullable', 'integer', 'min:2000', 'max:2100'],
+            'barang' => ['nullable', 'integer', 'exists:barang,id'],
         ];
     }
 
     /** @return array<string, string> */
     public function attributes(): array
     {
-        return ['dari' => 'tanggal awal', 'sampai' => 'tanggal akhir'];
+        return ['dari' => 'tanggal awal', 'sampai' => 'tanggal akhir', 'tahun' => 'tahun grafik', 'barang' => 'barang'];
     }
 
     /** Default: bulan berjalan. */
     public function dari(): Carbon
     {
         return $this->filled('dari') ? Carbon::parse($this->validated('dari'))->startOfDay() : now()->startOfMonth();
+    }
+
+    /** Tahun grafik pemakaian stok. Default: tahun dari tanggal awal laporan. */
+    public function tahunGrafik(): int
+    {
+        return $this->filled('tahun') ? (int) $this->validated('tahun') : $this->dari()->year;
+    }
+
+    public function barangGrafik(): ?int
+    {
+        return $this->filled('barang') ? (int) $this->validated('barang') : null;
     }
 
     public function sampai(): Carbon

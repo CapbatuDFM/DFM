@@ -27,6 +27,7 @@ class PendaftaranCalonTest extends TestCase
             'nama' => 'Fajar Nugroho',
             'no_hp' => '0857-1120-4418',
             'rencana_masuk' => now()->addMonth()->format('Y-m'),
+            'setuju' => '1',
         ])->assertRedirect(route('daftar.jadwal'));
 
         $this->post(route('daftar.jadwal.simpan'), ['tanggal' => $tanggal, 'jam' => '10.00'])
@@ -39,8 +40,44 @@ class PendaftaranCalonTest extends TestCase
         $this->assertSame($tanggal, $calon->surveiTerakhir->tanggal->toDateString());
         $this->assertSame('10.00', $calon->surveiTerakhir->jamTampil());
         $this->assertSame(1, $penjaga->notifikasi()->count());
+        $this->assertNotNull($calon->persetujuan_data_pada);
 
         $this->get(route('daftar.selesai'))->assertOk()->assertSee($calon->kode_daftar);
+    }
+
+    public function test_registration_is_rejected_without_data_consent(): void
+    {
+        $this->post(route('daftar.simpan'), [
+            'nama' => 'Fajar Nugroho',
+            'no_hp' => '0857-1120-4418',
+            'rencana_masuk' => now()->addMonth()->format('Y-m'),
+        ])->assertSessionHasErrors(['setuju' => 'Anda harus menyetujui penggunaan data diri untuk melanjutkan.']);
+
+        $this->assertNull(session('pendaftaran'));
+    }
+
+    public function test_consent_time_is_stored_and_shown_to_admin(): void
+    {
+        $this->travelTo(now()->setTime(9, 30));
+        config(['renatha.jam_survei' => ['10.00']]);
+
+        $this->post(route('daftar.simpan'), [
+            'nama' => 'Fajar Nugroho',
+            'no_hp' => '085711204418',
+            'rencana_masuk' => now()->addMonth()->format('Y-m'),
+            'setuju' => 'on',
+        ])->assertSessionDoesntHaveErrors();
+
+        $this->assertArrayNotHasKey('setuju', session('pendaftaran'));
+
+        $this->post(route('daftar.jadwal.simpan'), ['tanggal' => today()->addDay()->toDateString(), 'jam' => '10.00']);
+
+        $calon = CalonPenghuni::query()->sole();
+        $this->assertTrue($calon->persetujuan_data_pada->equalTo(now()->startOfSecond()));
+
+        $this->actingAs(User::factory()->penjaga()->create())
+            ->get(route('admin.calon-penghuni.index'))
+            ->assertSee('Setuju data diri: '.tanggal(now(), 'j M Y, H.i'));
     }
 
     public function test_survey_date_or_time_outside_options_is_rejected(): void

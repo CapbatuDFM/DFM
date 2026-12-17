@@ -22,7 +22,7 @@ class CalonPenghuniService
     public function __construct(private NotifikasiService $notifikasi) {}
 
     /**
-     * @param  array{nama: string, no_hp: string, email?: ?string, pekerjaan?: ?string, tipe_kamar_id?: ?int, rencana_masuk?: ?string}  $data
+     * @param  array{nama: string, no_hp: string, email?: ?string, pekerjaan?: ?string, tipe_kamar_id?: ?int, rencana_masuk?: ?string, persetujuan_data_pada?: ?string}  $data
      */
     public function daftar(array $data, string $tanggal, string $jam, ?string $catatan): CalonPenghuni
     {

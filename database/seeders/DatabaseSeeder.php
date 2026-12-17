@@ -325,7 +325,7 @@ class DatabaseSeeder extends Seeder
                 'kode_daftar' => sprintf('RL-%s-%02d', $dibuat->format('ym'), $urut),
                 'nama' => $nama, 'no_hp' => $noHp, 'pekerjaan' => 'Karyawan swasta',
                 'tipe_kamar_id' => $tipe?->id, 'rencana_masuk' => now()->addMonth()->startOfMonth(),
-                'status' => $status, 'created_at' => $dibuat,
+                'status' => $status, 'persetujuan_data_pada' => $dibuat, 'created_at' => $dibuat,
             ]);
         };
 

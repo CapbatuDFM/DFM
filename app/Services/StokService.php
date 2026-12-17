@@ -55,20 +55,35 @@ class StokService
 
         $barang->refresh();
 
-        if ($jenis === JenisTransaksi::Keluar && $barang->stokMenipis()) {
-            $this->peringatkanStokMinimum($barang);
+        if ($jenis === JenisTransaksi::Keluar) {
+            $this->periksaStokMinimum($barang);
         }
 
         return $transaksi;
     }
 
-    private function peringatkanStokMinimum(Barang $barang): void
+    /**
+     * UC32: jika stok ≤ stok minimum, beri tahu manager dan penjaga aktif (notifikasi sistem + email bila ada).
+     *
+     * @return bool true jika peringatan dikirim.
+     */
+    public function periksaStokMinimum(Barang $barang): bool
     {
+        if (! $barang->stokMenipis()) {
+            return false;
+        }
+
         $pesan = "{$barang->nama_barang} tinggal {$barang->stok} {$barang->satuan} (minimum {$barang->stok_minimum}). Segera restock.";
 
-        $this->notifikasi->keRole(Role::Manager, 'Stok menipis', $pesan, 'stok', route('admin.inventaris.index', absolute: false));
+        $this->notifikasi->kePengelola('Stok menipis', $pesan, 'stok', route('admin.inventaris.index', absolute: false));
 
-        User::query()->where('role', Role::Manager)->where('status_aktif', true)->whereNotNull('email')->get()
-            ->each(fn (User $manager) => $manager->notify(new StokMenipis($barang)));
+        User::query()
+            ->whereIn('role', [Role::Manager, Role::Penjaga])
+            ->where('status_aktif', true)
+            ->whereNotNull('email')
+            ->get()
+            ->each(fn (User $pengelola) => $pengelola->notify(new StokMenipis($barang)));
+
+        return true;
     }
 }

@@ -77,19 +77,55 @@ class InventarisControllerTest extends TestCase
         $this->assertDatabaseCount('transaksi_barang', 0);
     }
 
-    public function test_stock_reaching_minimum_notifies_manager_in_app_and_by_email(): void
+    public function test_stock_reaching_minimum_notifies_manager_and_penjaga_in_app_and_by_email(): void
     {
         Notification::fake();
         $manager = User::factory()->manager()->create();
+        $penjagaNonaktif = User::factory()->penjaga()->create(['status_aktif' => false]);
+        $penyewa = User::factory()->penyewa()->create();
         $barang = Barang::factory()->create(['stok' => 4, 'stok_minimum' => 3]);
 
         $this->actingAs($this->penjaga)->post(route('admin.inventaris.transaksi', $barang), [
             'jenis' => 'keluar', 'jumlah' => 1, 'tanggal' => today()->toDateString(),
-        ]);
+        ])->assertSessionHas('sukses', fn (string $pesan) => str_contains($pesan, 'manager dan penjaga sudah diberi tahu'));
+
+        $this->assertDatabaseHas('notifikasi', ['user_id' => $manager->id, 'jenis' => 'stok', 'judul' => 'Stok menipis']);
+        $this->assertDatabaseHas('notifikasi', ['user_id' => $this->penjaga->id, 'jenis' => 'stok', 'judul' => 'Stok menipis']);
+        $this->assertDatabaseMissing('notifikasi', ['user_id' => $penjagaNonaktif->id]);
+        $this->assertDatabaseMissing('notifikasi', ['user_id' => $penyewa->id]);
+        Notification::assertSentTo([$manager, $this->penjaga], StokMenipis::class);
+        Notification::assertNotSentTo([$penjagaNonaktif, $penyewa], StokMenipis::class);
+    }
+
+    public function test_raising_minimum_above_stock_on_edit_sends_warning(): void
+    {
+        Notification::fake();
+        $manager = User::factory()->manager()->create();
+        $barang = Barang::factory()->create(['nama_barang' => 'Sabun cuci piring', 'stok' => 5, 'stok_minimum' => 2]);
+
+        $this->actingAs($manager)
+            ->put(route('admin.inventaris.update', $barang), [
+                'nama_barang' => 'Sabun cuci piring', 'kategori' => 'Kebersihan', 'satuan' => 'botol', 'stok_minimum' => 6,
+            ])
+            ->assertRedirect(route('admin.inventaris.index'))
+            ->assertSessionHas('sukses', fn (string $pesan) => str_contains($pesan, 'manager dan penjaga sudah diberi tahu'));
 
         $this->assertDatabaseHas('notifikasi', ['user_id' => $manager->id, 'jenis' => 'stok']);
-        $this->assertDatabaseMissing('notifikasi', ['user_id' => $this->penjaga->id]);
-        Notification::assertSentTo($manager, StokMenipis::class);
+        $this->assertDatabaseHas('notifikasi', ['user_id' => $this->penjaga->id, 'jenis' => 'stok']);
+        Notification::assertSentTo([$manager, $this->penjaga], StokMenipis::class);
+    }
+
+    public function test_editing_item_without_changing_minimum_sends_no_warning(): void
+    {
+        Notification::fake();
+        $barang = Barang::factory()->create(['nama_barang' => 'Gas LPG 3 kg', 'stok' => 2, 'stok_minimum' => 3]);
+
+        $this->actingAs($this->penjaga)->put(route('admin.inventaris.update', $barang), [
+            'nama_barang' => 'Gas LPG 3 kg', 'kategori' => 'Dapur', 'satuan' => 'tabung', 'stok_minimum' => 3,
+        ])->assertSessionHasNoErrors();
+
+        $this->assertDatabaseCount('notifikasi', 0);
+        Notification::assertNothingSent();
     }
 
     public function test_stock_above_minimum_sends_no_warning(): void
@@ -130,5 +166,34 @@ class InventarisControllerTest extends TestCase
             ->assertSessionHasErrors('stok');
 
         $this->assertSame(5, $barang->refresh()->stok);
+    }
+
+    public function test_duplicate_item_name_is_rejected(): void
+    {
+        Barang::factory()->create(['nama_barang' => 'Gas LPG 3 kg']);
+
+        $this->actingAs($this->penjaga)
+            ->post(route('admin.inventaris.store'), [
+                'nama_barang' => 'Gas LPG 3 kg', 'kategori' => 'Dapur', 'satuan' => 'tabung', 'stok' => 1, 'stok_minimum' => 1,
+            ])
+            ->assertSessionHasErrors(['nama_barang' => 'Barang dengan nama ini sudah ada.']);
+
+        $this->assertDatabaseCount('barang', 1);
+    }
+
+    public function test_renaming_item_to_another_items_name_is_rejected_but_keeping_own_name_is_allowed(): void
+    {
+        Barang::factory()->create(['nama_barang' => 'Tisu toilet']);
+        $barang = Barang::factory()->create(['nama_barang' => 'Gas LPG 3 kg', 'stok_minimum' => 1]);
+        $data = ['kategori' => 'Dapur', 'satuan' => 'tabung', 'stok_minimum' => 1];
+
+        $this->actingAs($this->penjaga)
+            ->put(route('admin.inventaris.update', $barang), ['nama_barang' => 'Tisu toilet', ...$data])
+            ->assertSessionHasErrors(['nama_barang' => 'Barang dengan nama ini sudah ada.']);
+
+        $this->actingAs($this->penjaga)
+            ->put(route('admin.inventaris.update', $barang), ['nama_barang' => 'Gas LPG 3 kg', ...$data])
+            ->assertSessionHasNoErrors()
+            ->assertRedirect(route('admin.inventaris.index'));
     }
 }

@@ -27,7 +27,7 @@ use Illuminate\Support\Collection;
  */
 class LaporanService
 {
-    public function __construct(private DaftarTungguService $daftarTunggu) {}
+    public function __construct(private DaftarTungguService $daftarTunggu, private KualitasDataService $kualitasData) {}
 
     /** @return array{total: int, terisi: int, kosong: int, ditawarkan: int, perbaikan: int, persen: int, antre: int} */
     public function okupansi(): array
@@ -68,9 +68,10 @@ class LaporanService
     }
 
     /**
-     * Hal yang perlu ditindaklanjuti di dashboard.
+     * Hal yang perlu ditindaklanjuti di dashboard, termasuk data yang saling bertentangan
+     * (kamar_tanpa_sewa s.d. tagihan_belum_terlambat) supaya bisa segera diperbaiki.
      *
-     * @return array{menunggu_verifikasi: int, stok_menipis: int, laporan_baru: int, kebersihan_baru: int, tawaran: Collection<int, Kamar>, antrean_pertama: ?DaftarTunggu, kontrak_habis: Collection<int, Sewa>}
+     * @return array{menunggu_verifikasi: int, stok_menipis: int, laporan_baru: int, kebersihan_baru: int, tawaran: Collection<int, Kamar>, antrean_pertama: ?DaftarTunggu, kontrak_habis: Collection<int, Sewa>, kamar_tanpa_sewa: Collection<int, Kamar>, sewa_kamar_kosong: Collection<int, Sewa>, stok_tidak_cocok: Collection<int, Barang>, antrean_dobel: Collection<int, int>, tagihan_belum_terlambat: Collection<int, Tagihan>}
      */
     public function perluTindakan(): array
     {
@@ -88,6 +89,11 @@ class LaporanService
                 ->with(['penghuni.user', 'kamar'])
                 ->orderBy('tanggal_berakhir')
                 ->get(),
+            'kamar_tanpa_sewa' => $this->kualitasData->kamarTerisiTanpaSewa(),
+            'sewa_kamar_kosong' => $this->kualitasData->sewaAktifDiKamarKosong(),
+            'stok_tidak_cocok' => $this->kualitasData->stokTidakCocok(),
+            'antrean_dobel' => $this->kualitasData->posisiAntreanDobel(),
+            'tagihan_belum_terlambat' => $this->kualitasData->tagihanBelumDitandaiTerlambat(),
         ];
     }
 
@@ -145,6 +151,27 @@ class LaporanService
                 ->sortByDesc('jumlah')
                 ->values(),
         ];
+    }
+
+    /**
+     * Pemakaian stok (jumlah barang keluar) per bulan dalam satu tahun, semua barang atau satu barang.
+     *
+     * @return array<int, int> [1..12 => unit keluar]
+     */
+    public function pemakaianStokBulanan(int $tahun, ?int $barangId = null): array
+    {
+        $hasil = array_fill(1, 12, 0);
+
+        TransaksiBarang::query()
+            ->where('jenis', JenisTransaksi::Keluar)
+            ->whereYear('tanggal', $tahun)
+            ->when($barangId, fn ($q, $id) => $q->where('barang_id', $id))
+            ->get(['tanggal', 'jumlah'])
+            ->each(function (TransaksiBarang $t) use (&$hasil) {
+                $hasil[$t->tanggal->month] += $t->jumlah;
+            });
+
+        return $hasil;
     }
 
     /** Penghuni yang keluar dalam rentang tanggal (untuk rekap okupansi). */
