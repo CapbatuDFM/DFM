@@ -3,7 +3,6 @@
 namespace Tests\Feature\Admin;
 
 use App\Enums\StatusKamar;
-use App\Models\Fasilitas;
 use App\Models\Kamar;
 use App\Models\Sewa;
 use App\Models\TipeKamar;
@@ -13,7 +12,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
-class KelolaLandingTest extends TestCase
+class KelolaKamarTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -28,47 +27,6 @@ class KelolaLandingTest extends TestCase
         Storage::fake('public');
         $this->manager = User::factory()->manager()->create();
         $this->penjaga = User::factory()->penjaga()->create();
-    }
-
-    public function test_manager_replaces_hero_photo_and_adds_gallery_facility_shown_on_landing(): void
-    {
-        $this->actingAs($this->manager)
-            ->post(route('admin.landing.foto', 'hero'), ['foto' => UploadedFile::fake()->image('gedung.png')])
-            ->assertSessionHas('sukses');
-
-        $this->actingAs($this->manager)
-            ->post(route('admin.landing.fasilitas.store'), [
-                'nama' => 'Rooftop', 'deskripsi' => 'Area santai di atap.', 'foto' => UploadedFile::fake()->image('rooftop.png'),
-            ])
-            ->assertSessionHas('sukses');
-
-        $fasilitas = Fasilitas::query()->sole();
-        Storage::disk('public')->assertExists($fasilitas->foto);
-        $this->assertCount(1, Storage::disk('public')->files('landing'));
-
-        $this->get(route('beranda'))
-            ->assertOk()
-            ->assertSee('Rooftop')
-            ->assertSee('storage/landing/hero-', false)
-            ->assertSee('storage/'.$fasilitas->foto, false);
-    }
-
-    public function test_replacing_and_deleting_a_facility_removes_its_old_file(): void
-    {
-        $lama = UploadedFile::fake()->image('lama.png')->store('fasilitas', 'public');
-        $fasilitas = Fasilitas::create(['nama' => 'Dapur', 'foto' => $lama]);
-
-        $this->actingAs($this->manager)
-            ->put(route('admin.landing.fasilitas.update', $fasilitas), ['nama' => 'Dapur bersama', 'foto' => UploadedFile::fake()->image('baru.png')])
-            ->assertSessionHas('sukses');
-
-        Storage::disk('public')->assertMissing($lama);
-        $baru = $fasilitas->fresh()->foto;
-
-        $this->actingAs($this->manager)->delete(route('admin.landing.fasilitas.destroy', $fasilitas))->assertSessionHas('sukses');
-
-        Storage::disk('public')->assertMissing($baru);
-        $this->assertSame(0, Fasilitas::query()->count());
     }
 
     public function test_manager_adds_room_type_and_room_that_appear_available_on_landing(): void
@@ -138,19 +96,16 @@ class KelolaLandingTest extends TestCase
         $this->assertModelMissing($kosong);
     }
 
-    public function test_penjaga_cannot_manage_landing_rooms_or_room_types(): void
+    public function test_penjaga_cannot_manage_rooms_or_room_types(): void
     {
         $tipe = TipeKamar::factory()->create();
         $kamar = Kamar::factory()->create();
 
-        $this->actingAs($this->penjaga)->get(route('admin.landing.index'))->assertForbidden();
-        $this->actingAs($this->penjaga)->post(route('admin.landing.foto', 'hero'), ['foto' => UploadedFile::fake()->image('a.png')])->assertForbidden();
         $this->actingAs($this->penjaga)->post(route('admin.kamar.store'), ['kode_kamar' => '999', 'lantai' => 1, 'tipe_kamar_id' => $tipe->id])->assertForbidden();
         $this->actingAs($this->penjaga)->delete(route('admin.kamar.destroy', $kamar))->assertForbidden();
         $this->actingAs($this->penjaga)->post(route('admin.tipe-kamar.store'), ['nama_tipe' => 'X', 'ukuran' => '1', 'harga_bulanan' => 1000000])->assertForbidden();
 
         $this->actingAs($this->penjaga)->get(route('admin.kamar.index'))->assertOk()->assertDontSee('+ Tambah kamar');
         $this->actingAs($this->manager)->get(route('admin.kamar.index'))->assertOk()->assertSee('+ Tambah kamar');
-        $this->actingAs($this->manager)->get(route('admin.landing.index'))->assertOk();
     }
 }

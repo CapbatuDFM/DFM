@@ -76,6 +76,18 @@ if (! function_exists('rupiah_singkat')) {
     }
 }
 
+if (! function_exists('foto_url')) {
+    /** URL foto: foto bawaan kos ada di public/images, foto hasil unggah di disk public (storage). */
+    function foto_url(?string $foto): ?string
+    {
+        if (! $foto) {
+            return null;
+        }
+
+        return asset(str_starts_with($foto, 'images/') ? $foto : 'storage/'.$foto);
+    }
+}
+
 if (! function_exists('aksi_lama')) {
     /**
      * Action form modal yang dikirim ulang lewat input "_aksi" setelah validasi gagal.

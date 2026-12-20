@@ -46,7 +46,7 @@
             </div>
         </div>
         <div class="anim-masuk flex-[1.4_1_460px] min-h-[440px] relative rounded-[18px] overflow-hidden bg-[#E8E9EA]" style="--tunda: 150ms">
-            <img src="{{ \App\Support\FotoLanding::url('hero') }}" alt="Gedung Renatha Living" class="anim-zoom absolute inset-0 w-full h-full object-cover object-[center_30%]">
+            <img src="{{ asset('images/gedung.jpg') }}" alt="Gedung Renatha Living" class="anim-zoom absolute inset-0 w-full h-full object-cover object-[center_30%]">
         </div>
     </section>
 
@@ -85,7 +85,7 @@
                 <a href="#galeri" class="text-sm font-bold !text-ink no-underline">Lihat foto fasilitas →</a>
             </div>
             <div class="foto-zoom flex-[1_1_200px] min-h-[180px] relative rounded-[14px] overflow-hidden bg-[#E8E9EA]">
-                <img src="{{ \App\Support\FotoLanding::url('depan') }}" alt="Tampak depan Renatha Living" class="absolute inset-0 w-full h-full object-cover object-bottom">
+                <img src="{{ asset('images/gedung.jpg') }}" alt="Tampak depan Renatha Living" class="absolute inset-0 w-full h-full object-cover object-bottom">
             </div>
         </div>
     </section>

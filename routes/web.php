@@ -7,7 +7,6 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\InventarisController;
 use App\Http\Controllers\Admin\KamarController;
 use App\Http\Controllers\Admin\KebersihanController;
-use App\Http\Controllers\Admin\LandingController;
 use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\LaporanKerusakanController;
 use App\Http\Controllers\Admin\PembayaranController;
@@ -117,14 +116,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:manager,penjag
     Route::get('notifikasi', NotifikasiController::class)->name('notifikasi');
     Route::get('pengumuman', [PengumumanController::class, 'index'])->name('pengumuman.index');
     Route::post('pengumuman', [PengumumanController::class, 'store'])->name('pengumuman.store');
-
-    // Kelola landing page (khusus manager; otorisasi di Form Request / Gate).
-    Route::get('landing', [LandingController::class, 'index'])->name('landing.index');
-    Route::post('landing/foto/{slot}', [LandingController::class, 'simpanFoto'])->name('landing.foto');
-    Route::delete('landing/foto/{slot}', [LandingController::class, 'hapusFoto'])->name('landing.foto.hapus');
-    Route::post('landing/fasilitas', [LandingController::class, 'simpanFasilitas'])->name('landing.fasilitas.store');
-    Route::put('landing/fasilitas/{fasilitas}', [LandingController::class, 'ubahFasilitas'])->name('landing.fasilitas.update');
-    Route::delete('landing/fasilitas/{fasilitas}', [LandingController::class, 'hapusFasilitas'])->name('landing.fasilitas.destroy');
 
     // Dashboard (UC19) dan laporan khusus manager (UC42–43; otorisasi di LaporanRequest).
     Route::get('/', DashboardController::class)->name('dashboard');

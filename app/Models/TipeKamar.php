@@ -26,7 +26,7 @@ class TipeKamar extends Model
 
     public function fotoUrl(): ?string
     {
-        return $this->foto ? asset('storage/'.$this->foto) : null;
+        return foto_url($this->foto);
     }
 
     /** @return list<string> */

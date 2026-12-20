@@ -80,8 +80,8 @@ class DatabaseSeeder extends Seeder
         $fasilitas = 'Pintu keycard, Kamar mandi dalam, Wastafel, Water heater, Kasur, Lemari, Meja, Kursi, Laci, Tirai premium, AC, Smart TV, Wi-Fi cepat';
 
         return [
-            TipeKamar::create(['nama_tipe' => 'Size M', 'ukuran' => '3×4 m', 'harga_bulanan' => 2000000, 'deskripsi' => 'Kamar AC dengan kamar mandi dalam, pas untuk sendiri.', 'fasilitas' => $fasilitas]),
-            TipeKamar::create(['nama_tipe' => 'Size L', 'ukuran' => '4,5×5 m', 'harga_bulanan' => 2500000, 'deskripsi' => 'Fasilitas sama, ruang lebih lega untuk kerja dan simpan barang.', 'fasilitas' => $fasilitas]),
+            TipeKamar::create(['nama_tipe' => 'Size M', 'ukuran' => '3×4 m', 'harga_bulanan' => 2000000, 'deskripsi' => 'Kamar AC dengan kamar mandi dalam, pas untuk sendiri.', 'fasilitas' => $fasilitas, 'foto' => 'images/kamar/size-m.jpg']),
+            TipeKamar::create(['nama_tipe' => 'Size L', 'ukuran' => '4,5×5 m', 'harga_bulanan' => 2500000, 'deskripsi' => 'Fasilitas sama, ruang lebih lega untuk kerja dan simpan barang.', 'fasilitas' => $fasilitas, 'foto' => 'images/kamar/size-l.jpg']),
         ];
     }
 
@@ -113,9 +113,9 @@ class DatabaseSeeder extends Seeder
     {
         foreach ([
             ['Garasi mobil & parkir motor', 'Garasi mobil dan area parkir motor yang luas.', 'images/fasilitas/parkir.jpg'],
-            ['Dapur & ruang makan bersama', 'Dapur lengkap dan ruang makan untuk semua penghuni.', null],
-            ['Lobby & resepsionis', 'Resepsionis dan penjaga 24 jam, dilengkapi CCTV.', null],
-            ['Mushola', 'Mushola di dalam lobby.', null],
+            ['Dapur & ruang makan bersama', 'Dapur lengkap dan ruang makan untuk semua penghuni.', 'images/fasilitas/dapur.jpg'],
+            ['Lobby & resepsionis', 'Resepsionis dan penjaga 24 jam, dilengkapi CCTV.', 'images/fasilitas/lobby.jpg'],
+            ['Mushola', 'Mushola di dalam lobby.', 'images/fasilitas/mushola.jpg'],
         ] as [$nama, $deskripsi, $foto]) {
             Fasilitas::create(['nama' => $nama, 'deskripsi' => $deskripsi, 'foto' => $foto]);
         }
