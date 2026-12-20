@@ -1,0 +1,987 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project Author="Wii" CommentTableSortAscending="false" CommentTableSortColumn="Date Time" Description="&lt;html&gt;&#13;&#10;  &lt;head&gt;&#13;&#10;    &lt;style type=&quot;text/css&quot;&gt;&#10;      &lt;!--&#10;        body { color: #000000; font-family: Dialog; font-size: 12px }&#10;      --&gt;&#10;    &lt;/style&gt;&#13;&#10;    &#13;&#10;  &lt;/head&gt;&#13;&#10;  &lt;body&gt;&#13;&#10;  &lt;/body&gt;&#13;&#10;&lt;/html&gt;&#13;&#10;" DocumentationType="html" ExportedFromDifferentName="false" ExporterVersion="16.1.1" Name="Capstone" TextualAnalysisHighlightOptionCaseSensitive="false" UmlVersion="2.x" Xml_structure="simple">
+	<ProjectInfo>
+		<LogicalView/>
+		<ProjectOptions>
+			<DiagramOptions ActivityDiagramControlFlowDisplayOption="\u0000" ActivityDiagramShowActionCallBehaviorOption="\u0000" ActivityDiagramShowActivityEdgeWeight="true" ActivityDiagramShowDiagramFrame="true" ActivityDiagramShowObjectNodeType="true" ActivityDiagramShowPartitionHandle="\u0000" AddDataStoresExtEntitiesToDecomposedDFD="\u0002" AlignColumnProperties="true" AllowConfigShowInOutFlowButtonsInDataFlowDiagram="false" AutoGenerateRoleName="false" AutoSetAttributeType="true" AutoSetColumnType="true" AutoSyncRoleName="true" BlockDefinitionDiagramShowDiagramFrame="true" BpPoolLaneDefaultOrientation="\u0000" BpdAutoStretchPools="true" BpdConnectGatewayWithFlowObjectInDifferentPool="\u0000" BpdDefaultConnectionPointStyle="\u0001" BpdDefaultConnectorStyle="\u0005" BpdDhowIdOption="\u0000" BpdShowActivitiesTypeIcon="true" BusinessProcessDiagramDefaultLanguage="English" ClassVisibilityStyle="\u0001" ConnectorLabelOrientation="\u0000" CreateOneMessagePerDirection="true" DecisionMergeNodeConnectionPointStyle="\u0000" DefaultAssociationEndNavigable="\u0001" DefaultAssociationEndVisibility="\u0000" DefaultAssociationShowFromMultiplicity="true" DefaultAssociationShowFromRoleName="true" DefaultAssociationShowFromRoleVisibility="true" DefaultAssociationShowStereotypes="true" DefaultAssociationShowToMultiplicity="true" DefaultAssociationShowToRoleName="true" DefaultAssociationShowToRoleVisibility="true" DefaultAttributeMultiplicity="false" DefaultAttributeType="" DefaultAttributeVisibility="\u0001" DefaultClassAttributeMultiplicity="" DefaultClassAttributeMultiplicityOrdered="false" DefaultClassAttributeMultiplicityUnique="true" DefaultClassInterfaceBall="false" DefaultClassVisibility="\u0004" DefaultColumnType="integer(10)" DefaultConnectionPointStyle="\u0000" DefaultConnectorStyle="\u0001" DefaultDiagramBackground="rgb(255, 255, 255)" DefaultDisplayAsRobustnessAnalysisIcon="true" DefaultDisplayAsRobustnessAnalysisIconInSequenceDiagram="true" DefaultDisplayAsStereotypeIcon="false" DefaultFontColor="rgb(0, 0, 0)" DefaultGenDiagramTypeFromScenario="\u0000" DefaultHtmlDocFontColor="rgb(0, 0, 0)" DefaultLineJumps="\u0000" DefaultOperationVisibility="\u0004" DefaultParameterDirection="\u0002" DefaultShowAttributeInitialValue="true" DefaultShowAttributeOption="\u0001" DefaultShowClassMemberStereotype="true" DefaultShowDirection="false" DefaultShowMultiplicityConstraints="false" DefaultShowOperationOption="\u0001" DefaultShowOperationSignature="true" DefaultShowOrderedMultiplicityConstraint="true" DefaultShowOwnedAssociationEndAsAttribute="true" DefaultShowOwner="false" DefaultShowOwnerSkipModelInFullyQualifiedOwnerSignature="true" DefaultShowReceptionOption="\u0001" DefaultShowTemplateParameter="true" DefaultShowTypeOption="\u0001" DefaultShowUniqueMultiplicityConstraint="true" DefaultTypeOfSubProcess="\u0000" DefaultWrapClassMember="false" DrawTextAnnotationOpenRectangleFollowConnectorEnd="true" EnableMinimumSize="true" EntityColumnConstraintsPresentation="\u0002" ErdIndexNumOfDigits="-1" ErdIndexPattern="{table_name}" ErdIndexPatternSyncAutomatically="true" ErdManyToManyJoinTableDelimiter="_" EtlTableDiagramFontSize="14" ExpandedSubProcessDiagramContent="\u0001" ForeignKeyArrowHeadSize="\u0002" ForeignKeyConnectorEndPointAssociatedColumn="false" ForeignKeyNamePattern="{reference_table_name}{reference_column_name}" ForeignKeyNamePatternCaseHandling="0" ForeignKeyRelationshipPattern="{association_name}" FractionalMetrics="true" GeneralizationSetNotation="\u0001" GraphicAntiAliasing="true" GridDiagramFontSize="14" InteractionDiagramShowDiagramFrame="true" InternalBlockDiagramShowDiagramFrame="true" LineJumpSize="\u0000" ModelElementNameAlignment="\u0004" MultipleLineClassName="\u0001" PackageDiagramShowDiagramFrame="true" PaintConnectorThroughLabel="false" ParametricDiagramShowDiagramFrame="true" PointConnectorEndToCompartmentMember="true" PrimaryKeyConstraintPattern="" PrimaryKeyNamePattern="ID" RenameConstructorAfterRenameClass="\u0000" RenameExtensionPointToFollowExtendUseCase="\u0000" RequirementDiagramShowDiagramFrame="true" ShapeAutoFitSize="false" ShowActivationsInSequenceDiagram="true" ShowActivityStateNodeCaption="524287" ShowArtifactOption="\u0002" ShowAssociatedDiagramNameOfInteraction="false" ShowAssociationRoleStereotypes="true" ShowAttributeGetterSetter="false" ShowBSElementCode="true" ShowClassEmptyCompartments="false" ShowColumnDefaultValue="false" ShowColumnNullable="true" ShowColumnType="true" ShowColumnUniqueConstraintName="false" ShowColumnUserType="false" ShowComponentOption="\u0002" ShowExtraColumnProperties="true" ShowInOutFlowButtonsInDataFlowDiagram="false" ShowInOutFlowsInSubLevelDiagram="true" ShowMessageOperationSignatureForSequenceAndCommunicationDiagram="true" ShowMessageStereotypeInSequenceAndCommunicationDiagram="true" ShowNumberInCollaborationDiagram="true" ShowNumberInSequenceDiagram="true" ShowPackageNameStyle="\u0000" ShowParameterNameInOperationSignature="true" ShowRowGridLineWithinCompClassDiagram="false" ShowRowGridLineWithinCompERD="true" ShowRowGridLineWithinORMDiagram="true" ShowSchemaNameInERD="true" ShowTransitionTrigger="\u0000" ShowUseCaseExtensionPoint="true" ShowUseCaseID="false" SnapConnectorsAfterZoom="false" StateDiagramShowDiagramFrame="true" StateShowParametersOfInternalActivities="false" StateShowPrePostConditionAndBodyOfInternalActivities="true" StopTargetLifelineOnCreateDestroyMessage="\u0002" SupportHtmlTaggedValue="true" SupportMultipleLineAttribute="true" SuppressImpliedMultiplicityForAttributeAssociationEnd="false" SyncAssociationNameWithAssociationClass="\u0000" SyncAssociationRoleNameWithReferencedAttributeName="true" SyncDocOfInterfaceToSubClass="\u0000" TextAntiAliasing="true" TextualAnalysisGenerateRequirementTextOption="\u0001" TextualAnalysisHighlightOption="\u0000" UnnamedIndexPattern="{table_name}_{column_name}" UseCaseDiagramShowDiagramFrame="true" UseStateNameTab="false" WireflowDiagramDevice="0" WireflowDiagramShowActiveFlowLabel="true" WireflowDiagramTheme="0" WireflowDiagramWireflowShowPreview="true" WireflowDiagramWireflowShowScreenId="true">
+				<DefaultHtmlDocFont Family="Dialog" Size="12" Style="0"/>
+			</DiagramOptions>
+			<GeneralOptions ConfirmSubLevelIdWithDot="true" QuickAddGlossaryTermParentModelId="default"/>
+			<InstantReverseOptions CalculateGeneralizationAndRealization="false" CreateShapeForParentModelOfDraggedClassPackage="false" ReverseGetterSetter="\u0000" ReverseOperationImplementation="false" ShowPackageForNewDiagram="\u0001" ShowPackageOwner="\u0000"/>
+			<ModelQualityOptions EnableModelQualityChecking="false"/>
+			<ORMOptions AlterColumnUserType="true" DecimalPrecision="19" DecimalScale="0" ExportCommentToDatabase="true" FormattedSQL="false" GenerateAssociationWithAttribute="false" GenerateDiagramFromORMWizards="true" GetterSetterVisibility="\u0000" IdGeneratorType="native" MappingFileColumnOrder="\u0000" NumericToClassType="\u0000" QuoteSQLIdentifier="\u0000" RecreateShapeWhenSync="false" SyncToClassDiagramAttributeName="\u0001" SyncToClassDiagramAttributeNamePrefix="" SyncToClassDiagramAttributeNameSuffix="" SyncToClassDiagramClassName="\u0000" SyncToClassDiagramClassNamePrefix="" SyncToClassDiagramClassNameSuffix="" SyncToERDColumnName="\u0000" SyncToERDColumnNamePrefix="" SyncToERDColumnNameSuffix="" SyncToERDTableName="\u0004" SyncToERDTableNamePrefix="" SyncToERDTableNameSuffix="" SynchronizeDefaultValueToColumn="false" SynchronizeName="\u0002" TablePerSubclassFKMapping="\u0000" UpperCaseSQL="true" UseDefaultDecimal="true" WrappingServletRequest="\u0001"/>
+			<RequirementDiagramOptions DefaultWrapMember="true" ShowAttributes="\u0001" SupportHTMLAttribute="false"/>
+			<StateCodeEngineOptions AutoCreateInitialStateInStateDiagram="true" AutoCreateTransitionMethods="true" DefaultInitialStateLocationX="-1" DefaultInitialStateLocationY="-1" GenerateDebugMessage="false" GenerateSample="true" GenerateTryCatch="true" Language="\u0000" RegenerateTransitionMethods="false" SyncTransitionMethods="true"/>
+			<WarningOptions CreateORMClassInDefaultPackage="true"/>
+			<PORepository>
+				<POUserIDFormats>
+					<POUserIDFormat Digits="2" Guid="false" Id="31qG5EWGAqBwAQkc" LastNumericValue="16" ModelType="BPMNElement" Prefix="BP" Suffix=""/>
+					<POUserIDFormat Digits="2" Guid="false" Id="31qG5EWGAqBwAQkd" LastNumericValue="4" ModelType="Actor" Prefix="AC" Suffix=""/>
+					<POUserIDFormat Digits="2" Guid="false" Id="31qG5EWGAqBwAQke" LastNumericValue="11" ModelType="UseCase" Prefix="UC" Suffix=""/>
+					<POUserIDFormat Digits="3" Guid="false" Id="31qG5EWGAqBwAQkf" LastNumericValue="0" ModelType="Requirement" Prefix="REQ" Suffix=""/>
+					<POUserIDFormat Digits="3" Guid="false" Id="31qG5EWGAqBwAQkg" LastNumericValue="0" ModelType="BusinessRule" Prefix="BR" Suffix=""/>
+					<POUserIDFormat Digits="-1" Guid="false" Id="31qG5EWGAqBwAQkh" LastNumericValue="4" ModelType="BusinessProcessDiagram" Prefix="" Suffix=""/>
+				</POUserIDFormats>
+			</PORepository>
+		</ProjectOptions>
+	</ProjectInfo>
+	<Models>
+		<DataType BacklogActivityId="0" Documentation_plain="" Id="HRqG5EWGAqBwAQWj" Name="boolean" PmAuthor="" PmCreateDateTime="2017-06-21T18:09:47.441" PmLastModified="2026-12-16T21:37:37.467" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+		<DataType BacklogActivityId="0" Documentation_plain="" Id="HRqG5EWGAqBwAQWk" Name="byte" PmAuthor="" PmCreateDateTime="2017-06-21T18:09:47.443" PmLastModified="2026-12-16T21:37:37.467" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+		<DataType BacklogActivityId="0" Documentation_plain="" Id="HRqG5EWGAqBwAQWl" Name="char" PmAuthor="" PmCreateDateTime="2017-06-21T18:09:47.443" PmLastModified="2026-12-16T21:37:37.466" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+		<DataType BacklogActivityId="0" Documentation_plain="" Id="HRqG5EWGAqBwAQWm" Name="double" PmAuthor="" PmCreateDateTime="2017-06-21T18:09:47.444" PmLastModified="2026-12-16T21:37:37.466" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+		<DataType BacklogActivityId="0" Documentation_plain="" Id="HRqG5EWGAqBwAQWn" Name="float" PmAuthor="" PmCreateDateTime="2017-06-21T18:09:47.444" PmLastModified="2026-12-16T21:37:37.466" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+		<DataType BacklogActivityId="0" Documentation_plain="" Id="HRqG5EWGAqBwAQWo" Name="int" PmAuthor="" PmCreateDateTime="2017-06-21T18:09:47.445" PmLastModified="2026-12-16T21:37:37.466" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+		<DataType BacklogActivityId="0" Documentation_plain="" Id="HRqG5EWGAqBwAQWp" Name="long" PmAuthor="" PmCreateDateTime="2017-06-21T18:09:47.445" PmLastModified="2026-12-16T21:37:37.466" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+		<DataType BacklogActivityId="0" Documentation_plain="" Id="HRqG5EWGAqBwAQWq" Name="short" PmAuthor="" PmCreateDateTime="2017-06-21T18:09:47.446" PmLastModified="2026-12-16T21:37:37.462" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+		<DataType BacklogActivityId="0" Documentation_plain="" Id="HRqG5EWGAqBwAQWr" Name="void" PmAuthor="" PmCreateDateTime="2017-06-21T18:09:47.446" PmLastModified="2026-12-16T21:37:37.462" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+		<DataType BacklogActivityId="0" Documentation_plain="" Id="HRqG5EWGAqBwAQWs" Name="string" PmAuthor="" PmCreateDateTime="2017-06-21T18:09:47.446" PmLastModified="2026-12-16T21:37:37.462" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+		<Stereotype Abstract="false" BacklogActivityId="0" BaseType="UseCase" Documentation_plain="" IconPath_IsNull="true" Id="4pqG5EWGAqBwAQfI" Leaf="false" Name="UseCase" PmAuthor="Wii" PmCreateDateTime="2026-11-29T19:57:01.012" PmLastModified="2026-11-29T19:57:11.563" QualityReason_IsNull="true" QualityScore="-1" Root="false" UserIDLastNumericValue="0" UserID_IsNull="true">
+			<TaggedValueDefinitions>
+				<TaggedValueDefinitionContainer Id="cpqG5EWGAqBwAQfJ" Name="">
+					<ModelChildren>
+						<TaggedValueDefinition BacklogActivityId="0" DefaultHTMLValue="" DefaultValue="" Documentation_plain="" Id="cpqG5EWGAqBwAQfK" Name="Level" PmAuthor="Wii" PmCreateDateTime="2026-11-29T19:57:01.006" PmLastModified="2026-11-29T19:57:11.563" QualityReason_IsNull="true" QualityScore="-1" TagDefStereotype="4pqG5EWGAqBwAQfI" Type="Enumeration" UserIDLastNumericValue="0" UserID_IsNull="true">
+							<EnumerationValues>
+								<Value Value="Summary"/>
+								<Value Value="User"/>
+								<Value Value="Subfunction"/>
+							</EnumerationValues>
+						</TaggedValueDefinition>
+						<TaggedValueDefinition BacklogActivityId="0" DefaultHTMLValue="" DefaultValue="" Documentation_plain="" Id="cpqG5EWGAqBwAQfL" Name="Complexity" PmAuthor="Wii" PmCreateDateTime="2026-11-29T19:57:01.006" PmLastModified="2026-11-29T19:57:11.563" QualityReason_IsNull="true" QualityScore="-1" TagDefStereotype="4pqG5EWGAqBwAQfI" Type="Enumeration" UserIDLastNumericValue="0" UserID_IsNull="true">
+							<EnumerationValues>
+								<Value Value="Low"/>
+								<Value Value="Medium"/>
+								<Value Value="High"/>
+							</EnumerationValues>
+						</TaggedValueDefinition>
+						<TaggedValueDefinition BacklogActivityId="0" DefaultHTMLValue="" DefaultValue="" Documentation_plain="" Id="cpqG5EWGAqBwAQfM" Name="Use Case Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T19:57:01.006" PmLastModified="2026-11-29T19:57:11.563" QualityReason_IsNull="true" QualityScore="-1" TagDefStereotype="4pqG5EWGAqBwAQfI" Type="Enumeration" UserIDLastNumericValue="0" UserID_IsNull="true">
+							<EnumerationValues>
+								<Value Value="Name Only"/>
+								<Value Value="Initial"/>
+								<Value Value="Base"/>
+								<Value Value="Complete"/>
+								<Value Value="Deferred"/>
+							</EnumerationValues>
+						</TaggedValueDefinition>
+						<TaggedValueDefinition BacklogActivityId="0" DefaultHTMLValue="" DefaultValue="" Documentation_plain="" Id="cpqG5EWGAqBwAQfN" Name="Implementation Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T19:57:01.006" PmLastModified="2026-11-29T19:57:11.563" QualityReason_IsNull="true" QualityScore="-1" TagDefStereotype="4pqG5EWGAqBwAQfI" Type="Enumeration" UserIDLastNumericValue="0" UserID_IsNull="true">
+							<EnumerationValues>
+								<Value Value="Scheduled"/>
+								<Value Value="Started"/>
+								<Value Value="Partially Complete"/>
+								<Value Value="Complete"/>
+								<Value Value="Partially Deferred"/>
+							</EnumerationValues>
+						</TaggedValueDefinition>
+						<TaggedValueDefinition BacklogActivityId="0" DefaultHTMLValue="" DefaultValue="" Documentation_plain="" Id="cpqG5EWGAqBwAQfO" Name="Preconditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T19:57:01.006" PmLastModified="2026-11-29T19:57:11.563" QualityReason_IsNull="true" QualityScore="-1" TagDefStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+						<TaggedValueDefinition BacklogActivityId="0" DefaultHTMLValue="" DefaultValue="" Documentation_plain="" Id="cpqG5EWGAqBwAQfP" Name="Post-conditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T19:57:01.012" PmLastModified="2026-11-29T19:57:11.563" QualityReason_IsNull="true" QualityScore="-1" TagDefStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+						<TaggedValueDefinition BacklogActivityId="0" DefaultHTMLValue="" DefaultValue="" Documentation_plain="" Id="KpqG5EWGAqBwAQfQ" Name="Author" PmAuthor="Wii" PmCreateDateTime="2026-11-29T19:57:01.012" PmLastModified="2026-11-29T19:57:11.563" QualityReason_IsNull="true" QualityScore="-1" TagDefStereotype="4pqG5EWGAqBwAQfI" Type="Text" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+						<TaggedValueDefinition BacklogActivityId="0" DefaultHTMLValue="" DefaultValue="" Documentation_plain="" Id="KpqG5EWGAqBwAQfR" Name="Assumptions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T19:57:01.012" PmLastModified="2026-11-29T19:57:11.563" QualityReason_IsNull="true" QualityScore="-1" TagDefStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+					</ModelChildren>
+				</TaggedValueDefinitionContainer>
+			</TaggedValueDefinitions>
+		</Stereotype>
+		<System Abstract="false" BacklogActivityId="0" Documentation_plain="" Id="3PI25EWGAqBwAQky" Leaf="false" Name="Renatha Living System" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:08:59.323" PmLastModified="2026-11-29T20:37:04.508" QualityReason_IsNull="true" QualityScore="-1" Root="false" UserIDLastNumericValue="0" UserID_IsNull="true">
+			<MasterView>
+				<System Idref="nPI25EWGAqBwAQkx" Name="Renatha Living System"/>
+			</MasterView>
+			<ModelChildren>
+				<UseCase Abstract="false" BacklogActivityId="0" BusinessModel="false" ContextName_IsNull="true" DescNameColumnWidth="0" DescValueColumnWidth="0" Documentation_plain="" Id="goK25EWGAqBwAQlV" Justification="" Leaf="false" Name="Login" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:10:01.281" PmLastModified="2026-11-29T20:11:02.559" PostConditions_IsNull="true" PreConditions_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" Root="false" ScheduleRowHeight="24" Status="Identify" TaskPoolId="0" TaskPoolName_IsNull="true" TemplateName_IsNull="true" TestingConfig_IsNull="true" TestingSetup_IsNull="true" UcRank="Unspecified" UseCaseDescriptionDiagramId_IsNull="true" UserID="UC01" UserIDLastNumericValue="0">
+					<Stereotypes>
+						<Stereotype Idref="4pqG5EWGAqBwAQfI" Name="UseCase"/>
+					</Stereotypes>
+					<TaggedValues>
+						<TaggedValueContainer CustomizedOrdering="false" Id="woK25EWGAqBwAQlX" Name="" SubLevelTaggedValueCustomizedOrdering="false">
+							<ModelChildren>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="woK25EWGAqBwAQlZ" Multiplicity="Unspecified" Name="Level" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:10:01.283" PmLastModified="2026-11-29T20:10:14.292" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfK" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="woK25EWGAqBwAQla" Multiplicity="Unspecified" Name="Complexity" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:10:01.283" PmLastModified="2026-11-29T20:10:14.292" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfL" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="woK25EWGAqBwAQlb" Multiplicity="Unspecified" Name="Use Case Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:10:01.283" PmLastModified="2026-11-29T20:10:14.292" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfM" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="woK25EWGAqBwAQlc" Multiplicity="Unspecified" Name="Implementation Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:10:01.283" PmLastModified="2026-11-29T20:10:14.292" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfN" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="woK25EWGAqBwAQld" Multiplicity="Unspecified" Name="Preconditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:10:01.283" PmLastModified="2026-11-29T20:10:14.292" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfO" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="woK25EWGAqBwAQle" Multiplicity="Unspecified" Name="Post-conditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:10:01.283" PmLastModified="2026-11-29T20:10:14.292" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfP" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="woK25EWGAqBwAQlf" Multiplicity="Unspecified" Name="Author" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:10:01.283" PmLastModified="2026-11-29T20:10:14.292" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="KpqG5EWGAqBwAQfQ" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="woK25EWGAqBwAQlg" Multiplicity="Unspecified" Name="Assumptions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:10:01.283" PmLastModified="2026-11-29T20:10:14.292" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="KpqG5EWGAqBwAQfR" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+							</ModelChildren>
+						</TaggedValueContainer>
+					</TaggedValues>
+					<PrimaryActors>
+						<Actor Idref="42E25EWGAqBwAQk8" Name="Owne &amp; Admin"/>
+						<Actor Idref="19k25EWGAqBwAQlF" Name="Caretaker"/>
+					</PrimaryActors>
+					<MasterView>
+						<UseCase Idref="3IK25EWGAqBwAQlU" Name="Login"/>
+					</MasterView>
+				</UseCase>
+				<UseCase Abstract="false" BacklogActivityId="0" BusinessModel="false" ContextName_IsNull="true" DescNameColumnWidth="0" DescValueColumnWidth="0" Documentation_plain="" Id="0wx25EWGAqBwAQmR" Justification="" Leaf="false" Name="View Dashboard" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:11:02.603" PmLastModified="2026-11-29T20:14:02.284" PostConditions_IsNull="true" PreConditions_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" Root="false" ScheduleRowHeight="24" Status="Identify" TaskPoolId="0" TaskPoolName_IsNull="true" TemplateName_IsNull="true" TestingConfig_IsNull="true" TestingSetup_IsNull="true" UcRank="Unspecified" UseCaseDescriptionDiagramId_IsNull="true" UserID="UC02" UserIDLastNumericValue="0">
+					<Stereotypes>
+						<Stereotype Idref="4pqG5EWGAqBwAQfI" Name="UseCase"/>
+					</Stereotypes>
+					<TaggedValues>
+						<TaggedValueContainer CustomizedOrdering="false" Id="0wx25EWGAqBwAQmS" Name="" SubLevelTaggedValueCustomizedOrdering="false">
+							<ModelChildren>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="0wx25EWGAqBwAQmT" Multiplicity="Unspecified" Name="Level" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:11:02.603" PmLastModified="2026-11-29T20:11:25.467" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfK" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="0wx25EWGAqBwAQmU" Multiplicity="Unspecified" Name="Complexity" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:11:02.603" PmLastModified="2026-11-29T20:11:25.467" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfL" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="0wx25EWGAqBwAQmV" Multiplicity="Unspecified" Name="Use Case Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:11:02.603" PmLastModified="2026-11-29T20:11:25.467" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfM" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="0wx25EWGAqBwAQmW" Multiplicity="Unspecified" Name="Implementation Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:11:02.603" PmLastModified="2026-11-29T20:11:25.467" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfN" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="0wx25EWGAqBwAQmX" Multiplicity="Unspecified" Name="Preconditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:11:02.603" PmLastModified="2026-11-29T20:11:25.467" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfO" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="2wx25EWGAqBwAQmY" Multiplicity="Unspecified" Name="Post-conditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:11:02.619" PmLastModified="2026-11-29T20:11:25.467" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfP" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="uwx25EWGAqBwAQmZ" Multiplicity="Unspecified" Name="Author" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:11:02.621" PmLastModified="2026-11-29T20:11:25.467" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="KpqG5EWGAqBwAQfQ" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="hwx25EWGAqBwAQma" Multiplicity="Unspecified" Name="Assumptions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:11:02.625" PmLastModified="2026-11-29T20:11:25.467" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="KpqG5EWGAqBwAQfR" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+							</ModelChildren>
+						</TaggedValueContainer>
+					</TaggedValues>
+					<PrimaryActors>
+						<Actor Idref="42E25EWGAqBwAQk8" Name="Owne &amp; Admin"/>
+						<Actor Idref="19k25EWGAqBwAQlF" Name="Caretaker"/>
+					</PrimaryActors>
+					<MasterView>
+						<UseCase Idref="0wx25EWGAqBwAQmQ" Name="View Dashboard"/>
+					</MasterView>
+				</UseCase>
+				<UseCase Abstract="false" BacklogActivityId="0" BusinessModel="false" ContextName_IsNull="true" DescNameColumnWidth="0" DescValueColumnWidth="0" Documentation_plain="" Id="cop25EWGAqBwAQmj" Justification="" Leaf="false" Name="View Monthly report" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:11:10.926" PmLastModified="2026-11-29T20:15:56.465" PostConditions_IsNull="true" PreConditions_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" Root="false" ScheduleRowHeight="24" Status="Identify" TaskPoolId="0" TaskPoolName_IsNull="true" TemplateName_IsNull="true" TestingConfig_IsNull="true" TestingSetup_IsNull="true" UcRank="Unspecified" UseCaseDescriptionDiagramId_IsNull="true" UserID="UC03" UserIDLastNumericValue="0">
+					<Stereotypes>
+						<Stereotype Idref="4pqG5EWGAqBwAQfI" Name="UseCase"/>
+					</Stereotypes>
+					<TaggedValues>
+						<TaggedValueContainer CustomizedOrdering="false" Id="cop25EWGAqBwAQmk" Name="" SubLevelTaggedValueCustomizedOrdering="false">
+							<ModelChildren>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="cop25EWGAqBwAQml" Multiplicity="Unspecified" Name="Level" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:11:10.926" PmLastModified="2026-11-29T20:11:25.465" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfK" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="cop25EWGAqBwAQmm" Multiplicity="Unspecified" Name="Complexity" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:11:10.926" PmLastModified="2026-11-29T20:11:25.465" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfL" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="cop25EWGAqBwAQmn" Multiplicity="Unspecified" Name="Use Case Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:11:10.926" PmLastModified="2026-11-29T20:11:25.465" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfM" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="cop25EWGAqBwAQmo" Multiplicity="Unspecified" Name="Implementation Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:11:10.926" PmLastModified="2026-11-29T20:11:25.465" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfN" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="cop25EWGAqBwAQmp" Multiplicity="Unspecified" Name="Preconditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:11:10.926" PmLastModified="2026-11-29T20:11:25.465" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfO" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="cop25EWGAqBwAQmq" Multiplicity="Unspecified" Name="Post-conditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:11:10.926" PmLastModified="2026-11-29T20:11:25.465" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfP" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="cop25EWGAqBwAQmr" Multiplicity="Unspecified" Name="Author" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:11:10.926" PmLastModified="2026-11-29T20:11:25.465" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="KpqG5EWGAqBwAQfQ" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="cop25EWGAqBwAQms" Multiplicity="Unspecified" Name="Assumptions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:11:10.926" PmLastModified="2026-11-29T20:11:25.465" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="KpqG5EWGAqBwAQfR" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+							</ModelChildren>
+						</TaggedValueContainer>
+					</TaggedValues>
+					<PrimaryActors>
+						<Actor Idref="42E25EWGAqBwAQk8" Name="Owne &amp; Admin"/>
+					</PrimaryActors>
+					<MasterView>
+						<UseCase Idref="cop25EWGAqBwAQmi" Name="View Monthly report"/>
+					</MasterView>
+				</UseCase>
+				<UseCase Abstract="false" BacklogActivityId="0" BusinessModel="false" ContextName_IsNull="true" DescNameColumnWidth="0" DescValueColumnWidth="0" Documentation_plain="" Id="CP_u5EWGAqBwAQoJ" Justification="" Leaf="false" Name="Check in/Check out resident" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:21:45.232" PmLastModified="2026-11-29T20:28:53.838" PostConditions_IsNull="true" PreConditions_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" Root="false" ScheduleRowHeight="24" Status="Identify" TaskPoolId="0" TaskPoolName_IsNull="true" TemplateName_IsNull="true" TestingConfig_IsNull="true" TestingSetup_IsNull="true" UcRank="Unspecified" UseCaseDescriptionDiagramId_IsNull="true" UserID="UC04" UserIDLastNumericValue="0">
+					<Stereotypes>
+						<Stereotype Idref="4pqG5EWGAqBwAQfI" Name="UseCase"/>
+					</Stereotypes>
+					<TaggedValues>
+						<TaggedValueContainer CustomizedOrdering="false" Id="CP_u5EWGAqBwAQoK" Name="" SubLevelTaggedValueCustomizedOrdering="false">
+							<ModelChildren>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="CP_u5EWGAqBwAQoL" Multiplicity="Unspecified" Name="Level" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:21:45.232" PmLastModified="2026-11-29T20:21:59.646" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfK" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="CP_u5EWGAqBwAQoM" Multiplicity="Unspecified" Name="Complexity" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:21:45.232" PmLastModified="2026-11-29T20:21:59.646" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfL" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="CP_u5EWGAqBwAQoN" Multiplicity="Unspecified" Name="Use Case Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:21:45.232" PmLastModified="2026-11-29T20:21:59.646" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfM" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="CP_u5EWGAqBwAQoO" Multiplicity="Unspecified" Name="Implementation Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:21:45.232" PmLastModified="2026-11-29T20:21:59.646" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfN" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="CP_u5EWGAqBwAQoP" Multiplicity="Unspecified" Name="Preconditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:21:45.232" PmLastModified="2026-11-29T20:21:59.646" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfO" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="CP_u5EWGAqBwAQoQ" Multiplicity="Unspecified" Name="Post-conditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:21:45.232" PmLastModified="2026-11-29T20:21:59.646" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfP" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="BP_u5EWGAqBwAQoR" Multiplicity="Unspecified" Name="Author" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:21:45.248" PmLastModified="2026-11-29T20:21:59.646" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="KpqG5EWGAqBwAQfQ" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="BP_u5EWGAqBwAQoS" Multiplicity="Unspecified" Name="Assumptions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:21:45.248" PmLastModified="2026-11-29T20:21:59.646" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="KpqG5EWGAqBwAQfR" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+							</ModelChildren>
+						</TaggedValueContainer>
+					</TaggedValues>
+					<PrimaryActors>
+						<Actor Idref="42E25EWGAqBwAQk8" Name="Owne &amp; Admin"/>
+					</PrimaryActors>
+					<FromSimpleRelationships>
+						<Extend Idref="fI.e5EWGAqBwAQpc" Name=""/>
+						<Extend Idref="AqBe5EWGAqBwAQpj" Name=""/>
+					</FromSimpleRelationships>
+					<MasterView>
+						<UseCase Idref="CP_u5EWGAqBwAQoI" Name="Check in/Check out resident"/>
+					</MasterView>
+				</UseCase>
+				<UseCase Abstract="false" BacklogActivityId="0" BusinessModel="false" ContextName_IsNull="true" DescNameColumnWidth="0" DescValueColumnWidth="0" Documentation_plain="" Id="Mlke5EWGAqBwAQoj" Justification="" Leaf="false" Name="Offer the empty room" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:22:24.972" PmLastModified="2026-11-29T20:24:10.693" PostConditions_IsNull="true" PreConditions_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" Root="false" ScheduleRowHeight="24" Status="Identify" TaskPoolId="0" TaskPoolName_IsNull="true" TemplateName_IsNull="true" TestingConfig_IsNull="true" TestingSetup_IsNull="true" UcRank="Unspecified" UseCaseDescriptionDiagramId_IsNull="true" UserID="UC05" UserIDLastNumericValue="0">
+					<Stereotypes>
+						<Stereotype Idref="4pqG5EWGAqBwAQfI" Name="UseCase"/>
+					</Stereotypes>
+					<TaggedValues>
+						<TaggedValueContainer CustomizedOrdering="false" Id="Wlke5EWGAqBwAQok" Name="" SubLevelTaggedValueCustomizedOrdering="false">
+							<ModelChildren>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="Wlke5EWGAqBwAQol" Multiplicity="Unspecified" Name="Level" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:22:24.986" PmLastModified="2026-11-29T20:22:45.091" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfK" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="Wlke5EWGAqBwAQom" Multiplicity="Unspecified" Name="Complexity" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:22:24.986" PmLastModified="2026-11-29T20:22:45.091" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfL" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="Wlke5EWGAqBwAQon" Multiplicity="Unspecified" Name="Use Case Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:22:24.986" PmLastModified="2026-11-29T20:22:45.091" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfM" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="Wlke5EWGAqBwAQoo" Multiplicity="Unspecified" Name="Implementation Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:22:24.986" PmLastModified="2026-11-29T20:22:45.091" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfN" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="Vlke5EWGAqBwAQop" Multiplicity="Unspecified" Name="Preconditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:22:25.002" PmLastModified="2026-11-29T20:22:45.091" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfO" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="Vlke5EWGAqBwAQoq" Multiplicity="Unspecified" Name="Post-conditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:22:25.002" PmLastModified="2026-11-29T20:22:45.091" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfP" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="Vlke5EWGAqBwAQor" Multiplicity="Unspecified" Name="Author" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:22:25.002" PmLastModified="2026-11-29T20:22:45.091" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="KpqG5EWGAqBwAQfQ" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="Vlke5EWGAqBwAQos" Multiplicity="Unspecified" Name="Assumptions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:22:25.002" PmLastModified="2026-11-29T20:22:45.091" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="KpqG5EWGAqBwAQfR" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+							</ModelChildren>
+						</TaggedValueContainer>
+					</TaggedValues>
+					<ToSimpleRelationships>
+						<Extend Idref="fI.e5EWGAqBwAQpc" Name=""/>
+					</ToSimpleRelationships>
+					<MasterView>
+						<UseCase Idref="Mlke5EWGAqBwAQoi" Name="Offer the empty room"/>
+					</MasterView>
+				</UseCase>
+				<UseCase Abstract="false" BacklogActivityId="0" BusinessModel="false" ContextName_IsNull="true" DescNameColumnWidth="0" DescValueColumnWidth="0" Documentation_plain="" Id="LSOe5EWGAqBwAQpJ" Justification="" Leaf="false" Name="Update room status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:23:41.364" PmLastModified="2026-11-29T20:24:10.693" PostConditions_IsNull="true" PreConditions_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" Root="false" ScheduleRowHeight="24" Status="Identify" TaskPoolId="0" TaskPoolName_IsNull="true" TemplateName_IsNull="true" TestingConfig_IsNull="true" TestingSetup_IsNull="true" UcRank="Unspecified" UseCaseDescriptionDiagramId_IsNull="true" UserID="UC06" UserIDLastNumericValue="0">
+					<Stereotypes>
+						<Stereotype Idref="4pqG5EWGAqBwAQfI" Name="UseCase"/>
+					</Stereotypes>
+					<TaggedValues>
+						<TaggedValueContainer CustomizedOrdering="false" Id="LSOe5EWGAqBwAQpK" Name="" SubLevelTaggedValueCustomizedOrdering="false">
+							<ModelChildren>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="LSOe5EWGAqBwAQpL" Multiplicity="Unspecified" Name="Level" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:23:41.364" PmLastModified="2026-11-29T20:24:10.693" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfK" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="LSOe5EWGAqBwAQpM" Multiplicity="Unspecified" Name="Complexity" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:23:41.364" PmLastModified="2026-11-29T20:24:10.693" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfL" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="LSOe5EWGAqBwAQpN" Multiplicity="Unspecified" Name="Use Case Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:23:41.364" PmLastModified="2026-11-29T20:24:10.693" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfM" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="LSOe5EWGAqBwAQpO" Multiplicity="Unspecified" Name="Implementation Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:23:41.364" PmLastModified="2026-11-29T20:24:10.693" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfN" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="LSOe5EWGAqBwAQpP" Multiplicity="Unspecified" Name="Preconditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:23:41.364" PmLastModified="2026-11-29T20:24:10.693" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfO" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="_SOe5EWGAqBwAQpQ" Multiplicity="Unspecified" Name="Post-conditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:23:41.375" PmLastModified="2026-11-29T20:24:10.693" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfP" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="_SOe5EWGAqBwAQpR" Multiplicity="Unspecified" Name="Author" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:23:41.375" PmLastModified="2026-11-29T20:24:10.693" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="KpqG5EWGAqBwAQfQ" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="_SOe5EWGAqBwAQpS" Multiplicity="Unspecified" Name="Assumptions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:23:41.375" PmLastModified="2026-11-29T20:24:10.693" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="KpqG5EWGAqBwAQfR" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+							</ModelChildren>
+						</TaggedValueContainer>
+					</TaggedValues>
+					<ToSimpleRelationships>
+						<Extend Idref="AqBe5EWGAqBwAQpj" Name=""/>
+					</ToSimpleRelationships>
+					<MasterView>
+						<UseCase Idref="LSOe5EWGAqBwAQpI" Name="Update room status"/>
+					</MasterView>
+				</UseCase>
+				<UseCase Abstract="false" BacklogActivityId="0" BusinessModel="false" ContextName_IsNull="true" DescNameColumnWidth="0" DescValueColumnWidth="0" Documentation_plain="" Id="fWIB5EWGAqBwAQro" Justification="" Leaf="false" Name="Record rent payment" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:30:47.870" PmLastModified="2026-11-29T20:35:34.246" PostConditions_IsNull="true" PreConditions_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" Root="false" ScheduleRowHeight="24" Status="Identify" TaskPoolId="0" TaskPoolName_IsNull="true" TemplateName_IsNull="true" TestingConfig_IsNull="true" TestingSetup_IsNull="true" UcRank="Unspecified" UseCaseDescriptionDiagramId_IsNull="true" UserID="UC07" UserIDLastNumericValue="0">
+					<Stereotypes>
+						<Stereotype Idref="4pqG5EWGAqBwAQfI" Name="UseCase"/>
+					</Stereotypes>
+					<TaggedValues>
+						<TaggedValueContainer CustomizedOrdering="false" Id="fWIB5EWGAqBwAQrp" Name="" SubLevelTaggedValueCustomizedOrdering="false">
+							<ModelChildren>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="fWIB5EWGAqBwAQrq" Multiplicity="Unspecified" Name="Level" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:30:47.870" PmLastModified="2026-11-29T20:31:12.578" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfK" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="fWIB5EWGAqBwAQrr" Multiplicity="Unspecified" Name="Complexity" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:30:47.870" PmLastModified="2026-11-29T20:31:12.578" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfL" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="fWIB5EWGAqBwAQrs" Multiplicity="Unspecified" Name="Use Case Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:30:47.870" PmLastModified="2026-11-29T20:31:12.578" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfM" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="fWIB5EWGAqBwAQrt" Multiplicity="Unspecified" Name="Implementation Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:30:47.870" PmLastModified="2026-11-29T20:31:12.578" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfN" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="fWIB5EWGAqBwAQru" Multiplicity="Unspecified" Name="Preconditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:30:47.870" PmLastModified="2026-11-29T20:31:12.578" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfO" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="fWIB5EWGAqBwAQrv" Multiplicity="Unspecified" Name="Post-conditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:30:47.870" PmLastModified="2026-11-29T20:31:12.578" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfP" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="fWIB5EWGAqBwAQrw" Multiplicity="Unspecified" Name="Author" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:30:47.870" PmLastModified="2026-11-29T20:31:12.578" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="KpqG5EWGAqBwAQfQ" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="fWIB5EWGAqBwAQrx" Multiplicity="Unspecified" Name="Assumptions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:30:47.870" PmLastModified="2026-11-29T20:31:12.578" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="KpqG5EWGAqBwAQfR" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+							</ModelChildren>
+						</TaggedValueContainer>
+					</TaggedValues>
+					<PrimaryActors>
+						<Actor Idref="42E25EWGAqBwAQk8" Name="Owne &amp; Admin"/>
+					</PrimaryActors>
+					<MasterView>
+						<UseCase Idref="fWIB5EWGAqBwAQrn" Name="Record rent payment"/>
+					</MasterView>
+				</UseCase>
+				<UseCase Abstract="false" BacklogActivityId="0" BusinessModel="false" ContextName_IsNull="true" DescNameColumnWidth="0" DescValueColumnWidth="0" Documentation_plain="" Id="6cqB5EWGAqBwAQr6" Justification="" Leaf="false" Name="Manage stock items" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:31:56.695" PmLastModified="2026-11-29T20:35:34.240" PostConditions_IsNull="true" PreConditions_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" Root="false" ScheduleRowHeight="24" Status="Identify" TaskPoolId="0" TaskPoolName_IsNull="true" TemplateName_IsNull="true" TestingConfig_IsNull="true" TestingSetup_IsNull="true" UcRank="Unspecified" UseCaseDescriptionDiagramId_IsNull="true" UserID="UC08" UserIDLastNumericValue="0">
+					<Stereotypes>
+						<Stereotype Idref="4pqG5EWGAqBwAQfI" Name="UseCase"/>
+					</Stereotypes>
+					<TaggedValues>
+						<TaggedValueContainer CustomizedOrdering="false" Id="RcqB5EWGAqBwAQr7" Name="" SubLevelTaggedValueCustomizedOrdering="false">
+							<ModelChildren>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="RcqB5EWGAqBwAQr8" Multiplicity="Unspecified" Name="Level" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:31:56.706" PmLastModified="2026-11-29T20:32:24.858" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfK" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="RcqB5EWGAqBwAQr9" Multiplicity="Unspecified" Name="Complexity" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:31:56.706" PmLastModified="2026-11-29T20:32:24.858" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfL" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="RcqB5EWGAqBwAQr." Multiplicity="Unspecified" Name="Use Case Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:31:56.706" PmLastModified="2026-11-29T20:32:24.858" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfM" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="RcqB5EWGAqBwAQr_" Multiplicity="Unspecified" Name="Implementation Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:31:56.706" PmLastModified="2026-11-29T20:32:24.858" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfN" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="ZcqB5EWGAqBwAQsA" Multiplicity="Unspecified" Name="Preconditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:31:56.710" PmLastModified="2026-11-29T20:32:24.858" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfO" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="ZcqB5EWGAqBwAQsB" Multiplicity="Unspecified" Name="Post-conditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:31:56.710" PmLastModified="2026-11-29T20:32:24.858" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfP" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="ZcqB5EWGAqBwAQsC" Multiplicity="Unspecified" Name="Author" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:31:56.710" PmLastModified="2026-11-29T20:32:24.858" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="KpqG5EWGAqBwAQfQ" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="ZcqB5EWGAqBwAQsD" Multiplicity="Unspecified" Name="Assumptions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:31:56.710" PmLastModified="2026-11-29T20:32:24.858" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="KpqG5EWGAqBwAQfR" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+							</ModelChildren>
+						</TaggedValueContainer>
+					</TaggedValues>
+					<PrimaryActors>
+						<Actor Idref="19k25EWGAqBwAQlF" Name="Caretaker"/>
+					</PrimaryActors>
+					<MasterView>
+						<UseCase Idref="6cqB5EWGAqBwAQr5" Name="Manage stock items"/>
+					</MasterView>
+				</UseCase>
+				<UseCase Abstract="false" BacklogActivityId="0" BusinessModel="false" ContextName_IsNull="true" DescNameColumnWidth="0" DescValueColumnWidth="0" Documentation_plain="" Id=".cJB5EWGAqBwAQsU" Justification="" Leaf="false" Name="Record stock in&amp;out" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:32:58.143" PmLastModified="2026-11-29T20:35:34.246" PostConditions_IsNull="true" PreConditions_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" Root="false" ScheduleRowHeight="24" Status="Identify" TaskPoolId="0" TaskPoolName_IsNull="true" TemplateName_IsNull="true" TestingConfig_IsNull="true" TestingSetup_IsNull="true" UcRank="Unspecified" UseCaseDescriptionDiagramId_IsNull="true" UserID="UC09" UserIDLastNumericValue="0">
+					<Stereotypes>
+						<Stereotype Idref="4pqG5EWGAqBwAQfI" Name="UseCase"/>
+					</Stereotypes>
+					<TaggedValues>
+						<TaggedValueContainer CustomizedOrdering="false" Id=".cJB5EWGAqBwAQsV" Name="" SubLevelTaggedValueCustomizedOrdering="false">
+							<ModelChildren>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id=".cJB5EWGAqBwAQsW" Multiplicity="Unspecified" Name="Level" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:32:58.143" PmLastModified="2026-11-29T20:33:33.686" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfK" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id=".cJB5EWGAqBwAQsX" Multiplicity="Unspecified" Name="Complexity" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:32:58.143" PmLastModified="2026-11-29T20:33:33.686" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfL" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id=".cJB5EWGAqBwAQsY" Multiplicity="Unspecified" Name="Use Case Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:32:58.143" PmLastModified="2026-11-29T20:33:33.686" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfM" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id=".cJB5EWGAqBwAQsZ" Multiplicity="Unspecified" Name="Implementation Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:32:58.143" PmLastModified="2026-11-29T20:33:33.686" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfN" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id=".cJB5EWGAqBwAQsa" Multiplicity="Unspecified" Name="Preconditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:32:58.143" PmLastModified="2026-11-29T20:33:33.686" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfO" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id=".cJB5EWGAqBwAQsb" Multiplicity="Unspecified" Name="Post-conditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:32:58.143" PmLastModified="2026-11-29T20:33:33.686" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfP" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id=".cJB5EWGAqBwAQsc" Multiplicity="Unspecified" Name="Author" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:32:58.143" PmLastModified="2026-11-29T20:33:33.686" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="KpqG5EWGAqBwAQfQ" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id=".cJB5EWGAqBwAQsd" Multiplicity="Unspecified" Name="Assumptions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:32:58.143" PmLastModified="2026-11-29T20:33:33.686" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="KpqG5EWGAqBwAQfR" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+							</ModelChildren>
+						</TaggedValueContainer>
+					</TaggedValues>
+					<PrimaryActors>
+						<Actor Idref="19k25EWGAqBwAQlF" Name="Caretaker"/>
+					</PrimaryActors>
+					<MasterView>
+						<UseCase Idref=".cJB5EWGAqBwAQsT" Name="Record stock in&amp;out"/>
+					</MasterView>
+				</UseCase>
+				<UseCase Abstract="false" BacklogActivityId="0" BusinessModel="false" ContextName_IsNull="true" DescNameColumnWidth="0" DescValueColumnWidth="0" Documentation_plain="" Id="wYtB5EWGAqBwAQsy" Justification="" Leaf="false" Name="Manage resident data" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:33:34.467" PmLastModified="2026-11-29T20:35:34.252" PostConditions_IsNull="true" PreConditions_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" Root="false" ScheduleRowHeight="24" Status="Identify" TaskPoolId="0" TaskPoolName_IsNull="true" TemplateName_IsNull="true" TestingConfig_IsNull="true" TestingSetup_IsNull="true" UcRank="Unspecified" UseCaseDescriptionDiagramId_IsNull="true" UserID="UC10" UserIDLastNumericValue="0">
+					<Stereotypes>
+						<Stereotype Idref="4pqG5EWGAqBwAQfI" Name="UseCase"/>
+					</Stereotypes>
+					<TaggedValues>
+						<TaggedValueContainer CustomizedOrdering="false" Id="4YtB5EWGAqBwAQsz" Name="" SubLevelTaggedValueCustomizedOrdering="false">
+							<ModelChildren>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="4YtB5EWGAqBwAQs0" Multiplicity="Unspecified" Name="Level" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:33:34.471" PmLastModified="2026-11-29T20:33:54.898" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfK" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="kYtB5EWGAqBwAQs1" Multiplicity="Unspecified" Name="Complexity" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:33:34.473" PmLastModified="2026-11-29T20:33:54.898" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfL" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="kYtB5EWGAqBwAQs2" Multiplicity="Unspecified" Name="Use Case Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:33:34.473" PmLastModified="2026-11-29T20:33:54.898" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfM" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="0YtB5EWGAqBwAQs3" Multiplicity="Unspecified" Name="Implementation Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:33:34.475" PmLastModified="2026-11-29T20:33:54.898" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfN" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="sYtB5EWGAqBwAQs4" Multiplicity="Unspecified" Name="Preconditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:33:34.477" PmLastModified="2026-11-29T20:33:54.898" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfO" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="sYtB5EWGAqBwAQs5" Multiplicity="Unspecified" Name="Post-conditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:33:34.477" PmLastModified="2026-11-29T20:33:54.898" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfP" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="8YtB5EWGAqBwAQs6" Multiplicity="Unspecified" Name="Author" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:33:34.479" PmLastModified="2026-11-29T20:33:54.898" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="KpqG5EWGAqBwAQfQ" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="CYtB5EWGAqBwAQs7" Multiplicity="Unspecified" Name="Assumptions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:33:34.480" PmLastModified="2026-11-29T20:33:54.898" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="KpqG5EWGAqBwAQfR" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+							</ModelChildren>
+						</TaggedValueContainer>
+					</TaggedValues>
+					<PrimaryActors>
+						<Actor Idref="42E25EWGAqBwAQk8" Name="Owne &amp; Admin"/>
+					</PrimaryActors>
+					<MasterView>
+						<UseCase Idref="wYtB5EWGAqBwAQsx" Name="Manage resident data"/>
+					</MasterView>
+				</UseCase>
+				<UseCase Abstract="false" BacklogActivityId="0" BusinessModel="false" ContextName_IsNull="true" DescNameColumnWidth="0" DescValueColumnWidth="0" Documentation_plain="" Id="ryWh5EWGAqBwAQuW" Justification="" Leaf="false" Name="Manage waiting list" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:36:39.669" PmLastModified="2026-11-29T20:37:36.779" PostConditions_IsNull="true" PreConditions_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" Root="false" ScheduleRowHeight="24" Status="Identify" TaskPoolId="0" TaskPoolName_IsNull="true" TemplateName_IsNull="true" TestingConfig_IsNull="true" TestingSetup_IsNull="true" UcRank="Unspecified" UseCaseDescriptionDiagramId_IsNull="true" UserID="UC11" UserIDLastNumericValue="0">
+					<Stereotypes>
+						<Stereotype Idref="4pqG5EWGAqBwAQfI" Name="UseCase"/>
+					</Stereotypes>
+					<TaggedValues>
+						<TaggedValueContainer CustomizedOrdering="false" Id="nyWh5EWGAqBwAQuX" Name="" SubLevelTaggedValueCustomizedOrdering="false">
+							<ModelChildren>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="nyWh5EWGAqBwAQuY" Multiplicity="Unspecified" Name="Level" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:36:39.673" PmLastModified="2026-11-29T20:37:04.512" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfK" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="nyWh5EWGAqBwAQuZ" Multiplicity="Unspecified" Name="Complexity" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:36:39.673" PmLastModified="2026-11-29T20:37:04.512" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfL" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="nyWh5EWGAqBwAQua" Multiplicity="Unspecified" Name="Use Case Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:36:39.673" PmLastModified="2026-11-29T20:37:04.512" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfM" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="fyWh5EWGAqBwAQub" Multiplicity="Unspecified" Name="Implementation Status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:36:39.678" PmLastModified="2026-11-29T20:37:04.512" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfN" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="2" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="fyWh5EWGAqBwAQuc" Multiplicity="Unspecified" Name="Preconditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:36:39.678" PmLastModified="2026-11-29T20:37:04.512" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfO" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="fyWh5EWGAqBwAQud" Multiplicity="Unspecified" Name="Post-conditions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:36:39.678" PmLastModified="2026-11-29T20:37:04.512" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="cpqG5EWGAqBwAQfP" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="fyWh5EWGAqBwAQue" Multiplicity="Unspecified" Name="Author" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:36:39.678" PmLastModified="2026-11-29T20:37:04.512" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="KpqG5EWGAqBwAQfQ" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+								<TaggedValue ArchimatePropertyDefId_IsNull="true" BacklogActivityId="0" Documentation_plain="" HtmlValue_IsNull="true" Id="fyWh5EWGAqBwAQuf" Multiplicity="Unspecified" Name="Assumptions" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:36:39.678" PmLastModified="2026-11-29T20:37:04.512" QualityReason_IsNull="true" QualityScore="-1" TagDefinition="KpqG5EWGAqBwAQfR" TagDefinitionStereotype="4pqG5EWGAqBwAQfI" Type="Multi-line Text" UserIDLastNumericValue="0" UserID_IsNull="true" Value=""/>
+							</ModelChildren>
+						</TaggedValueContainer>
+					</TaggedValues>
+					<PrimaryActors>
+						<Actor Idref="42E25EWGAqBwAQk8" Name="Owne &amp; Admin"/>
+					</PrimaryActors>
+					<MasterView>
+						<UseCase Idref="ryWh5EWGAqBwAQuV" Name="Manage waiting list"/>
+					</MasterView>
+				</UseCase>
+			</ModelChildren>
+		</System>
+		<Actor Abstract="false" BacklogActivityId="0" BusinessModel="false" Complexity_IsNull="true" Documentation_plain="" FinalSpecialization="false" FontSize="0" Goals_IsNull="true" Id="42E25EWGAqBwAQk8" Leaf="false" Name="Owne &amp; Admin" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:09:13.543" PmLastModified="2026-11-29T20:37:36.768" QualityReason_IsNull="true" QualityScore="-1" Root="false" UserID="AC01" UserIDLastNumericValue="0" Visibility="public">
+			<MasterView>
+				<Actor Idref="I2E25EWGAqBwAQk7" Name="Owne &amp; Admin"/>
+			</MasterView>
+		</Actor>
+		<Actor Abstract="false" BacklogActivityId="0" BusinessModel="false" Complexity_IsNull="true" Documentation_plain="" FinalSpecialization="false" FontSize="0" Goals_IsNull="true" Id="19k25EWGAqBwAQlF" Leaf="false" Name="Caretaker" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:09:18.955" PmLastModified="2026-11-29T20:35:34.259" QualityReason_IsNull="true" QualityScore="-1" Root="false" UserID="AC02" UserIDLastNumericValue="0" Visibility="public">
+			<MasterView>
+				<Actor Idref="19k25EWGAqBwAQlE" Name="Caretaker"/>
+			</MasterView>
+		</Actor>
+		<ModelRelationshipContainer BacklogActivityId="0" Documentation_plain="" Id="CQx25EWGAqBwAQmN" Name="relationships" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:11:02.544" PmLastModified="2026-12-16T21:37:37.462" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true">
+			<ModelChildren>
+				<ModelRelationshipContainer BacklogActivityId="0" Documentation_plain="" Id="CQx25EWGAqBwAQmO" Name="Association" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:11:02.544" PmLastModified="2026-11-29T20:37:36.779" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true">
+					<ModelChildren>
+						<Association Abstract="false" BacklogActivityId="0" Derived="false" Direction="From To" Documentation_plain="" EndRelationshipFromMetaModelElement="42E25EWGAqBwAQk8" EndRelationshipToMetaModelElement="goK25EWGAqBwAQlV" FinalSpecialization="false" Id="Ca625EWGAqBwAQls" Leaf="false" OrderingInProfile="-1" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:10:14.672" PmLastModified="2026-11-29T20:11:02.552" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" BacklogActivityId="0" ConnectToCodeModel="1" DefaultValue_IsNull="true" Derived="false" DerivedUnion="false" Documentation_plain="" EndModelElement="42E25EWGAqBwAQk8" Id=".a625EWGAqBwAQlu" JavaCodeAttributeName="" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:10:14.687" PmLastModified_IsNull="true" ProvidePropertyGetterMethod="false" ProvidePropertySetterMethod="false" QualityReason_IsNull="true" QualityScore="-1" ReadOnly="false" Static="false" TypeModifier="" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier BacklogActivityId="0" Documentation_plain="" Id="Ra625EWGAqBwAQlw" Name="" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:10:14.690" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="42E25EWGAqBwAQk8" Name="Owne &amp; Admin"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" BacklogActivityId="0" ConnectToCodeModel="1" DefaultValue_IsNull="true" Derived="false" DerivedUnion="false" Documentation_plain="" EndModelElement="goK25EWGAqBwAQlV" Id="Ra625EWGAqBwAQlx" JavaCodeAttributeName="" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:10:14.690" PmLastModified_IsNull="true" ProvidePropertyGetterMethod="false" ProvidePropertySetterMethod="false" QualityReason_IsNull="true" QualityScore="-1" ReadOnly="false" Static="false" TypeModifier="" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier BacklogActivityId="0" Documentation_plain="" Id="Ra625EWGAqBwAQly" Name="" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:10:14.690" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="goK25EWGAqBwAQlV" Name="Login"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="la625EWGAqBwAQlz"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" BacklogActivityId="0" Derived="false" Direction="From To" Documentation_plain="" EndRelationshipFromMetaModelElement="goK25EWGAqBwAQlV" EndRelationshipToMetaModelElement="19k25EWGAqBwAQlF" FinalSpecialization="false" Id="FEm25EWGAqBwAQl2" Leaf="false" OrderingInProfile="-1" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:10:21.992" PmLastModified="2026-11-29T20:11:02.544" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" BacklogActivityId="0" ConnectToCodeModel="1" DefaultValue_IsNull="true" Derived="false" DerivedUnion="false" Documentation_plain="" EndModelElement="goK25EWGAqBwAQlV" Id="FEm25EWGAqBwAQl3" JavaCodeAttributeName="" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:10:21.992" PmLastModified_IsNull="true" ProvidePropertyGetterMethod="false" ProvidePropertySetterMethod="false" QualityReason_IsNull="true" QualityScore="-1" ReadOnly="false" Static="false" TypeModifier="" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier BacklogActivityId="0" Documentation_plain="" Id="FEm25EWGAqBwAQl4" Name="" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:10:21.992" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="goK25EWGAqBwAQlV" Name="Login"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" BacklogActivityId="0" ConnectToCodeModel="1" DefaultValue_IsNull="true" Derived="false" DerivedUnion="false" Documentation_plain="" EndModelElement="19k25EWGAqBwAQlF" Id="FEm25EWGAqBwAQl5" JavaCodeAttributeName="" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:10:21.992" PmLastModified_IsNull="true" ProvidePropertyGetterMethod="false" ProvidePropertySetterMethod="false" QualityReason_IsNull="true" QualityScore="-1" ReadOnly="false" Static="false" TypeModifier="" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier BacklogActivityId="0" Documentation_plain="" Id="FEm25EWGAqBwAQl6" Name="" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:10:21.992" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="19k25EWGAqBwAQlF" Name="Caretaker"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="rEm25EWGAqBwAQl7"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" BacklogActivityId="0" Derived="false" Direction="From To" Documentation_plain="" EndRelationshipFromMetaModelElement="0wx25EWGAqBwAQmR" EndRelationshipToMetaModelElement="42E25EWGAqBwAQk8" FinalSpecialization="false" Id="E5n25EWGAqBwAQnP" Leaf="false" OrderingInProfile="-1" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:12:35.016" PmLastModified="2026-11-29T20:13:10.977" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" BacklogActivityId="0" ConnectToCodeModel="1" DefaultValue_IsNull="true" Derived="false" DerivedUnion="false" Documentation_plain="" EndModelElement="0wx25EWGAqBwAQmR" Id="E5n25EWGAqBwAQnQ" JavaCodeAttributeName="" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:12:35.016" PmLastModified_IsNull="true" ProvidePropertyGetterMethod="false" ProvidePropertySetterMethod="false" QualityReason_IsNull="true" QualityScore="-1" ReadOnly="false" Static="false" TypeModifier="" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier BacklogActivityId="0" Documentation_plain="" Id="E5n25EWGAqBwAQnR" Name="" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:12:35.016" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="0wx25EWGAqBwAQmR" Name="View Dashboard"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" BacklogActivityId="0" ConnectToCodeModel="1" DefaultValue_IsNull="true" Derived="false" DerivedUnion="false" Documentation_plain="" EndModelElement="42E25EWGAqBwAQk8" Id="E5n25EWGAqBwAQnS" JavaCodeAttributeName="" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:12:35.016" PmLastModified_IsNull="true" ProvidePropertyGetterMethod="false" ProvidePropertySetterMethod="false" QualityReason_IsNull="true" QualityScore="-1" ReadOnly="false" Static="false" TypeModifier="" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier BacklogActivityId="0" Documentation_plain="" Id="E5n25EWGAqBwAQnT" Name="" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:12:35.016" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="42E25EWGAqBwAQk8" Name="Owne &amp; Admin"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="G5n25EWGAqBwAQnU"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" BacklogActivityId="0" Derived="false" Direction="From To" Documentation_plain="" EndRelationshipFromMetaModelElement="19k25EWGAqBwAQlF" EndRelationshipToMetaModelElement="0wx25EWGAqBwAQmR" FinalSpecialization="false" Id="6yYO5EWGAqBwAQnl" Leaf="false" OrderingInProfile="-1" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:13:26.999" PmLastModified="2026-11-29T20:14:02.280" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" BacklogActivityId="0" ConnectToCodeModel="1" DefaultValue_IsNull="true" Derived="false" DerivedUnion="false" Documentation_plain="" EndModelElement="19k25EWGAqBwAQlF" Id="6yYO5EWGAqBwAQnm" JavaCodeAttributeName="" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:13:26.999" PmLastModified_IsNull="true" ProvidePropertyGetterMethod="false" ProvidePropertySetterMethod="false" QualityReason_IsNull="true" QualityScore="-1" ReadOnly="false" Static="false" TypeModifier="" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier BacklogActivityId="0" Documentation_plain="" Id="6yYO5EWGAqBwAQnn" Name="" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:13:26.999" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="19k25EWGAqBwAQlF" Name="Caretaker"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" BacklogActivityId="0" ConnectToCodeModel="1" DefaultValue_IsNull="true" Derived="false" DerivedUnion="false" Documentation_plain="" EndModelElement="0wx25EWGAqBwAQmR" Id="6yYO5EWGAqBwAQno" JavaCodeAttributeName="" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:13:26.999" PmLastModified_IsNull="true" ProvidePropertyGetterMethod="false" ProvidePropertySetterMethod="false" QualityReason_IsNull="true" QualityScore="-1" ReadOnly="false" Static="false" TypeModifier="" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier BacklogActivityId="0" Documentation_plain="" Id="6yYO5EWGAqBwAQnp" Name="" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:13:26.999" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="0wx25EWGAqBwAQmR" Name="View Dashboard"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="xyYO5EWGAqBwAQnq"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" BacklogActivityId="0" Derived="false" Direction="From To" Documentation_plain="" EndRelationshipFromMetaModelElement="cop25EWGAqBwAQmj" EndRelationshipToMetaModelElement="42E25EWGAqBwAQk8" FinalSpecialization="false" Id="ZypO5EWGAqBwAQn5" Leaf="false" OrderingInProfile="-1" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:15:33.990" PmLastModified="2026-11-29T20:15:56.465" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" BacklogActivityId="0" ConnectToCodeModel="1" DefaultValue_IsNull="true" Derived="false" DerivedUnion="false" Documentation_plain="" EndModelElement="cop25EWGAqBwAQmj" Id="ZypO5EWGAqBwAQn6" JavaCodeAttributeName="" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:15:33.990" PmLastModified_IsNull="true" ProvidePropertyGetterMethod="false" ProvidePropertySetterMethod="false" QualityReason_IsNull="true" QualityScore="-1" ReadOnly="false" Static="false" TypeModifier="" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier BacklogActivityId="0" Documentation_plain="" Id="ZypO5EWGAqBwAQn7" Name="" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:15:33.990" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="cop25EWGAqBwAQmj" Name="View Monthly report"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" BacklogActivityId="0" ConnectToCodeModel="1" DefaultValue_IsNull="true" Derived="false" DerivedUnion="false" Documentation_plain="" EndModelElement="42E25EWGAqBwAQk8" Id="ZypO5EWGAqBwAQn8" JavaCodeAttributeName="" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:15:33.990" PmLastModified_IsNull="true" ProvidePropertyGetterMethod="false" ProvidePropertySetterMethod="false" QualityReason_IsNull="true" QualityScore="-1" ReadOnly="false" Static="false" TypeModifier="" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier BacklogActivityId="0" Documentation_plain="" Id="ZypO5EWGAqBwAQn9" Name="" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:15:33.990" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="42E25EWGAqBwAQk8" Name="Owne &amp; Admin"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="ZypO5EWGAqBwAQn."/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" BacklogActivityId="0" Derived="false" Direction="From To" Documentation_plain="" EndRelationshipFromMetaModelElement="42E25EWGAqBwAQk8" EndRelationshipToMetaModelElement="CP_u5EWGAqBwAQoJ" FinalSpecialization="false" Id=".5x.5EWGAqBwAQrU" Leaf="false" OrderingInProfile="-1" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:28:33.503" PmLastModified="2026-11-29T20:28:53.832" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" BacklogActivityId="0" ConnectToCodeModel="1" DefaultValue_IsNull="true" Derived="false" DerivedUnion="false" Documentation_plain="" EndModelElement="42E25EWGAqBwAQk8" Id=".5x.5EWGAqBwAQrV" JavaCodeAttributeName="" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:28:33.503" PmLastModified_IsNull="true" ProvidePropertyGetterMethod="false" ProvidePropertySetterMethod="false" QualityReason_IsNull="true" QualityScore="-1" ReadOnly="false" Static="false" TypeModifier="" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier BacklogActivityId="0" Documentation_plain="" Id=".5x.5EWGAqBwAQrW" Name="" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:28:33.503" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="42E25EWGAqBwAQk8" Name="Owne &amp; Admin"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" BacklogActivityId="0" ConnectToCodeModel="1" DefaultValue_IsNull="true" Derived="false" DerivedUnion="false" Documentation_plain="" EndModelElement="CP_u5EWGAqBwAQoJ" Id=".5x.5EWGAqBwAQrX" JavaCodeAttributeName="" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:28:33.503" PmLastModified_IsNull="true" ProvidePropertyGetterMethod="false" ProvidePropertySetterMethod="false" QualityReason_IsNull="true" QualityScore="-1" ReadOnly="false" Static="false" TypeModifier="" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier BacklogActivityId="0" Documentation_plain="" Id=".5x.5EWGAqBwAQrY" Name="" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:28:33.503" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="CP_u5EWGAqBwAQoJ" Name="Check in/Check out resident"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="R5x.5EWGAqBwAQrZ"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" BacklogActivityId="0" Derived="false" Direction="From To" Documentation_plain="" EndRelationshipFromMetaModelElement="42E25EWGAqBwAQk8" EndRelationshipToMetaModelElement="fWIB5EWGAqBwAQro" FinalSpecialization="false" Id="U4HB5EWGAqBwAQtS" Leaf="false" OrderingInProfile="-1" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:34:19.594" PmLastModified="2026-11-29T20:35:34.246" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" BacklogActivityId="0" ConnectToCodeModel="1" DefaultValue_IsNull="true" Derived="false" DerivedUnion="false" Documentation_plain="" EndModelElement="42E25EWGAqBwAQk8" Id="U4HB5EWGAqBwAQtT" JavaCodeAttributeName="" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:34:19.594" PmLastModified_IsNull="true" ProvidePropertyGetterMethod="false" ProvidePropertySetterMethod="false" QualityReason_IsNull="true" QualityScore="-1" ReadOnly="false" Static="false" TypeModifier="" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier BacklogActivityId="0" Documentation_plain="" Id="U4HB5EWGAqBwAQtU" Name="" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:34:19.594" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="42E25EWGAqBwAQk8" Name="Owne &amp; Admin"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" BacklogActivityId="0" ConnectToCodeModel="1" DefaultValue_IsNull="true" Derived="false" DerivedUnion="false" Documentation_plain="" EndModelElement="fWIB5EWGAqBwAQro" Id="U4HB5EWGAqBwAQtV" JavaCodeAttributeName="" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:34:19.594" PmLastModified_IsNull="true" ProvidePropertyGetterMethod="false" ProvidePropertySetterMethod="false" QualityReason_IsNull="true" QualityScore="-1" ReadOnly="false" Static="false" TypeModifier="" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier BacklogActivityId="0" Documentation_plain="" Id="U4HB5EWGAqBwAQtW" Name="" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:34:19.594" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="fWIB5EWGAqBwAQro" Name="Record rent payment"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="y4HB5EWGAqBwAQtX"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" BacklogActivityId="0" Derived="false" Direction="From To" Documentation_plain="" EndRelationshipFromMetaModelElement="19k25EWGAqBwAQlF" EndRelationshipToMetaModelElement="6cqB5EWGAqBwAQr6" FinalSpecialization="false" Id="35nB5EWGAqBwAQta" Leaf="false" OrderingInProfile="-1" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:34:25.787" PmLastModified="2026-11-29T20:35:34.240" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" BacklogActivityId="0" ConnectToCodeModel="1" DefaultValue_IsNull="true" Derived="false" DerivedUnion="false" Documentation_plain="" EndModelElement="19k25EWGAqBwAQlF" Id="35nB5EWGAqBwAQtb" JavaCodeAttributeName="" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:34:25.787" PmLastModified_IsNull="true" ProvidePropertyGetterMethod="false" ProvidePropertySetterMethod="false" QualityReason_IsNull="true" QualityScore="-1" ReadOnly="false" Static="false" TypeModifier="" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier BacklogActivityId="0" Documentation_plain="" Id="35nB5EWGAqBwAQtc" Name="" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:34:25.787" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="19k25EWGAqBwAQlF" Name="Caretaker"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" BacklogActivityId="0" ConnectToCodeModel="1" DefaultValue_IsNull="true" Derived="false" DerivedUnion="false" Documentation_plain="" EndModelElement="6cqB5EWGAqBwAQr6" Id="35nB5EWGAqBwAQtd" JavaCodeAttributeName="" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:34:25.787" PmLastModified_IsNull="true" ProvidePropertyGetterMethod="false" ProvidePropertySetterMethod="false" QualityReason_IsNull="true" QualityScore="-1" ReadOnly="false" Static="false" TypeModifier="" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier BacklogActivityId="0" Documentation_plain="" Id="35nB5EWGAqBwAQte" Name="" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:34:25.787" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="6cqB5EWGAqBwAQr6" Name="Manage stock items"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="IFnB5EWGAqBwAQtf"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" BacklogActivityId="0" Derived="false" Direction="From To" Documentation_plain="" EndRelationshipFromMetaModelElement="19k25EWGAqBwAQlF" EndRelationshipToMetaModelElement=".cJB5EWGAqBwAQsU" FinalSpecialization="false" Id="22PB5EWGAqBwAQtk" Leaf="false" OrderingInProfile="-1" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:34:37.275" PmLastModified="2026-11-29T20:35:34.246" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" BacklogActivityId="0" ConnectToCodeModel="1" DefaultValue_IsNull="true" Derived="false" DerivedUnion="false" Documentation_plain="" EndModelElement="19k25EWGAqBwAQlF" Id="22PB5EWGAqBwAQtl" JavaCodeAttributeName="" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:34:37.275" PmLastModified_IsNull="true" ProvidePropertyGetterMethod="false" ProvidePropertySetterMethod="false" QualityReason_IsNull="true" QualityScore="-1" ReadOnly="false" Static="false" TypeModifier="" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier BacklogActivityId="0" Documentation_plain="" Id="22PB5EWGAqBwAQtm" Name="" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:34:37.275" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="19k25EWGAqBwAQlF" Name="Caretaker"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" BacklogActivityId="0" ConnectToCodeModel="1" DefaultValue_IsNull="true" Derived="false" DerivedUnion="false" Documentation_plain="" EndModelElement=".cJB5EWGAqBwAQsU" Id="22PB5EWGAqBwAQtn" JavaCodeAttributeName="" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:34:37.275" PmLastModified_IsNull="true" ProvidePropertyGetterMethod="false" ProvidePropertySetterMethod="false" QualityReason_IsNull="true" QualityScore="-1" ReadOnly="false" Static="false" TypeModifier="" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier BacklogActivityId="0" Documentation_plain="" Id="22PB5EWGAqBwAQto" Name="" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:34:37.275" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref=".cJB5EWGAqBwAQsU" Name="Record stock in&amp;out"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="e2PB5EWGAqBwAQtp"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" BacklogActivityId="0" Derived="false" Direction="From To" Documentation_plain="" EndRelationshipFromMetaModelElement="42E25EWGAqBwAQk8" EndRelationshipToMetaModelElement="wYtB5EWGAqBwAQsy" FinalSpecialization="false" Id="nBvB5EWGAqBwAQts" Leaf="false" OrderingInProfile="-1" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:34:41.721" PmLastModified="2026-11-29T20:35:34.252" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" BacklogActivityId="0" ConnectToCodeModel="1" DefaultValue_IsNull="true" Derived="false" DerivedUnion="false" Documentation_plain="" EndModelElement="42E25EWGAqBwAQk8" Id="nBvB5EWGAqBwAQtt" JavaCodeAttributeName="" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:34:41.721" PmLastModified_IsNull="true" ProvidePropertyGetterMethod="false" ProvidePropertySetterMethod="false" QualityReason_IsNull="true" QualityScore="-1" ReadOnly="false" Static="false" TypeModifier="" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier BacklogActivityId="0" Documentation_plain="" Id="nBvB5EWGAqBwAQtu" Name="" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:34:41.721" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="42E25EWGAqBwAQk8" Name="Owne &amp; Admin"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" BacklogActivityId="0" ConnectToCodeModel="1" DefaultValue_IsNull="true" Derived="false" DerivedUnion="false" Documentation_plain="" EndModelElement="wYtB5EWGAqBwAQsy" Id="nBvB5EWGAqBwAQtv" JavaCodeAttributeName="" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:34:41.721" PmLastModified_IsNull="true" ProvidePropertyGetterMethod="false" ProvidePropertySetterMethod="false" QualityReason_IsNull="true" QualityScore="-1" ReadOnly="false" Static="false" TypeModifier="" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier BacklogActivityId="0" Documentation_plain="" Id="nBvB5EWGAqBwAQtw" Name="" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:34:41.721" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="wYtB5EWGAqBwAQsy" Name="Manage resident data"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="ghvB5EWGAqBwAQtx"/>
+							</MasterView>
+						</Association>
+						<Association Abstract="false" BacklogActivityId="0" Derived="false" Direction="From To" Documentation_plain="" EndRelationshipFromMetaModelElement="ryWh5EWGAqBwAQuW" EndRelationshipToMetaModelElement="42E25EWGAqBwAQk8" FinalSpecialization="false" Id="jPhh5EWGAqBwAQuo" Leaf="false" OrderingInProfile="-1" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:37:10.961" PmLastModified="2026-11-29T20:37:36.768" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+							<FromEnd>
+								<AssociationEnd AggregationKind="None" BacklogActivityId="0" ConnectToCodeModel="1" DefaultValue_IsNull="true" Derived="false" DerivedUnion="false" Documentation_plain="" EndModelElement="ryWh5EWGAqBwAQuW" Id="jPhh5EWGAqBwAQup" JavaCodeAttributeName="" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:37:10.961" PmLastModified_IsNull="true" ProvidePropertyGetterMethod="false" ProvidePropertySetterMethod="false" QualityReason_IsNull="true" QualityScore="-1" ReadOnly="false" Static="false" TypeModifier="" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier BacklogActivityId="0" Documentation_plain="" Id="jPhh5EWGAqBwAQuq" Name="" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:37:10.961" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+									</Qualifier>
+									<Type>
+										<UseCase Idref="ryWh5EWGAqBwAQuW" Name="Manage waiting list"/>
+									</Type>
+								</AssociationEnd>
+							</FromEnd>
+							<ToEnd>
+								<AssociationEnd AggregationKind="None" BacklogActivityId="0" ConnectToCodeModel="1" DefaultValue_IsNull="true" Derived="false" DerivedUnion="false" Documentation_plain="" EndModelElement="42E25EWGAqBwAQk8" Id="jPhh5EWGAqBwAQur" JavaCodeAttributeName="" Leaf="false" Multiplicity="Unspecified" Navigable="Navigable" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:37:10.961" PmLastModified_IsNull="true" ProvidePropertyGetterMethod="false" ProvidePropertySetterMethod="false" QualityReason_IsNull="true" QualityScore="-1" ReadOnly="false" Static="false" TypeModifier="" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+									<Qualifier>
+										<Qualifier BacklogActivityId="0" Documentation_plain="" Id="jPhh5EWGAqBwAQus" Name="" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:37:10.961" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+									</Qualifier>
+									<Type>
+										<Actor Idref="42E25EWGAqBwAQk8" Name="Owne &amp; Admin"/>
+									</Type>
+								</AssociationEnd>
+							</ToEnd>
+							<MasterView>
+								<Association Idref="jPhh5EWGAqBwAQut"/>
+							</MasterView>
+						</Association>
+					</ModelChildren>
+				</ModelRelationshipContainer>
+				<ModelRelationshipContainer BacklogActivityId="0" Documentation_plain="" Id="wuxe5EWGAqBwAQpv" Name="Extend" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:24:10.691" PmLastModified="2026-11-29T20:24:10.693" QualityReason_IsNull="true" QualityScore="-1" UserIDLastNumericValue="0" UserID_IsNull="true">
+					<ModelChildren>
+						<Extend BacklogActivityId="0" Condition_IsNull="true" Documentation_plain="" From="CP_u5EWGAqBwAQoJ" Id="fI.e5EWGAqBwAQpc" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:23:52.766" PmLastModified="2026-11-29T20:24:10.693" QualityReason_IsNull="true" QualityScore="-1" To="Mlke5EWGAqBwAQoj" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+							<Stereotypes>
+								<Stereotype Idref="Ao.e5EWGAqBwAQpd" Name="Extend"/>
+							</Stereotypes>
+							<ExtensionPoint>
+								<ExtensionPoint BacklogActivityId="0" Documentation_plain="" Id="wo.e5EWGAqBwAQpf" Name="Offer the empty room" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:23:52.771" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" SequenceNumber="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+							</ExtensionPoint>
+							<MasterView>
+								<Extend Idref="oo.e5EWGAqBwAQpg"/>
+							</MasterView>
+						</Extend>
+						<Extend BacklogActivityId="0" Condition_IsNull="true" Documentation_plain="" From="CP_u5EWGAqBwAQoJ" Id="AqBe5EWGAqBwAQpj" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:23:57.888" PmLastModified="2026-11-29T20:24:10.693" QualityReason_IsNull="true" QualityScore="-1" To="LSOe5EWGAqBwAQpJ" UserIDLastNumericValue="0" UserID_IsNull="true" Visibility="Unspecified">
+							<Stereotypes>
+								<Stereotype Idref="Ao.e5EWGAqBwAQpd" Name="Extend"/>
+							</Stereotypes>
+							<ExtensionPoint>
+								<ExtensionPoint BacklogActivityId="0" Documentation_plain="" Id="gqBe5EWGAqBwAQpk" Name="Update room status" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:23:57.889" PmLastModified_IsNull="true" QualityReason_IsNull="true" QualityScore="-1" SequenceNumber="-1" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+							</ExtensionPoint>
+							<MasterView>
+								<Extend Idref="oqBe5EWGAqBwAQpl"/>
+							</MasterView>
+						</Extend>
+					</ModelChildren>
+				</ModelRelationshipContainer>
+			</ModelChildren>
+		</ModelRelationshipContainer>
+		<Stereotype Abstract="false" BacklogActivityId="0" BaseType="Extend" Documentation_plain="" IconPath_IsNull="true" Id="Ao.e5EWGAqBwAQpd" Leaf="false" Name="Extend" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:23:52.768" PmLastModified="2026-11-29T20:24:10.693" QualityReason_IsNull="true" QualityScore="-1" Root="false" UserIDLastNumericValue="0" UserID_IsNull="true"/>
+		<Actor Abstract="false" BacklogActivityId="0" BusinessModel="false" Complexity_IsNull="true" Documentation_plain="" FinalSpecialization="false" FontSize="0" Goals_IsNull="true" Id="x_6wWkWGAqBwAQhH" Leaf="false" Name="Resident" PmAuthor="Wii" PmCreateDateTime="2026-12-09T16:06:03.875" PmLastModified="2026-12-09T16:06:49.821" QualityReason_IsNull="true" QualityScore="-1" Root="false" UserID="AC03" UserIDLastNumericValue="0" Visibility="public">
+			<MasterView>
+				<Actor Idref="x_6wWkWGAqBwAQhG" Name="Resident"/>
+			</MasterView>
+		</Actor>
+	</Models>
+	<Diagrams>
+		<UseCaseDiagram AlignToGrid="false" AutoFitShapesSize="false" ConnectionPointStyle="0" ConnectorLabelOrientation="0" ConnectorLineJumps="0" ConnectorLineJumpsSize="0" ConnectorModelElementNameAlignment="4" ConnectorStyle="1" DiagramBackground="rgb(255, 255, 255)" Editable="true" FilterByViewpointLegend="true" FollowDiagramParentElement="true" GridColor="rgb(192, 192, 192)" GridHeight="10" GridVisible="false" GridWidth="10" Height="664" HideConnectorIfFromToIsHidden="0" HideEmptyTaggedValues="false" Id="cBDW5EWGAqBwAQki" ImageHeight="0" ImageScale="1.0" ImageWidth="0" InitializeDiagramForCreate="true" Maximized="false" ModelElementNameAlignment="4" Name="Use case Renatha Living" PaintConnectorThroughLabel="1" PmAuthor="Wii" PmCreateDateTime="2026-11-29T20:07:35.566" PmLastModified="2026-12-09T17:01:10.225" PointConnectorEndToCompartmentMember="true" QualityScore="-1" RequestFitSizeWithPromptUser="false" RequestValidateSnapToGrid="false" ShapePresentationOption="0" ShowActivityStateNodeCaption="524287" ShowAllocatedFrom="true" ShowAllocatedTo="true" ShowColorLegend="false" ShowConnectorLegend="false" ShowConnectorName="0" ShowConstraints="false" ShowDefaultPackage="false" ShowDiagramFrame="true" ShowExtendCondition="false" ShowInformationItemOption="2" ShowPMAuthor="false" ShowPMDifficulty="false" ShowPMDiscipline="false" ShowPMIteration="false" ShowPMPhase="false" ShowPMPriority="false" ShowPMStatus="false" ShowPMVersion="false" ShowPackageNameStyle="0" ShowRelationshipConstraintExpression="false" ShowShapeLegend="false" ShowShapeStereotypeIconName="true" ShowStereotypes="true" ShowTaggedValues="false" ShowUseCaseExtensionPoint="true" ShowUseCaseId="false" TeamworkCreateDateTime="0" TrimmedHeight="0" TrimmedWidth="0" UseCaseDisplayOption="0" Width="1534" X="0" Y="0" ZoomRatio="1.0" _actorDisplayOption="0" _globalPaletteOption="true" documentation="&lt;html&gt;&#13;&#10;  &lt;head&gt;&#13;&#10;    &lt;style type=&quot;text/css&quot;&gt;&#10;      &lt;!--&#10;        body { color: #000000; font-family: Dialog; font-size: 12px }&#10;      --&gt;&#10;    &lt;/style&gt;&#13;&#10;    &#13;&#10;  &lt;/head&gt;&#13;&#10;  &lt;body&gt;&#13;&#10;    &lt;p&gt;&#13;&#10;      &#13;&#10;    &lt;/p&gt;&#13;&#10;  &lt;/body&gt;&#13;&#10;&lt;/html&gt;&#13;&#10;">
+			<Shapes>
+				<Actor Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" CreatorDiagramType="UseCaseDiagram" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="60" Id="x_6wWkWGAqBwAQhG" MetaModelElement="x_6wWkWGAqBwAQhH" Model="x_6wWkWGAqBwAQhH" ModelElementNameAlignment="9" Name="Resident" OverrideAppearanceWithStereotypeIcon="true" ParentConnectorDTheta="0.0" ParentConnectorHeaderLength="40" ParentConnectorLineLength="10" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestFitSizeFromCenter="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" RequestSetSizeOption="0" Selectable="true" ShowAllocatedFrom="0" ShowAllocatedTo="0" ShowStereotypeIconName="0" ShowTaggedValues="0" Width="30" X="255" Y="105" ZOrder="0">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="15" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="South" Visible="true" Width="64" X="238" Y="165"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</Actor>
+				<Actor Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" CreatorDiagramType="UseCaseDiagram" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="60" Id="19k25EWGAqBwAQlE" MetaModelElement="19k25EWGAqBwAQlF" Model="19k25EWGAqBwAQlF" ModelElementNameAlignment="9" Name="Caretaker" OverrideAppearanceWithStereotypeIcon="true" ParentConnectorDTheta="0.0" ParentConnectorHeaderLength="40" ParentConnectorLineLength="10" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestFitSizeFromCenter="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" RequestSetSizeOption="0" Selectable="true" ShowAllocatedFrom="0" ShowAllocatedTo="0" ShowStereotypeIconName="0" ShowTaggedValues="0" Width="30" X="1116" Y="388" ZOrder="24">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="15" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="South" Visible="true" Width="69" X="1097" Y="448"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</Actor>
+				<Actor Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" CreatorDiagramType="UseCaseDiagram" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="60" Id="I2E25EWGAqBwAQk7" MetaModelElement="42E25EWGAqBwAQk8" Model="42E25EWGAqBwAQk8" ModelElementNameAlignment="9" Name="Owne &amp; Admin" OverrideAppearanceWithStereotypeIcon="true" ParentConnectorDTheta="0.0" ParentConnectorHeaderLength="40" ParentConnectorLineLength="10" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestFitSizeFromCenter="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" RequestSetSizeOption="0" Selectable="true" ShowAllocatedFrom="0" ShowAllocatedTo="0" ShowStereotypeIconName="0" ShowTaggedValues="0" Width="30" X="237" Y="388" ZOrder="26">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="15" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="South" Visible="true" Width="94" X="205" Y="448"/>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</Actor>
+				<System Background="rgb(122, 207, 245)" CaptionAlignment="0" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" Foreground="rgb(0, 0, 0)" Height="639" Id="nPI25EWGAqBwAQkx" MetaModelElement="3PI25EWGAqBwAQky" Model="3PI25EWGAqBwAQky" ModelElementNameAlignment="1" Name="Renatha Living System" OverrideAppearanceWithStereotypeIcon="true" ParentConnectorDTheta="0.0" ParentConnectorHeaderLength="40" ParentConnectorLineLength="10" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestFitSizeFromCenter="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" RequestSetSizeOption="0" Selectable="true" ShowAllocatedFrom="0" ShowAllocatedTo="0" ShowStereotypeIconName="0" ShowTaggedValues="0" Width="580" X="418" Y="94" ZOrder="28">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="639" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="580" X="0" Y="0"/>
+					<DiagramElementChildren>
+						<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="40" Id="ryWh5EWGAqBwAQuV" MetaModelElement="ryWh5EWGAqBwAQuW" Model="ryWh5EWGAqBwAQuW" ModelElementNameAlignment="9" Name="Manage waiting list" OverrideAppearanceWithStereotypeIcon="true" ParentConnectorDTheta="0.0" ParentConnectorHeaderLength="40" ParentConnectorLineLength="10" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestFitSizeFromCenter="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" RequestSetSizeOption="0" Selectable="true" ShowAllocatedFrom="0" ShowAllocatedTo="0" ShowExtensionPoint="true" ShowStereotypeIconName="0" ShowTaggedValues="0" Width="104" X="656" Y="638" ZOrder="2">
+							<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+							<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+								<Stroke/>
+							</Line>
+							<Caption Height="40" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="104" X="0" Y="0"/>
+							<FillColor Color="rgb(255, 255, 128)" Style="1" Transparency="0" Type="1"/>
+						</UseCase>
+						<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="40" Id="wYtB5EWGAqBwAQsx" MetaModelElement="wYtB5EWGAqBwAQsy" Model="wYtB5EWGAqBwAQsy" ModelElementNameAlignment="9" Name="Manage resident data" OverrideAppearanceWithStereotypeIcon="true" ParentConnectorDTheta="0.0" ParentConnectorHeaderLength="40" ParentConnectorLineLength="10" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestFitSizeFromCenter="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" RequestSetSizeOption="0" Selectable="true" ShowAllocatedFrom="0" ShowAllocatedTo="0" ShowExtensionPoint="true" ShowStereotypeIconName="0" ShowTaggedValues="0" Width="117" X="650" Y="584" ZOrder="4">
+							<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+							<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+								<Stroke/>
+							</Line>
+							<Caption Height="40" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="117" X="0" Y="0"/>
+							<FillColor Color="rgb(255, 255, 128)" Style="1" Transparency="0" Type="1"/>
+						</UseCase>
+						<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="40" Id=".cJB5EWGAqBwAQsT" MetaModelElement=".cJB5EWGAqBwAQsU" Model=".cJB5EWGAqBwAQsU" ModelElementNameAlignment="9" Name="Record stock in&amp;out" OverrideAppearanceWithStereotypeIcon="true" ParentConnectorDTheta="0.0" ParentConnectorHeaderLength="40" ParentConnectorLineLength="10" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestFitSizeFromCenter="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" RequestSetSizeOption="0" Selectable="true" ShowAllocatedFrom="0" ShowAllocatedTo="0" ShowExtensionPoint="true" ShowStereotypeIconName="0" ShowTaggedValues="0" Width="105" X="656" Y="524" ZOrder="6">
+							<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+							<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+								<Stroke/>
+							</Line>
+							<Caption Height="40" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="105" X="0" Y="0"/>
+							<FillColor Color="rgb(255, 255, 128)" Style="1" Transparency="0" Type="1"/>
+						</UseCase>
+						<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="40" Id="6cqB5EWGAqBwAQr5" MetaModelElement="6cqB5EWGAqBwAQr6" Model="6cqB5EWGAqBwAQr6" ModelElementNameAlignment="9" Name="Manage stock items" OverrideAppearanceWithStereotypeIcon="true" ParentConnectorDTheta="0.0" ParentConnectorHeaderLength="40" ParentConnectorLineLength="10" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestFitSizeFromCenter="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" RequestSetSizeOption="0" Selectable="true" ShowAllocatedFrom="0" ShowAllocatedTo="0" ShowExtensionPoint="true" ShowStereotypeIconName="0" ShowTaggedValues="0" Width="108" X="654" Y="461" ZOrder="8">
+							<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+							<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+								<Stroke/>
+							</Line>
+							<Caption Height="40" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="108" X="0" Y="0"/>
+							<FillColor Color="rgb(255, 255, 128)" Style="1" Transparency="0" Type="1"/>
+						</UseCase>
+						<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="40" Id="fWIB5EWGAqBwAQrn" MetaModelElement="fWIB5EWGAqBwAQro" Model="fWIB5EWGAqBwAQro" ModelElementNameAlignment="9" Name="Record rent payment" OverrideAppearanceWithStereotypeIcon="true" ParentConnectorDTheta="0.0" ParentConnectorHeaderLength="40" ParentConnectorLineLength="10" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestFitSizeFromCenter="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" RequestSetSizeOption="0" Selectable="true" ShowAllocatedFrom="0" ShowAllocatedTo="0" ShowExtensionPoint="true" ShowStereotypeIconName="0" ShowTaggedValues="0" Width="113" X="649" Y="398" ZOrder="10">
+							<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+							<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+								<Stroke/>
+							</Line>
+							<Caption Height="40" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="113" X="0" Y="0"/>
+							<FillColor Color="rgb(255, 255, 128)" Style="1" Transparency="0" Type="1"/>
+						</UseCase>
+						<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="40" Id="LSOe5EWGAqBwAQpI" MetaModelElement="LSOe5EWGAqBwAQpJ" Model="LSOe5EWGAqBwAQpJ" ModelElementNameAlignment="9" Name="Update room status" OverrideAppearanceWithStereotypeIcon="true" ParentConnectorDTheta="0.0" ParentConnectorHeaderLength="40" ParentConnectorLineLength="10" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestFitSizeFromCenter="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" RequestSetSizeOption="0" Selectable="true" ShowAllocatedFrom="0" ShowAllocatedTo="0" ShowExtensionPoint="true" ShowStereotypeIconName="0" ShowTaggedValues="0" Width="106" X="815" Y="271" ZOrder="12">
+							<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+							<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+								<Stroke/>
+							</Line>
+							<Caption Height="40" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="106" X="0" Y="0"/>
+							<FillColor Color="rgb(255, 255, 128)" Style="1" Transparency="0" Type="1"/>
+						</UseCase>
+						<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="40" Id="Mlke5EWGAqBwAQoi" MetaModelElement="Mlke5EWGAqBwAQoj" Model="Mlke5EWGAqBwAQoj" ModelElementNameAlignment="9" Name="Offer the empty room" OverrideAppearanceWithStereotypeIcon="true" ParentConnectorDTheta="0.0" ParentConnectorHeaderLength="40" ParentConnectorLineLength="10" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestFitSizeFromCenter="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" RequestSetSizeOption="0" Selectable="true" ShowAllocatedFrom="0" ShowAllocatedTo="0" ShowExtensionPoint="true" ShowStereotypeIconName="0" ShowTaggedValues="0" Width="114" X="799" Y="348" ZOrder="14">
+							<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+							<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+								<Stroke/>
+							</Line>
+							<Caption Height="40" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="114" X="0" Y="0"/>
+							<FillColor Color="rgb(255, 255, 128)" Style="1" Transparency="0" Type="1"/>
+						</UseCase>
+						<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="48" Id="CP_u5EWGAqBwAQoI" MetaModelElement="CP_u5EWGAqBwAQoJ" Model="CP_u5EWGAqBwAQoJ" ModelElementNameAlignment="9" Name="Check in/Check out resident" OverrideAppearanceWithStereotypeIcon="true" ParentConnectorDTheta="0.0" ParentConnectorHeaderLength="40" ParentConnectorLineLength="10" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestFitSizeFromCenter="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" RequestSetSizeOption="0" Selectable="true" ShowAllocatedFrom="0" ShowAllocatedTo="0" ShowExtensionPoint="false" ShowStereotypeIconName="0" ShowTaggedValues="0" Width="123" X="647" Y="302" ZOrder="16">
+							<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+							<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+								<Stroke/>
+							</Line>
+							<Caption Height="48" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="123" X="0" Y="0"/>
+							<FillColor Color="rgb(255, 255, 128)" Style="1" Transparency="0" Type="1"/>
+						</UseCase>
+						<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="40" Id="cop25EWGAqBwAQmi" MetaModelElement="cop25EWGAqBwAQmj" Model="cop25EWGAqBwAQmj" ModelElementNameAlignment="9" Name="View Monthly report" OverrideAppearanceWithStereotypeIcon="true" ParentConnectorDTheta="0.0" ParentConnectorHeaderLength="40" ParentConnectorLineLength="10" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestFitSizeFromCenter="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" RequestSetSizeOption="0" Selectable="true" ShowAllocatedFrom="0" ShowAllocatedTo="0" ShowExtensionPoint="true" ShowStereotypeIconName="0" ShowTaggedValues="0" Width="108" X="526" Y="200" ZOrder="18">
+							<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+							<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+								<Stroke/>
+							</Line>
+							<Caption Height="40" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="108" X="0" Y="0"/>
+							<FillColor Color="rgb(255, 255, 128)" Style="1" Transparency="0" Type="1"/>
+						</UseCase>
+						<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="40" Id="0wx25EWGAqBwAQmQ" MetaModelElement="0wx25EWGAqBwAQmR" Model="0wx25EWGAqBwAQmR" ModelElementNameAlignment="9" Name="View Dashboard" OverrideAppearanceWithStereotypeIcon="true" ParentConnectorDTheta="0.0" ParentConnectorHeaderLength="40" ParentConnectorLineLength="10" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestFitSizeFromCenter="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" RequestSetSizeOption="0" Selectable="true" ShowAllocatedFrom="0" ShowAllocatedTo="0" ShowExtensionPoint="true" ShowStereotypeIconName="0" ShowTaggedValues="0" Width="91" X="668" Y="231" ZOrder="20">
+							<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+							<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+								<Stroke/>
+							</Line>
+							<Caption Height="40" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="91" X="0" Y="0"/>
+							<FillColor Color="rgb(255, 255, 128)" Style="1" Transparency="0" Type="1"/>
+						</UseCase>
+						<UseCase Background="rgb(122, 207, 245)" ConnectToPoint="true" ConnectionPointType="2" CoverConnector="false" DisplayOption="3" Foreground="rgb(0, 0, 0)" Height="40" Id="3IK25EWGAqBwAQlU" MetaModelElement="goK25EWGAqBwAQlV" Model="goK25EWGAqBwAQlV" ModelElementNameAlignment="9" Name="Login" OverrideAppearanceWithStereotypeIcon="true" ParentConnectorDTheta="0.0" ParentConnectorHeaderLength="40" ParentConnectorLineLength="10" PresentationOption="4" PrimitiveShapeType="0" RequestDefaultSize="false" RequestFitSize="false" RequestFitSizeFromCenter="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" RequestSetSizeOption="0" Selectable="true" ShowAllocatedFrom="0" ShowAllocatedTo="0" ShowExtensionPoint="true" ShowStereotypeIconName="0" ShowTaggedValues="0" Width="80" X="668" Y="160" ZOrder="22">
+							<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+							<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+								<Stroke/>
+							</Line>
+							<Caption Height="40" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="Center" Visible="true" Width="80" X="0" Y="0"/>
+							<FillColor Color="rgb(255, 255, 128)" Style="1" Transparency="0" Type="1"/>
+						</UseCase>
+					</DiagramElementChildren>
+					<FillColor Color="rgb(122, 207, 245)" Style="1" Transparency="0" Type="1"/>
+				</System>
+			</Shapes>
+			<Connectors>
+				<Association AssociationEndPropertyStringsAInternalHeight="-2147483648" AssociationEndPropertyStringsAInternalWidth="-2147483648" AssociationEndPropertyStringsBInternalHeight="-2147483648" AssociationEndPropertyStringsBInternalWidth="-2147483648" Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="I2E25EWGAqBwAQk7" FromConnectType="0" FromMultiplicityInternalHeight="-2147483648" FromMultiplicityInternalWidth="-2147483648" FromPinType="2" FromRoleInternalHeight="-2147483648" FromRoleInternalWidth="-2147483648" FromShapeXDiff="0" FromShapeYDiff="0" HasAssociationEndPropertyStringsAShape="false" HasAssociationEndPropertyStringsBShape="false" HasMultiplicityAShape="false" HasMultiplicityBShape="false" HasRoleAShape="false" HasRoleBShape="false" Height="309" Id="la625EWGAqBwAQlz" MetaModelElement="Ca625EWGAqBwAQls" Model="Ca625EWGAqBwAQls" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" RequestRebuildFromEnd="false" RequestRebuildToEnd="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" Selectable="true" ShowAssociationEndPropertyStrings="false" ShowConnectorName="2" ShowDirection="false" ShowFromMultiplicity="true" ShowFromRoleName="true" ShowFromRoleVisibility="true" ShowMultiplicityConstraints="false" ShowNavigationArrows="0" ShowOrderedMultiplicityConstraint="true" ShowStereotypes="true" ShowToMultiplicity="true" ShowToRoleName="true" ShowToRoleVisibility="true" ShowUniqueMultiplicityConstraint="true" SuppressImplied1MultiplicityForAssociationEnd="0" To="3IK25EWGAqBwAQlU" ToConnectType="0" ToMultiplicityInternalHeight="-2147483648" ToMultiplicityInternalWidth="-2147483648" ToPinType="1" ToRoleInternalHeight="-2147483648" ToRoleInternalWidth="-2147483648" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="502" X="217" Y="136" ZOrder="32">
+					<FromPinRatio X="1.0" Y="0.11666666716337204"/>
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="373" Y="191"/>
+					<Points>
+						<Point X="267.0" Y="395.0"/>
+						<Point X="308.0" Y="186.0"/>
+						<Point X="669.0" Y="186.0"/>
+					</Points>
+				</Association>
+				<Association AssociationEndPropertyStringsAInternalHeight="-2147483648" AssociationEndPropertyStringsAInternalWidth="-2147483648" AssociationEndPropertyStringsBInternalHeight="-2147483648" AssociationEndPropertyStringsBInternalWidth="-2147483648" Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="3IK25EWGAqBwAQlU" FromConnectType="0" FromMultiplicityInternalHeight="-2147483648" FromMultiplicityInternalWidth="-2147483648" FromPinType="2" FromRoleInternalHeight="-2147483648" FromRoleInternalWidth="-2147483648" FromShapeXDiff="0" FromShapeYDiff="0" HasAssociationEndPropertyStringsAShape="false" HasAssociationEndPropertyStringsBShape="false" HasMultiplicityAShape="false" HasMultiplicityBShape="false" HasRoleAShape="false" HasRoleBShape="false" Height="315" Id="rEm25EWGAqBwAQl7" MetaModelElement="FEm25EWGAqBwAQl2" Model="FEm25EWGAqBwAQl2" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" RequestRebuildFromEnd="false" RequestRebuildToEnd="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" Selectable="true" ShowAssociationEndPropertyStrings="false" ShowConnectorName="2" ShowDirection="false" ShowFromMultiplicity="true" ShowFromRoleName="true" ShowFromRoleVisibility="true" ShowMultiplicityConstraints="false" ShowNavigationArrows="0" ShowOrderedMultiplicityConstraint="true" ShowStereotypes="true" ShowToMultiplicity="true" ShowToRoleName="true" ShowToRoleVisibility="true" ShowUniqueMultiplicityConstraint="true" SuppressImplied1MultiplicityForAssociationEnd="0" To="19k25EWGAqBwAQlE" ToConnectType="0" ToMultiplicityInternalHeight="-2147483648" ToMultiplicityInternalWidth="-2147483648" ToPinType="2" ToRoleInternalHeight="-2147483648" ToRoleInternalWidth="-2147483648" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="468" X="698" Y="130" ZOrder="34">
+					<FromPinRatio X="1.0" Y="0.5"/>
+					<ToPinRatio X="0.0" Y="0.11666666716337204"/>
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="1010" Y="177"/>
+					<Points>
+						<Point X="748.0" Y="180.0"/>
+						<Point X="1071.0" Y="180.0"/>
+						<Point X="1116.0" Y="395.0"/>
+					</Points>
+				</Association>
+				<Association AssociationEndPropertyStringsAInternalHeight="-2147483648" AssociationEndPropertyStringsAInternalWidth="-2147483648" AssociationEndPropertyStringsBInternalHeight="-2147483648" AssociationEndPropertyStringsBInternalWidth="-2147483648" Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="0wx25EWGAqBwAQmQ" FromConnectType="0" FromMultiplicityInternalHeight="-2147483648" FromMultiplicityInternalWidth="-2147483648" FromPinType="1" FromRoleInternalHeight="-2147483648" FromRoleInternalWidth="-2147483648" FromShapeXDiff="0" FromShapeYDiff="0" HasAssociationEndPropertyStringsAShape="false" HasAssociationEndPropertyStringsBShape="false" HasMultiplicityAShape="false" HasMultiplicityBShape="false" HasRoleAShape="false" HasRoleBShape="false" Height="251" Id="G5n25EWGAqBwAQnU" MetaModelElement="E5n25EWGAqBwAQnP" Model="E5n25EWGAqBwAQnP" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" RequestRebuildFromEnd="false" RequestRebuildToEnd="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" Selectable="true" ShowAssociationEndPropertyStrings="false" ShowConnectorName="2" ShowDirection="false" ShowFromMultiplicity="true" ShowFromRoleName="true" ShowFromRoleVisibility="true" ShowMultiplicityConstraints="false" ShowNavigationArrows="0" ShowOrderedMultiplicityConstraint="true" ShowStereotypes="true" ShowToMultiplicity="true" ShowToRoleName="true" ShowToRoleVisibility="true" ShowUniqueMultiplicityConstraint="true" SuppressImplied1MultiplicityForAssociationEnd="0" To="I2E25EWGAqBwAQk7" ToConnectType="0" ToMultiplicityInternalHeight="-2147483648" ToMultiplicityInternalWidth="-2147483648" ToPinType="1" ToRoleInternalHeight="-2147483648" ToRoleInternalWidth="-2147483648" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="501" X="217" Y="201" ZOrder="36">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="426" Y="249"/>
+					<Points>
+						<Point X="668.0" Y="251.0"/>
+						<Point X="308.0" Y="251.0"/>
+						<Point X="267.0" Y="402.0"/>
+					</Points>
+				</Association>
+				<Association AssociationEndPropertyStringsAInternalHeight="-2147483648" AssociationEndPropertyStringsAInternalWidth="-2147483648" AssociationEndPropertyStringsBInternalHeight="-2147483648" AssociationEndPropertyStringsBInternalWidth="-2147483648" Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="19k25EWGAqBwAQlE" FromConnectType="0" FromMultiplicityInternalHeight="-2147483648" FromMultiplicityInternalWidth="-2147483648" FromPinType="1" FromRoleInternalHeight="-2147483648" FromRoleInternalWidth="-2147483648" FromShapeXDiff="0" FromShapeYDiff="0" HasAssociationEndPropertyStringsAShape="false" HasAssociationEndPropertyStringsBShape="false" HasMultiplicityAShape="false" HasMultiplicityBShape="false" HasRoleAShape="false" HasRoleBShape="false" Height="251" Id="xyYO5EWGAqBwAQnq" MetaModelElement="6yYO5EWGAqBwAQnl" Model="6yYO5EWGAqBwAQnl" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" RequestRebuildFromEnd="false" RequestRebuildToEnd="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" Selectable="true" ShowAssociationEndPropertyStrings="false" ShowConnectorName="2" ShowDirection="false" ShowFromMultiplicity="true" ShowFromRoleName="true" ShowFromRoleVisibility="true" ShowMultiplicityConstraints="false" ShowNavigationArrows="0" ShowOrderedMultiplicityConstraint="true" ShowStereotypes="true" ShowToMultiplicity="true" ShowToRoleName="true" ShowToRoleVisibility="true" ShowUniqueMultiplicityConstraint="true" SuppressImplied1MultiplicityForAssociationEnd="0" To="0wx25EWGAqBwAQmQ" ToConnectType="0" ToMultiplicityInternalHeight="-2147483648" ToMultiplicityInternalWidth="-2147483648" ToPinType="1" ToRoleInternalHeight="-2147483648" ToRoleInternalWidth="-2147483648" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="457" X="709" Y="201" ZOrder="38">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="1003" Y="254"/>
+					<Points>
+						<Point X="1116.0" Y="402.0"/>
+						<Point X="1071.0" Y="251.0"/>
+						<Point X="759.0" Y="251.0"/>
+					</Points>
+				</Association>
+				<Association AssociationEndPropertyStringsAInternalHeight="-2147483648" AssociationEndPropertyStringsAInternalWidth="-2147483648" AssociationEndPropertyStringsBInternalHeight="-2147483648" AssociationEndPropertyStringsBInternalWidth="-2147483648" Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="cop25EWGAqBwAQmi" FromConnectType="0" FromMultiplicityInternalHeight="-2147483648" FromMultiplicityInternalWidth="-2147483648" FromPinType="1" FromRoleInternalHeight="-2147483648" FromRoleInternalWidth="-2147483648" FromShapeXDiff="0" FromShapeYDiff="0" HasAssociationEndPropertyStringsAShape="false" HasAssociationEndPropertyStringsBShape="false" HasMultiplicityAShape="false" HasMultiplicityBShape="false" HasRoleAShape="false" HasRoleBShape="false" Height="275" Id="ZypO5EWGAqBwAQn." MetaModelElement="ZypO5EWGAqBwAQn5" Model="ZypO5EWGAqBwAQn5" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" RequestRebuildFromEnd="false" RequestRebuildToEnd="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" Selectable="true" ShowAssociationEndPropertyStrings="false" ShowConnectorName="2" ShowDirection="false" ShowFromMultiplicity="true" ShowFromRoleName="true" ShowFromRoleVisibility="true" ShowMultiplicityConstraints="false" ShowNavigationArrows="0" ShowOrderedMultiplicityConstraint="true" ShowStereotypes="true" ShowToMultiplicity="true" ShowToRoleName="true" ShowToRoleVisibility="true" ShowUniqueMultiplicityConstraint="true" SuppressImplied1MultiplicityForAssociationEnd="0" To="I2E25EWGAqBwAQk7" ToConnectType="0" ToMultiplicityInternalHeight="-2147483648" ToMultiplicityInternalWidth="-2147483648" ToPinType="1" ToRoleInternalHeight="-2147483648" ToRoleInternalWidth="-2147483648" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="359" X="217" Y="170" ZOrder="40">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="336" Y="215"/>
+					<Points>
+						<Point X="526.0" Y="220.0"/>
+						<Point X="308.0" Y="220.0"/>
+						<Point X="267.0" Y="395.0"/>
+					</Points>
+				</Association>
+				<Extend Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" Foreground="rgb(0, 0, 0)" From="CP_u5EWGAqBwAQoI" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="125" Id="oo.e5EWGAqBwAQpg" MetaModelElement="fI.e5EWGAqBwAQpc" Model="fI.e5EWGAqBwAQpc" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" RequestRebuildFromEnd="false" RequestRebuildToEnd="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" Selectable="true" ShowCondition="0" ShowConnectorName="2" To="Mlke5EWGAqBwAQoi" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="194" X="658" Y="300" ZOrder="42">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="15" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="80" X="697" Y="368"/>
+					<Points>
+						<Point X="708.0" Y="350.0"/>
+						<Point X="708.0" Y="375.0"/>
+						<Point X="802.0" Y="375.0"/>
+					</Points>
+				</Extend>
+				<Extend Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" Foreground="rgb(0, 0, 0)" From="CP_u5EWGAqBwAQoI" FromConnectType="0" FromPinType="1" FromShapeXDiff="0" FromShapeYDiff="0" Height="130" Id="oqBe5EWGAqBwAQpl" MetaModelElement="AqBe5EWGAqBwAQpj" Model="AqBe5EWGAqBwAQpj" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" RequestRebuildFromEnd="false" RequestRebuildToEnd="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" Selectable="true" ShowCondition="0" ShowConnectorName="2" To="LSOe5EWGAqBwAQpI" ToConnectType="0" ToPinType="1" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="159" X="720" Y="255" ZOrder="44">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="15" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="80" X="770" Y="309"/>
+					<Points>
+						<Point X="770.0" Y="335.0"/>
+						<Point X="829.0" Y="305.0"/>
+					</Points>
+				</Extend>
+				<Association AssociationEndPropertyStringsAInternalHeight="-2147483648" AssociationEndPropertyStringsAInternalWidth="-2147483648" AssociationEndPropertyStringsBInternalHeight="-2147483648" AssociationEndPropertyStringsBInternalWidth="-2147483648" Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="I2E25EWGAqBwAQk7" FromConnectType="0" FromMultiplicityInternalHeight="-2147483648" FromMultiplicityInternalWidth="-2147483648" FromPinType="1" FromRoleInternalHeight="-2147483648" FromRoleInternalWidth="-2147483648" FromShapeXDiff="0" FromShapeYDiff="0" HasAssociationEndPropertyStringsAShape="false" HasAssociationEndPropertyStringsBShape="false" HasMultiplicityAShape="false" HasMultiplicityBShape="false" HasRoleAShape="false" HasRoleBShape="false" Height="176" Id="R5x.5EWGAqBwAQrZ" MetaModelElement=".5x.5EWGAqBwAQrU" Model=".5x.5EWGAqBwAQrU" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" RequestRebuildFromEnd="false" RequestRebuildToEnd="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" Selectable="true" ShowAssociationEndPropertyStrings="false" ShowConnectorName="2" ShowDirection="false" ShowFromMultiplicity="true" ShowFromRoleName="true" ShowFromRoleVisibility="true" ShowMultiplicityConstraints="false" ShowNavigationArrows="0" ShowOrderedMultiplicityConstraint="true" ShowStereotypes="true" ShowToMultiplicity="true" ShowToRoleName="true" ShowToRoleVisibility="true" ShowUniqueMultiplicityConstraint="true" SuppressImplied1MultiplicityForAssociationEnd="0" To="CP_u5EWGAqBwAQoI" ToConnectType="0" ToMultiplicityInternalHeight="-2147483648" ToMultiplicityInternalWidth="-2147483648" ToPinType="1" ToRoleInternalHeight="-2147483648" ToRoleInternalWidth="-2147483648" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="480" X="217" Y="276" ZOrder="46">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="424" Y="327"/>
+					<Points>
+						<Point X="267.0" Y="402.0"/>
+						<Point X="308.0" Y="326.0"/>
+						<Point X="647.0" Y="326.0"/>
+					</Points>
+				</Association>
+				<Association AssociationEndPropertyStringsAInternalHeight="-2147483648" AssociationEndPropertyStringsAInternalWidth="-2147483648" AssociationEndPropertyStringsBInternalHeight="-2147483648" AssociationEndPropertyStringsBInternalWidth="-2147483648" Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="I2E25EWGAqBwAQk7" FromConnectType="0" FromMultiplicityInternalHeight="-2147483648" FromMultiplicityInternalWidth="-2147483648" FromPinType="2" FromRoleInternalHeight="-2147483648" FromRoleInternalWidth="-2147483648" FromShapeXDiff="0" FromShapeYDiff="0" HasAssociationEndPropertyStringsAShape="false" HasAssociationEndPropertyStringsBShape="false" HasMultiplicityAShape="false" HasMultiplicityBShape="false" HasRoleAShape="false" HasRoleBShape="false" Height="110" Id="y4HB5EWGAqBwAQtX" MetaModelElement="U4HB5EWGAqBwAQtS" Model="U4HB5EWGAqBwAQtS" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" RequestRebuildFromEnd="false" RequestRebuildToEnd="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" Selectable="true" ShowAssociationEndPropertyStrings="false" ShowConnectorName="2" ShowDirection="false" ShowFromMultiplicity="true" ShowFromRoleName="true" ShowFromRoleVisibility="true" ShowMultiplicityConstraints="false" ShowNavigationArrows="0" ShowOrderedMultiplicityConstraint="true" ShowStereotypes="true" ShowToMultiplicity="true" ShowToRoleName="true" ShowToRoleVisibility="true" ShowUniqueMultiplicityConstraint="true" SuppressImplied1MultiplicityForAssociationEnd="0" To="fWIB5EWGAqBwAQrn" ToConnectType="0" ToMultiplicityInternalHeight="-2147483648" ToMultiplicityInternalWidth="-2147483648" ToPinType="1" ToRoleInternalHeight="-2147483648" ToRoleInternalWidth="-2147483648" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="482" X="217" Y="358" ZOrder="48">
+					<FromPinRatio X="1.0" Y="0.3333333432674408"/>
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="447" Y="417"/>
+					<Points>
+						<Point X="267.0" Y="408.0"/>
+						<Point X="308.0" Y="418.0"/>
+						<Point X="649.0" Y="418.0"/>
+					</Points>
+				</Association>
+				<Association AssociationEndPropertyStringsAInternalHeight="-2147483648" AssociationEndPropertyStringsAInternalWidth="-2147483648" AssociationEndPropertyStringsBInternalHeight="-2147483648" AssociationEndPropertyStringsBInternalWidth="-2147483648" Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="19k25EWGAqBwAQlE" FromConnectType="0" FromMultiplicityInternalHeight="-2147483648" FromMultiplicityInternalWidth="-2147483648" FromPinType="1" FromRoleInternalHeight="-2147483648" FromRoleInternalWidth="-2147483648" FromShapeXDiff="0" FromShapeYDiff="0" HasAssociationEndPropertyStringsAShape="false" HasAssociationEndPropertyStringsBShape="false" HasMultiplicityAShape="false" HasMultiplicityBShape="false" HasRoleAShape="false" HasRoleBShape="false" Height="170" Id="IFnB5EWGAqBwAQtf" MetaModelElement="35nB5EWGAqBwAQta" Model="35nB5EWGAqBwAQta" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" RequestRebuildFromEnd="false" RequestRebuildToEnd="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" Selectable="true" ShowAssociationEndPropertyStrings="false" ShowConnectorName="2" ShowDirection="false" ShowFromMultiplicity="true" ShowFromRoleName="true" ShowFromRoleVisibility="true" ShowMultiplicityConstraints="false" ShowNavigationArrows="0" ShowOrderedMultiplicityConstraint="true" ShowStereotypes="true" ShowToMultiplicity="true" ShowToRoleName="true" ShowToRoleVisibility="true" ShowUniqueMultiplicityConstraint="true" SuppressImplied1MultiplicityForAssociationEnd="0" To="6cqB5EWGAqBwAQr5" ToConnectType="0" ToMultiplicityInternalHeight="-2147483648" ToMultiplicityInternalWidth="-2147483648" ToPinType="1" ToRoleInternalHeight="-2147483648" ToRoleInternalWidth="-2147483648" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="454" X="712" Y="361" ZOrder="50">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="948" Y="480"/>
+					<Points>
+						<Point X="1116.0" Y="411.0"/>
+						<Point X="1071.0" Y="481.0"/>
+						<Point X="762.0" Y="481.0"/>
+					</Points>
+				</Association>
+				<Association AssociationEndPropertyStringsAInternalHeight="-2147483648" AssociationEndPropertyStringsAInternalWidth="-2147483648" AssociationEndPropertyStringsBInternalHeight="-2147483648" AssociationEndPropertyStringsBInternalWidth="-2147483648" Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="19k25EWGAqBwAQlE" FromConnectType="0" FromMultiplicityInternalHeight="-2147483648" FromMultiplicityInternalWidth="-2147483648" FromPinType="1" FromRoleInternalHeight="-2147483648" FromRoleInternalWidth="-2147483648" FromShapeXDiff="0" FromShapeYDiff="0" HasAssociationEndPropertyStringsAShape="false" HasAssociationEndPropertyStringsBShape="false" HasMultiplicityAShape="false" HasMultiplicityBShape="false" HasRoleAShape="false" HasRoleBShape="false" Height="225" Id="e2PB5EWGAqBwAQtp" MetaModelElement="22PB5EWGAqBwAQtk" Model="22PB5EWGAqBwAQtk" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" RequestRebuildFromEnd="false" RequestRebuildToEnd="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" Selectable="true" ShowAssociationEndPropertyStrings="false" ShowConnectorName="2" ShowDirection="false" ShowFromMultiplicity="true" ShowFromRoleName="true" ShowFromRoleVisibility="true" ShowMultiplicityConstraints="false" ShowNavigationArrows="0" ShowOrderedMultiplicityConstraint="true" ShowStereotypes="true" ShowToMultiplicity="true" ShowToRoleName="true" ShowToRoleVisibility="true" ShowUniqueMultiplicityConstraint="true" SuppressImplied1MultiplicityForAssociationEnd="0" To=".cJB5EWGAqBwAQsT" ToConnectType="0" ToMultiplicityInternalHeight="-2147483648" ToMultiplicityInternalWidth="-2147483648" ToPinType="1" ToRoleInternalHeight="-2147483648" ToRoleInternalWidth="-2147483648" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="455" X="711" Y="368" ZOrder="52">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="991" Y="542"/>
+					<Points>
+						<Point X="1116.0" Y="418.0"/>
+						<Point X="1071.0" Y="543.0"/>
+						<Point X="761.0" Y="543.0"/>
+					</Points>
+				</Association>
+				<Association AssociationEndPropertyStringsAInternalHeight="-2147483648" AssociationEndPropertyStringsAInternalWidth="-2147483648" AssociationEndPropertyStringsBInternalHeight="-2147483648" AssociationEndPropertyStringsBInternalWidth="-2147483648" Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="I2E25EWGAqBwAQk7" FromConnectType="0" FromMultiplicityInternalHeight="-2147483648" FromMultiplicityInternalWidth="-2147483648" FromPinType="1" FromRoleInternalHeight="-2147483648" FromRoleInternalWidth="-2147483648" FromShapeXDiff="0" FromShapeYDiff="0" HasAssociationEndPropertyStringsAShape="false" HasAssociationEndPropertyStringsBShape="false" HasMultiplicityAShape="false" HasMultiplicityBShape="false" HasRoleAShape="false" HasRoleBShape="false" Height="286" Id="ghvB5EWGAqBwAQtx" MetaModelElement="nBvB5EWGAqBwAQts" Model="nBvB5EWGAqBwAQts" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" RequestRebuildFromEnd="false" RequestRebuildToEnd="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" Selectable="true" ShowAssociationEndPropertyStrings="false" ShowConnectorName="2" ShowDirection="false" ShowFromMultiplicity="true" ShowFromRoleName="true" ShowFromRoleVisibility="true" ShowMultiplicityConstraints="false" ShowNavigationArrows="0" ShowOrderedMultiplicityConstraint="true" ShowStereotypes="true" ShowToMultiplicity="true" ShowToRoleName="true" ShowToRoleVisibility="true" ShowUniqueMultiplicityConstraint="true" SuppressImplied1MultiplicityForAssociationEnd="0" To="wYtB5EWGAqBwAQsx" ToConnectType="0" ToMultiplicityInternalHeight="-2147483648" ToMultiplicityInternalWidth="-2147483648" ToPinType="1" ToRoleInternalHeight="-2147483648" ToRoleInternalWidth="-2147483648" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="483" X="217" Y="368" ZOrder="54">
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="375" Y="601"/>
+					<Points>
+						<Point X="267.0" Y="418.0"/>
+						<Point X="308.0" Y="604.0"/>
+						<Point X="650.0" Y="604.0"/>
+					</Points>
+				</Association>
+				<Association AssociationEndPropertyStringsAInternalHeight="-2147483648" AssociationEndPropertyStringsAInternalWidth="-2147483648" AssociationEndPropertyStringsBInternalHeight="-2147483648" AssociationEndPropertyStringsBInternalWidth="-2147483648" Background="rgb(122, 207, 245)" ConnectorLabelOrientation="4" ConnectorLineJumps="4" ConnectorStyle="Follow Diagram" CreatorDiagramType="UseCaseDiagram" Foreground="rgb(0, 0, 0)" From="ryWh5EWGAqBwAQuV" FromConnectType="0" FromMultiplicityInternalHeight="-2147483648" FromMultiplicityInternalWidth="-2147483648" FromPinType="1" FromRoleInternalHeight="-2147483648" FromRoleInternalWidth="-2147483648" FromShapeXDiff="0" FromShapeYDiff="0" HasAssociationEndPropertyStringsAShape="false" HasAssociationEndPropertyStringsBShape="false" HasMultiplicityAShape="false" HasMultiplicityBShape="false" HasRoleAShape="false" HasRoleBShape="false" Height="329" Id="jPhh5EWGAqBwAQut" MetaModelElement="jPhh5EWGAqBwAQuo" Model="jPhh5EWGAqBwAQuo" ModelElementNameAlignment="9" PaintThroughLabel="2" RequestRebuild="false" RequestRebuildFromEnd="false" RequestRebuildToEnd="false" RequestResetCaption="false" RequestResetCaptionFitWidth="false" RequestResetCaptionSize="false" Selectable="true" ShowAssociationEndPropertyStrings="false" ShowConnectorName="2" ShowDirection="false" ShowFromMultiplicity="true" ShowFromRoleName="true" ShowFromRoleVisibility="true" ShowMultiplicityConstraints="false" ShowNavigationArrows="0" ShowOrderedMultiplicityConstraint="true" ShowStereotypes="true" ShowToMultiplicity="true" ShowToRoleName="true" ShowToRoleVisibility="true" ShowUniqueMultiplicityConstraint="true" SuppressImplied1MultiplicityForAssociationEnd="0" To="I2E25EWGAqBwAQk7" ToConnectType="0" ToMultiplicityInternalHeight="-2147483648" ToMultiplicityInternalWidth="-2147483648" ToPinType="2" ToRoleInternalHeight="-2147483648" ToRoleInternalWidth="-2147483648" ToShapeXDiff="0" ToShapeYDiff="0" UseFromShapeCenter="true" UseToShapeCenter="true" Width="489" X="217" Y="379" ZOrder="56">
+					<ToPinRatio X="1.0" Y="0.6833333373069763"/>
+					<ElementFont Color="rgb(0, 0, 0)" Name="Dialog" Size="11" Style="0"/>
+					<Line Cap="0" Color="rgb(0, 0, 0)" Transparency="0" Weight="1.0">
+						<Stroke/>
+					</Line>
+					<Caption Height="0" InternalHeight="-2147483648" InternalWidth="-2147483648" Side="None" Visible="true" Width="20" X="374" Y="662"/>
+					<Points>
+						<Point X="656.0" Y="658.0"/>
+						<Point X="308.0" Y="658.0"/>
+						<Point X="267.0" Y="429.0"/>
+					</Points>
+				</Association>
+			</Connectors>
+		</UseCaseDiagram>
+	</Diagrams>
+</Project>

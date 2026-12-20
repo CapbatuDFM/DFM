@@ -8,12 +8,11 @@ use App\Http\Controllers\Auth\PasswordResetLinkController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
-    // Manager & penjaga
+    // Semua peran (manager, penjaga, penyewa)
     Route::get('login', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
 
-    // Portal penyewa (mobile)
-    Route::get('penyewa/masuk', [AuthenticatedSessionController::class, 'createPenyewa'])->name('penyewa.login');
+    // Lupa sandi penyewa (minta reset ke penjaga)
     Route::get('penyewa/lupa-sandi', LupaSandiController::class)->name('penyewa.lupa-sandi');
 
     // Lupa sandi manager (reset lewat email)

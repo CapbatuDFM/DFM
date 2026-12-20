@@ -1,4 +1,4 @@
-<x-layouts.penyewa judul="Lupa kata sandi" :kembali="route('penyewa.login')" :navigasi="false">
+<x-layouts.penyewa judul="Lupa kata sandi" :kembali="route('login')" :navigasi="false">
     <div class="kartu !p-[18px]">
         <h2 class="m-0 text-lg font-bold">Atur ulang lewat pengelola</h2>
         <p class="m-0 text-sm leading-relaxed text-slate">Akun penyewa dibuat oleh pengelola kos, jadi pengaturan ulang sandi juga dilakukan oleh penjaga atau manager.</p>
@@ -29,6 +29,6 @@
         @else
             <div class="banner banner-kuning">Nomor WhatsApp penjaga belum diatur. Silakan temui penjaga langsung di kos.</div>
         @endif
-        <a href="{{ route('penyewa.login') }}" class="btn btn-garis-primer btn-blok">Kembali ke halaman masuk</a>
+        <a href="{{ route('login') }}" class="btn btn-garis-primer btn-blok">Kembali ke halaman masuk</a>
     </div>
 </x-layouts.penyewa>

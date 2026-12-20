@@ -133,7 +133,7 @@
                 </div>
             </section>
         @elseif ($s === StatusCalon::JadiPenghuni)
-            <section class="banner banner-hijau">Selamat datang di Renatha Living. Masuk ke <a href="{{ route('penyewa.login') }}" class="font-bold">portal penyewa</a> dengan No. HP Anda.</section>
+            <section class="banner banner-hijau">Selamat datang di Renatha Living. Masuk ke <a href="{{ route('login') }}" class="font-bold">portal penyewa</a> dengan No. HP Anda.</section>
         @endif
 
         <form method="POST" action="{{ route('cek-status.keluar') }}" class="text-center">

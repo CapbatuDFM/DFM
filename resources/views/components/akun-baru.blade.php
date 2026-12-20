@@ -3,7 +3,7 @@
 @if ($info = session('akunBaru'))
     @php
         $login = $info['login'] ?? format_hp($user->no_hp);
-        $portal = $user->isPenyewa() ? route('penyewa.login') : route('login');
+        $portal = route('login');
         $pesan = "Halo {$user->nama}, berikut akun Renatha Living Anda.\nLogin: {$login}\nSandi sementara: {$info['sandi']}\nMasuk di: {$portal}\nSaat pertama masuk, Anda akan diminta membuat sandi baru.";
     @endphp
     <section class="rounded-[20px] border border-[#EBCDBF] bg-[#FDF8F5] p-5 flex flex-col gap-3" x-data="{ salin: false }">
