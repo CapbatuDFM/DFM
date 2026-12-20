@@ -23,6 +23,10 @@
     <div class="flex-[1_1_480px] flex items-center justify-center px-6 py-12">
         <form method="POST" action="{{ route('login.store') }}" class="w-full max-w-[400px] bg-surface rounded-[28px] p-9 flex flex-col gap-5">
             @csrf
+            <a href="{{ route('beranda') }}" class="inline-flex items-center gap-1.5 self-start text-[13px] font-bold text-muted no-underline hover:text-terracotta">
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                Kembali ke beranda
+            </a>
             <x-logo varian="full" alt="Renatha Living" class="h-[72px] w-auto self-start" />
             <div>
                 <h2 class="m-0 mb-1.5 text-2xl font-bold">Masuk</h2>

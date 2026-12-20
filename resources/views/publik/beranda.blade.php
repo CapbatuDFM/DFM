@@ -26,13 +26,9 @@
 
     <section class="bg-surface rounded-3xl p-6 flex flex-wrap gap-7 items-stretch">
         <div class="flex-[1_1_380px] flex flex-col justify-center gap-[22px] px-2 py-4">
-            <span class="anim-masuk self-start inline-flex items-center gap-2.5 bg-white rounded-full py-2 pl-2 pr-4 text-[13px] shadow-[0_1px_3px_rgba(0,0,0,.06)]" style="--tunda: 100ms">
-                @if ($tersedia > 0)
-                    <span class="w-7 h-7 rounded-full bg-success-soft flex items-center justify-center"><span class="titik-denyut text-success w-2.5 h-2.5 rounded-full bg-success"></span></span>
-                @else
-                    <span class="w-7 h-7 rounded-full bg-danger-soft flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-danger"></span></span>
-                @endif
-                <span class="flex flex-col"><b>{{ $tersedia > 0 ? $tersedia.' kamar tersedia' : 'Semua kamar terisi' }}</b><span class="text-muted text-xs">diperbarui hari ini</span></span>
+            <span class="anim-masuk self-start inline-flex items-center gap-2 bg-white rounded-full py-1.5 px-3.5 text-[13px]" style="--tunda: 100ms">
+                <b>{{ $tersedia > 0 ? $tersedia.' kamar tersedia' : 'Semua kamar terisi' }}</b>
+                <span class="text-muted">· diperbarui hari ini</span>
             </span>
             <h1 class="anim-masuk m-0 text-[58px] leading-[1.05] font-semibold tracking-[-1.5px]" style="--tunda: 180ms">Temukan kamar kos yang pas.</h1>
             <p class="anim-masuk m-0 text-[15px] leading-[1.7] text-muted max-w-[420px]" style="--tunda: 260ms">Cek kamar kosong, harga, dan fasilitas Renatha Living langsung dari sini. Tidak perlu chat dulu, cukup pilih jadwal survei.</p>
