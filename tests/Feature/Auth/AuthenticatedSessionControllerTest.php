@@ -10,10 +10,9 @@ class AuthenticatedSessionControllerTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_login_pages_render(): void
+    public function test_login_page_renders(): void
     {
-        $this->get(route('login'))->assertOk()->assertSee('Masuk sebagai');
-        $this->get(route('penyewa.login'))->assertOk()->assertSee('Portal Penyewa');
+        $this->get(route('login'))->assertOk()->assertSee('Masuk dengan akun Anda');
     }
 
     public function test_manager_logs_in_with_email_and_lands_on_admin_dashboard(): void
@@ -66,11 +65,11 @@ class AuthenticatedSessionControllerTest extends TestCase
             ->assertRedirect(route('sandi.ganti'));
     }
 
-    public function test_logout_returns_penyewa_to_portal_login(): void
+    public function test_logout_returns_penyewa_to_login(): void
     {
         $this->actingAs(User::factory()->penyewa()->create())
             ->post(route('logout'))
-            ->assertRedirect(route('penyewa.login'));
+            ->assertRedirect(route('login'));
 
         $this->assertGuest();
     }
