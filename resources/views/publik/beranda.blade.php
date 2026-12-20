@@ -1,5 +1,4 @@
 @php
-    $jamSurvei = config('renatha.jam_survei');
     $noWa = config('renatha.no_wa');
     $foto = 'w-full rounded-[18px] bg-[#E8E9EA] flex items-center justify-center text-[13px] text-muted';
 @endphp
@@ -198,15 +197,15 @@
     </section>
 
     <footer data-muncul class="mt-14 bg-charcoal text-[#C9CDD1] rounded-[20px] p-7 flex flex-wrap justify-between gap-4 text-sm leading-[1.6]">
-        <div><x-logo varian="putih" alt="Renatha Living" class="h-[72px] w-auto block mb-2.5" />{{ config('renatha.alamat') }}</div>
+        <div><x-logo varian="putih" alt="Renatha Living" class="h-[72px] w-auto block mb-2.5" /><span class="block max-w-[400px]">{{ config('renatha.alamat') }}</span></div>
         <div>
-            WhatsApp penjaga:
+            WhatsApp Renatha Living:
             @if ($noWa)
-                <a href="{{ wa_link($noWa, 'Halo, saya ingin bertanya tentang kamar di Renatha Living.') }}" class="!text-white" target="_blank" rel="noopener">{{ format_hp($noWa) }}</a>
+                <a href="{{ wa_link($noWa, 'Halo, saya ingin bertanya tentang kamar di Renatha Living.') }}" class="!text-white" target="_blank" rel="noopener">{{ $noWa }}</a>
             @else
                 [NO. WA]
             @endif
-            <br>Jam survei: {{ $jamSurvei ? implode(', ', $jamSurvei) : '[JAM SURVEI]' }}
+            <br>Jam survei: {{ config('renatha.rentang_survei') }}
         </div>
     </footer>
 </div>
